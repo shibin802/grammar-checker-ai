@@ -1,0 +1,46 @@
+{
+  "title": "Cookie Notice - Grammar Checker AI",
+  "description": "Grammar Checker AI uses only the cookies and local storage it needs to run the checker and keep paid plans working. No advertising or cross-site tracking.",
+  "h1": "Cookie notice",
+  "heroText": "This site keeps its cookie use to what it needs to work. There is no advertising tracking and no cross-site profiling.",
+  "ctas": [
+    {
+      "label": "Try a free grammar check",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-store",
+      "title": "What is stored on your device",
+      "body": "The free checker keeps nothing about your draft beyond what is needed while you use the page. Your browser may hold small local entries that remember tool preferences on this site only.",
+      "items": [
+        {
+          "title": "Essential entries",
+          "body": "Entries that keep the tool working on the page and, for paid plans, keep you signed in and remember your allowance."
+        }
+      ]
+    },
+    {
+      "id": "what-is-not-used",
+      "title": "What is not used",
+      "body": "No advertising cookies, no cross-site trackers, no social media pixels. If payment sets a cookie, it is Stripe's, used to complete the purchase under its own terms."
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "You can clear or block storage entries in your browser settings at any time. The free grammar check still works with storage blocked; paid sign-in needs the essential entries to stay."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Notice",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Grammar Checker AI"
+    },
+    "url": "https://site.example/cookies/"
+  }
+}

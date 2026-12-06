@@ -1,0 +1,16 @@
+{
+  "name": "Grammar Checker AI",
+  "short_name": "Grammar Checker AI",
+  "description": "Check grammar, spelling and punctuation free, right in your browser. Your text never leaves your device. Paste, fix and copy your corrected text in seconds.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f4f6f5",
+  "theme_color": "#f4f6f5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

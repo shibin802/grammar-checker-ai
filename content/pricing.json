@@ -1,0 +1,211 @@
+{
+  "title": "Pricing - Grammar Checker AI",
+  "description": "Free checks on your own device, paid cloud sentence rewrites from $9 a month. $2 for your first month of Pro. Cancel anytime.",
+  "h1": "Grammar Checker AI pricing",
+  "heroText": "Every plan starts from the same free check: grammar, spelling and punctuation corrections on your own device, with no sign up. The paid plans add what a device cannot do: full sentence rewrites on a stronger cloud model, plus headroom for longer texts and heavier months.",
+  "ctas": [
+    {
+      "label": "Start Pro - first month $2",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Choose Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-annual",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "The plans",
+      "body": "Five plans, one job: free checks stay free, and the paid tiers sell cloud rewrites by the month.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "For anyone who needs a clean check before sending. $0. Corrections, one-click fixes and a copyable final text, all on your own device, with up to 3,000 characters per check. Your text never leaves your device. Includes best-effort on-device rewrite suggestions."
+        },
+        {
+          "title": "Pro",
+          "body": "Pro is $2 for your first month - for new customers, then $9 a month. It buys 200 cloud sentence rewrites each month and raises the single-check limit to 10,000 characters. Everything in Free stays on your device."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "For people who will rewrite all year: $84 billed once a year, which works out to $7 a month - 22% below monthly billing. Everything in the Pro plan, nothing added, nothing removed."
+        },
+        {
+          "title": "Studio",
+          "body": "For daily writers: essays, reports, client work. $19 a month buys 900 rewrites a month, one pass of up to 50,000 characters, and priority in the cloud queue when rewrites are busy."
+        },
+        {
+          "title": "Studio yearly",
+          "body": "One payment of $168 covers Studio for a full year, $14 a month at that rate - a deeper cut than Pro's annual discount."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What the tiers differ on",
+      "body": "One comparison, every difference between the plans.",
+      "table": {
+        "caption": "Plan limits and features",
+        "columns": [
+          "What differs",
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Single-check word count limit",
+              "3,000 characters",
+              "10,000 characters",
+              "50,000 characters"
+            ],
+            "status": "working",
+            "recordKey": "cmp-check-limit",
+            "observedAt": "2026-12-06"
+          },
+          {
+            "cells": [
+              "Cloud sentence rewrites",
+              "none included",
+              "200 a month",
+              "900 a month"
+            ],
+            "status": "working",
+            "recordKey": "cmp-rewrites",
+            "observedAt": "2026-12-06"
+          },
+          {
+            "cells": [
+              "Cloud queue",
+              "standard",
+              "standard",
+              "priority"
+            ],
+            "status": "working",
+            "recordKey": "cmp-queue",
+            "observedAt": "2026-12-06"
+          },
+          {
+            "cells": [
+              "Text handling",
+              "never leaves your device",
+              "cloud rewrites send your text to the server",
+              "cloud rewrites send your text to the server"
+            ],
+            "status": "working",
+            "recordKey": "cmp-handling",
+            "observedAt": "2026-12-06"
+          },
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$9 a month ($2 first month, or $84 a year)",
+              "$19 a month ($168 a year)"
+            ],
+            "status": "working",
+            "recordKey": "cmp-price",
+            "observedAt": "2026-12-06"
+          }
+        ],
+        "lastCheckedAt": "2026-12-06"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Answered plainly. Anything else, write through the [contact form](/contact/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What do I get without paying?",
+      "answer": "The free check: grammar, spelling and punctuation corrections that run on your own device, with no account and nothing uploaded. Cloud sentence rewrites are the paid feature; there is no free trial of them."
+    },
+    {
+      "question": "How does the $2 first month work?",
+      "answer": "Your first payment for Pro is $2, available to new customers. From the second month the plan renews at $9 a month. Cancel before the renewal date and you will not be charged the full price."
+    },
+    {
+      "question": "Can I cancel at any time?",
+      "answer": "Yes. Cancelling stops future renewals, and your plan stays active to the end of the period you paid for. Refunds follow the terms on the [refund policy](/refund-policy/) page."
+    },
+    {
+      "question": "What happens when I use up my rewrites?",
+      "answer": "When a month's rewrites are gone, Studio adds more, and your free on-device check keeps working either way. Your allowance is per month. If a rewrite disappointed you, say so through the [contact form](/contact/) - the input you used and what you expected help us fix it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Pricing - Grammar Checker AI",
+        "url": "https://site.example/pricing/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What do I get without paying?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free check: grammar, spelling and punctuation corrections that run on your own device, with no account and nothing uploaded. Cloud sentence rewrites are the paid feature; there is no free trial of them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the $2 first month work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your first payment for Pro is $2, available to new customers. From the second month the plan renews at $9 a month. Cancel before the renewal date and you will not be charged the full price."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel at any time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Cancelling stops future renewals, and your plan stays active to the end of the period you paid for. Refunds follow the terms on the refund policy page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when I use up my rewrites?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When a month's rewrites are gone, Studio adds more, and your free on-device check keeps working either way. Your allowance is per month."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

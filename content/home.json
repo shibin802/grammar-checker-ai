@@ -1,0 +1,244 @@
+{
+  "title": "Grammar Checker AI - Free Online Grammar Check",
+  "description": "Check grammar, spelling and punctuation free in your browser. No sign up, nothing uploaded - paste your text and get a corrected draft to copy.",
+  "h1": "Grammar Checker AI checks your English in one paste",
+  "heroText": "Paste your draft and get corrections for grammar, spelling and punctuation. Grammar Checker AI runs the check on your own device: no sign up, nothing uploaded, and a corrected text ready to copy when the check finishes. If you want more than quick fixes, the [paid plans](/pricing/) add full sentence rewrites on a stronger cloud model.",
+  "ctas": [
+    {
+      "label": "Check my text now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See paid plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three steps, no setup, no learning curve. The check starts the moment your text is in.",
+      "steps": [
+        {
+          "title": "Paste your text",
+          "body": "Copy an email, essay, application or report into the checker. Any English text works, and you do not need an account to start."
+        },
+        {
+          "title": "See every correction",
+          "body": "The checker lists each fix with the reason next to it: a missing comma, a wrong tense, a doubled word. You decide what to take, and you learn the pattern while you review."
+        },
+        {
+          "title": "Apply the fixes",
+          "body": "Accept corrections one by one, or clear the whole list in a click when every fix looks right."
+        },
+        {
+          "title": "Copy your final draft",
+          "body": "The corrected text is ready to paste wherever it is going, with the fixes already in place."
+        }
+      ]
+    },
+    {
+      "id": "what-it-catches",
+      "title": "What it catches",
+      "body": "The checker targets the common grammar mistakes that cost marks and credibility in everyday writing.",
+      "items": [
+        {
+          "title": "Subject and verb agreement",
+          "body": "Mismatched pairs such as she don't instead of she doesn't are flagged with the corrected form."
+        },
+        {
+          "title": "Tense and verb form",
+          "body": "Slips like he did mentioned or I have went get corrected to the form the sentence needs."
+        },
+        {
+          "title": "Spelling and punctuation",
+          "body": "Typos, missing apostrophes, missing end marks and doubled punctuation are marked while you review."
+        },
+        {
+          "title": "Articles and prepositions",
+          "body": "Wrong or missing a, an and the, and common preposition slips, are pointed out with the fix."
+        },
+        {
+          "title": "Confused word pairs",
+          "body": "their/there, its/it's and affect/effect are checked against the meaning the sentence calls for."
+        },
+        {
+          "title": "Clarity and wordiness",
+          "body": "Inflated phrases get a shorter alternative, so the sentence says the same thing in fewer words."
+        }
+      ]
+    },
+    {
+      "id": "on-your-device",
+      "title": "Your text stays on your device",
+      "body": "The free check runs entirely in your browser, on your own device. Your text is never uploaded to a server, which is why the check needs no account.",
+      "items": [
+        {
+          "title": "No sign up",
+          "body": "Open the page and start checking. No email address, no password, no profile to fill in."
+        },
+        {
+          "title": "Nothing uploaded",
+          "body": "The correction engine runs locally, so your draft stays on your machine from paste to copy."
+        },
+        {
+          "title": "Free where the work is local",
+          "body": "There is no meter and no daily allowance on the device check, because nothing here runs on a server bill. How the check is built is on the [about page](/about/)."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What it does not do",
+      "body": "The checker is deliberately a focused tool. These are its edges, stated plainly.",
+      "items": [
+        {
+          "title": "Word count limit",
+          "body": "One check takes up to 3,000 characters, roughly 450 to 500 words. For a long document, check it section by section; the limit keeps the review fast and readable."
+        },
+        {
+          "title": "Corrections, not rewrites",
+          "body": "The free check fixes mechanical mistakes. Rebuilding a sentence is a different job, and that is the paid cloud feature."
+        },
+        {
+          "title": "English only",
+          "body": "The rules cover English writing. Other languages are not checked."
+        },
+        {
+          "title": "No style scoring",
+          "body": "You get corrections and clear reasons, not a grade or a readability score."
+        }
+      ]
+    },
+    {
+      "id": "who-it-for",
+      "title": "Who it is for",
+      "body": "One audience drives every choice here: people writing English who want the text right before anyone else reads it.",
+      "items": [
+        {
+          "title": "Students before submission",
+          "body": "Check an essay or application the way an examiner will read it, minutes before you hand it in."
+        },
+        {
+          "title": "Job seekers",
+          "body": "A cover letter with an agreement slip costs interviews. Clear it before you press send."
+        },
+        {
+          "title": "Non-native writers at work",
+          "body": "Emails and reports in a second language get a mechanical safety pass without asking a colleague."
+        },
+        {
+          "title": "Anyone avoiding embarrassment",
+          "body": "No mistake leaves your outbox that a quick check would have caught."
+        }
+      ]
+    },
+    {
+      "id": "start-checking",
+      "title": "Check your text now",
+      "body": "Scroll up, paste your draft, and work through a corrected version in a few minutes."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this grammar checker really free?",
+      "answer": "Yes. It runs in your browser with no account to create and no payment step, and you can check as many texts as you like. The only paid feature is cloud sentence rewriting."
+    },
+    {
+      "question": "Does my text get uploaded anywhere?",
+      "answer": "No. Free checks run locally in your browser, and your text never leaves your device. The one exception is a paid cloud rewrite: sending your text to the rewrite model is what that feature is."
+    },
+    {
+      "question": "What is the difference between a correction and a sentence rewrite?",
+      "answer": "A correction fixes a mechanical mistake: wrong tense, missing comma, confused word pair. A rewrite rebuilds the whole sentence for clarity or tone on a stronger cloud model. Full AI rewriting is where this category charges: [LanguageTool](https://languagetool.org/pricing) keeps AI sentence paraphrasing for its Premium tier, and [ProWritingAid](https://prowritingaid.com/pricing) limits free rewriting to a few runs a day. Our plans are on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Can I check a long document?",
+      "answer": "Yes, in sections. Split a 900-word essay into its introduction and first half, then the rest, check each part, and paste the corrected text back together. Fewer characters per pass also keeps the list of corrections readable."
+    },
+    {
+      "question": "Which languages does it support?",
+      "answer": "English only. The correction rules, the confused-word lists and the rewrite model are all built for English text, which is the language our visitors ask about before they hit send. If you need another language, tell us through the [contact form](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Grammar Checker AI",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any modern web browser",
+        "url": "https://site.example/",
+        "description": "Free online grammar, spelling and punctuation check that runs in your browser, with paid cloud sentence rewrites.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9.00",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "19.00",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this grammar checker really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It runs in your browser with no account to create and no payment step, and you can check as many texts as you like. The only paid feature is cloud sentence rewriting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does my text get uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Free checks run locally in your browser, and your text never leaves your device. The one exception is a paid cloud rewrite: sending your text to the rewrite model is what that feature is."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between a correction and a sentence rewrite?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A correction fixes a mechanical mistake: wrong tense, missing comma, confused word pair. A rewrite rebuilds the whole sentence for clarity or tone on a stronger cloud model. Full AI rewriting is where this category charges: LanguageTool keeps AI sentence paraphrasing for its Premium tier, and ProWritingAid limits free rewriting to a few runs a day. Our plans are on the pricing page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I check a long document?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, in sections. Split a 900-word essay into its introduction and first half, then the rest, check each part, and paste the corrected text back together. Fewer characters per pass also keeps the list of corrections readable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which languages does it support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "English only. The correction rules, the confused-word lists and the rewrite model are all built for English text. If you need another language, tell us through the contact form."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

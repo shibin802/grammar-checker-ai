@@ -1,0 +1,51 @@
+{
+  "title": "About Grammar Checker AI",
+  "description": "Grammar Checker AI is an independent site that checks English grammar free in your browser and sells AI rewrites on a paid plan. Here is how it works and who runs it.",
+  "h1": "About Grammar Checker AI",
+  "heroText": "Grammar Checker AI is an independent site, run by its owner, for anyone who wants their English free of grammar, spelling and punctuation mistakes before they hit send. This page explains how a result is made, what the tool does not do, and how to reach the person behind it.",
+  "ctas": [
+    {
+      "label": "Try a free grammar check",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-its-for",
+      "title": "Who this site is for",
+      "body": "It is built first for non native english writers: students, job applicants and professionals who write in English every day and want a second pair of eyes before they send anything. It also suits anyone who wants a quick check without signing up for an account."
+    },
+    {
+      "id": "how-a-result-is-made",
+      "title": "How a result is made",
+      "body": "When you paste your text into the checker, the analysis runs on your own device, in your browser. Nothing is uploaded: your draft never leaves your computer for a free grammar check. The tool returns the mistakes it finds and a corrected version, with a one-step way to copy corrected text from it. The paid plans add AI rewrites: your input is sent to the site's server, rewritten, and returned with alternative phrasings. That is the only time your text is uploaded, and it is what a subscription is for."
+    },
+    {
+      "id": "limits",
+      "title": "What it does not do",
+      "body": "The tool is a checker and rewriter, not a writer. It will not draft content for you, check for plagiarism, or guarantee that a text reads as written by a native speaker. Its free grammar correction covers everyday writing; a specialised legal or academic review still needs a human expert."
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it and how to reach us",
+      "body": "Grammar Checker AI is an independent site run by its owner, with no company behind it and no connection to any other grammar-checking service. If a result looks wrong or you want a feature added, write through the form on the contact page.",
+      "items": [
+        {
+          "title": "Contact",
+          "body": "The contact page carries a message form that goes straight to the owner. Tell us what you checked, what you expected, and what you saw instead."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "About Grammar Checker AI",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Grammar Checker AI"
+    },
+    "url": "https://site.example/about/"
+  }
+}
