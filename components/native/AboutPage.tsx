@@ -23,7 +23,7 @@ export default function AboutPage({
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <SiteHeader config={config} route={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <section className="hero-band">
           <div className="container">

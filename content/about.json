@@ -14,28 +14,30 @@
     {
       "id": "who-its-for",
       "title": "Who this site is for",
-      "body": "It is built first for non native english writers: students, job applicants and professionals who write in English every day and want a second pair of eyes before they send anything. It also suits anyone who wants a quick check without signing up for an account."
+      "body": "It is built first for non-native English writers: students, job applicants and professionals who write in English every day and want a second pair of eyes before they send anything. It also suits anyone who wants a quick check without signing up for an account. The free checker asks for one paste and one click, so it works as well for a two-line email as for a full cover letter — and the check runs in the browser with no length limit, so a full report is as easy as a short email.",
+      "items": [],
+      "steps": []
     },
     {
       "id": "how-a-result-is-made",
       "title": "How a result is made",
-      "body": "When you paste your text into the checker, the analysis runs on your own device, in your browser. Nothing is uploaded: your draft never leaves your computer for a free grammar check. The tool returns the mistakes it finds and a corrected version, with a one-step way to copy corrected text from it. The paid plans add AI rewrites: your input is sent to the site's server, rewritten, and returned with alternative phrasings. That is the only time your text is uploaded, and it is what a subscription is for."
+      "body": "When you paste your text into the checker, the analysis runs on your own device, in your browser. Nothing is uploaded: your draft never leaves your computer for a free grammar check. The rule engine looks for subject–verb agreement (\"they is\"), tense slips (\"have went\"), doubled words, misspellings matched to the dialect you picked (favourite and favourite both resolve to favorite for US English), its/it's and should-of mistakes, missing apostrophes in contractions, confused words such as their/there, and missing end punctuation. Each finding comes back as a line you accept or dismiss by hand; Fix all applies the ones you kept in one go, and Copy puts the corrected text on your clipboard. The paid plans add AI rewrites: your input is sent to the site's server, rewritten, and returned with alternative phrasings. That is the only time your text is uploaded, and it is what a subscription is for.",
+      "items": [],
+      "steps": []
     },
     {
       "id": "limits",
       "title": "What it does not do",
-      "body": "The tool is a checker and rewriter, not a writer. It will not draft content for you, check for plagiarism, or guarantee that a text reads as written by a native speaker. Its free grammar correction covers everyday writing; a specialised legal or academic review still needs a human expert."
+      "body": "The tool is a checker and rewriter, not a writer. It will not draft content for you, check for plagiarism, or guarantee that a text reads as written by a native speaker. A correction you disagree with can be dismissed in one click — the rules are deliberate, but English has real exceptions, so the final judgement stays yours. Its free grammar correction covers everyday writing; a specialised legal or academic review still needs a human expert.",
+      "items": [],
+      "steps": []
     },
     {
       "id": "who-runs-it",
       "title": "Who runs it and how to reach us",
-      "body": "Grammar Checker AI is an independent site run by its owner, with no company behind it and no connection to any other grammar-checking service. If a result looks wrong or you want a feature added, write through the form on the contact page.",
-      "items": [
-        {
-          "title": "Contact",
-          "body": "The contact page carries a message form that goes straight to the owner. Tell us what you checked, what you expected, and what you saw instead."
-        }
-      ]
+      "body": "Grammar Checker AI is an independent site run by its owner, with no company behind it and no connection to any other grammar-checking service. If a result looks wrong or you want a feature added, write through the form on the contact page — telling us the sentence you pasted and what the tool did with it is the fastest way to get a rule fixed.",
+      "items": [],
+      "steps": []
     }
   ],
   "schema": {

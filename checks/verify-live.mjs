@@ -100,12 +100,13 @@ await page.waitForTimeout(300);
 const usCorr = (await page.locator(".corrected-text").textContent()) ?? "";
 record("dialect follows select", gbCorr.includes("color") && usCorr.includes("gray"), "GB keeps favourite, US converts");
 
-// Over-limit input refused with a named limit
-await ta.fill("word ".repeat(1200)); // 6000 chars > 3000
+// Long input still checked (no artificial limit on the device)
+await ta.fill("This is a sentnce that needs checking. ".repeat(220)); // ~8800 chars
 await page.locator('[data-tool-action="check"]').click();
-await page.waitForTimeout(300);
-const limitErr = (await page.locator(".form-error").textContent().catch(() => "")) ?? "";
-record("over-limit refused", limitErr.includes("3,000") || limitErr.includes("3000"), `error: ${limitErr.slice(0, 80)}`);
+await page.waitForTimeout(500);
+const longCorr = (await page.locator(".corrected-text").textContent().catch(() => "")) ?? "";
+const longList = (await page.locator(".correction-list li").count());
+record("long text checked", longCorr.includes("sentence") && longList > 0, `${longCorr.length} chars corrected, ${longList} corrections`);
 
 // Example email loads real prose
 await ta.fill("");

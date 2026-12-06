@@ -12,14 +12,14 @@ import type { SiteConfig } from "@/lib/site-config";
 
 export function SiteHeader({
   config,
-  route,
+  currentPath,
 }: {
   config: SiteConfig;
-  route?: string;
+  currentPath?: string;
 }) {
   const pathname = usePathname();
   const nav = config.nav ?? [];
-  const current = route ?? pathname ?? "";
+  const current = currentPath ?? pathname ?? "";
   const isActive = (href: string) =>
     current === href || (href !== "/" && current.startsWith(href));
 

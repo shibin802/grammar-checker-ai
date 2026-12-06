@@ -25,7 +25,7 @@ export default function ContactPage({
       <a className="skip-link" href="#form">
         Skip to the contact form
       </a>
-      <SiteHeader config={config} route={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <section className="hero-band">
           <div className="container">

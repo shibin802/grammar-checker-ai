@@ -65,7 +65,7 @@ export default function PricingPage({
       <a className="skip-link" href="#plans">
         Skip to the plans
       </a>
-      <SiteHeader config={config} route={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <section className="hero-band">
           <div className="container">

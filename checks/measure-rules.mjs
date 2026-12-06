@@ -1,6 +1,6 @@
 // Offline measurement: the rule library against sentences with known answers.
 // Each expectation is written by hand here, independent of the library.
-import { checkText, applyCorrections, MAX_CHARS } from "../lib/grammar/rules.ts";
+import { checkText, checkLongText, applyCorrections } from "../lib/grammar/rules.ts";
 
 const cases = [
   { name: "agreement", text: "She don't like it.", expect: /doesn't/ },
@@ -29,9 +29,10 @@ for (const c of cases) {
   if (!good) ok = false;
 }
 
-const longText = "a ".repeat(4000).trim();
-const over = longText.length > MAX_CHARS && checkText(longText.slice(0, MAX_CHARS + 10), "en-US") !== undefined;
-console.log(`MEASURE {"name":"MAX_CHARS guard","ok":${over},"value":${MAX_CHARS},"unit":"chars","detail":"library caps input"}`);
-if (!over) ok = false;
+const longText = "Teh report is due tommorow. ".repeat(400).trim();
+const longFound = checkLongText(longText, "en-US");
+const longOk = longFound.length === 800 && longFound.every((c) => c.start >= 0 && c.end <= longText.length);
+console.log(`MEASURE {"name":"long text checked on device","ok":${longOk},"value":${longFound.length},"unit":"corrections","detail":"${longText.length} chars, offsets in range"}`);
+if (!longOk) ok = false;
 
 process.exit(ok ? 0 : 1);

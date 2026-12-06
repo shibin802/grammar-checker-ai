@@ -20,7 +20,7 @@ export default function HomePage({ route, content, config }: { route: Route; con
   return (
     <>
       <a className="skip-link" href="#start-checking">Skip to the checker</a>
-      <SiteHeader config={config} route={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <section className="hero-band">
           <div className="container">
@@ -31,6 +31,10 @@ export default function HomePage({ route, content, config }: { route: Route; con
 
         <section className="container" id="start-checking">
           <GrammarChecker />
+          <p className="rules-updated">
+            {s.rulesUpdated}{" "}
+            <time dateTime="2026-12-06">December 6, 2026</time>
+          </p>
         </section>
 
         {byId.get("how-it-works") !== undefined && (

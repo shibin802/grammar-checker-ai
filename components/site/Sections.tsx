@@ -107,16 +107,18 @@ export function StepsSection({ section }: { section: Section }) {
 export function FaqList({ faq }: { faq: Array<{ question: string; answer: string }> }) {
   if (faq.length === 0) return null;
   return (
-    <section id="faq" className="page-section">
-      <h2>Frequently asked questions</h2>
-      <div className="faq-list">
-        {faq.map((f) => (
-          <details key={f.question} className="faq-item">
-            <summary>{f.question}</summary>
-            <p><CopyInline text={f.answer} /></p>
-          </details>
-        ))}
-      </div>
-    </section>
+    <div className="container">
+      <section id="faq" className="page-section">
+        <h2>Frequently asked questions</h2>
+        <div className="faq-list">
+          {faq.map((f) => (
+            <details key={f.question} className="faq-item">
+              <summary>{f.question}</summary>
+              <p><CopyInline text={f.answer} /></p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </div>
   );
 }

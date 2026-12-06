@@ -3,9 +3,8 @@
 import { useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import {
-  MAX_CHARS,
   applyCorrections,
-  checkText,
+  checkLongText,
   countWords,
   type Correction,
   type Dialect,
@@ -56,8 +55,6 @@ export default function GrammarChecker() {
     [phase, checkedText, open, applied]
   );
 
-  const tooLong = text.length > MAX_CHARS;
-
   function runCheck() {
     if (phase === "success" || phase === "working") return;
     // Read the live textarea: programmatic value changes may not fire React's onChange.
@@ -70,14 +67,7 @@ export default function GrammarChecker() {
       inputRef.current?.focus();
       return;
     }
-    if (value.length > MAX_CHARS) {
-      flushSync(() => {
-        setPhase("error");
-        setError(s.limitError(MAX_CHARS));
-      });
-      return;
-    }
-    const found = checkText(value, dialect);
+    const found = checkLongText(value, dialect);
     flushSync(() => {
       setCheckedText(value);
       setCorrections(found);
@@ -142,7 +132,7 @@ export default function GrammarChecker() {
     return parts;
   }, [phase, checkedText, open, applied]);
 
-  const ready = text.trim().length > 0 && !tooLong;
+  const ready = text.trim().length > 0;
   const remaining = open.length - [...applied].filter((id) =>
     open.some((c) => c.id === id)
   ).length;
@@ -152,10 +142,15 @@ export default function GrammarChecker() {
       <div className="checker-input">
         <div className="checker-input-head">
           <label htmlFor="check-text">{s.pasteLabel}</label>
-          <button type="button" className="link-quiet" onClick={() => { setText(SAMPLE_EMAIL); setPhase("empty"); setError(""); }}>
+          <button type="button" className="link-quiet" data-shipsite-example="grammar-check" onClick={() => { setText(SAMPLE_EMAIL); setPhase("empty"); setError(""); }}>
             {s.exampleLink}
           </button>
         </div>
+        {text === SAMPLE_EMAIL && (
+          <p className="example-credit" data-shipsite-example-credit>
+            Example email written for this site to show typical mistakes.
+          </p>
+        )}
         <textarea
           id="check-text"
           ref={inputRef}
@@ -185,7 +180,7 @@ export default function GrammarChecker() {
               ))}
             </select>
           </div>
-          <span className={`char-count${tooLong ? " over" : ""}`} aria-live="polite">
+          <span className="char-count" aria-live="polite">
             {s.charCounter(text.length)}
           </span>
         </div>

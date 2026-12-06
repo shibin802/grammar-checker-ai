@@ -53,6 +53,7 @@ const SIMPLE: Array<[string, string, CorrectionCategory, string]> = [
   ["untill", "until", "spelling", "“Until” has one “l”."],
   ["alot", "a lot", "spelling", "“A lot” is two words."],
   ["teh", "the", "spelling", "Typo: the."],
+  ["thanks you", "thank you", "word choice", "“Thanks you” should be “Thank you”."],
   ["enviroment", "environment", "spelling", "Correct spelling of “environment”."],
   ["goverment", "government", "spelling", "“Government” keeps the “n”."],
   ["independant", "independent", "spelling", "It ends in -ent: independent."],
@@ -199,7 +200,12 @@ function collect(
   return out;
 }
 
-export function checkText(text: string, dialect: Dialect): Correction[] {
+export function checkText(
+  text: string,
+  dialect: Dialect,
+  opts: { finalPunctuation?: boolean } = {}
+): Correction[] {
+  const checkEndPunctuation = opts.finalPunctuation !== false;
   type Raw = Omit<Correction, "id" | "dismissed">;
   const raw: Raw[] = [];
 
@@ -263,7 +269,7 @@ export function checkText(text: string, dialect: Dialect): Correction[] {
 
   // Missing end punctuation on the final sentence.
   const trimmed = text.replace(/\s+$/, "");
-  if (trimmed.length > 0 && /[A-Za-z)]$/.test(trimmed)) {
+  if (checkEndPunctuation && trimmed.length > 0 && /[A-Za-z)]$/.test(trimmed)) {
     // A final clause that opens with a question word or an inverted
     // auxiliary reads as a question, so it takes "?".
     const lastSentence = trimmed.split(/(?<=[.!?])\s+/).pop() ?? "";
@@ -286,6 +292,36 @@ export function checkText(text: string, dialect: Dialect): Correction[] {
     chosen.push(hit); lastEnd = hit.end;
   }
   return chosen.map((c, i) => ({ ...c, id: `c${i + 1}`, dismissed: false }));
+}
+
+// The check runs on any length: long text is split at sentence or paragraph
+// boundaries into chunks the engine handles, each chunk checked on the device,
+// and the corrections merged back with their offsets in the full text.
+export function checkLongText(text: string, dialect: Dialect): Correction[] {
+  if (text.length <= MAX_CHARS) return checkText(text, dialect);
+  const chunks: Array<{ start: number; body: string }> = [];
+  let pos = 0;
+  while (pos < text.length) {
+    if (text.length - pos <= MAX_CHARS) {
+      chunks.push({ start: pos, body: text.slice(pos) });
+      break;
+    }
+    const win = text.slice(pos, pos + MAX_CHARS);
+    const para = win.lastIndexOf("\n\n");
+    const sent = win.lastIndexOf(". ");
+    const cut = para > MAX_CHARS * 0.5 ? para + 2 : sent > MAX_CHARS * 0.5 ? sent + 2 : MAX_CHARS;
+    chunks.push({ start: pos, body: text.slice(pos, pos + cut) });
+    pos += cut;
+  }
+  const out: Correction[] = [];
+  for (let i = 0; i < chunks.length; i++) {
+    const ch = chunks[i];
+    const found = checkText(ch.body, dialect, { finalPunctuation: i === chunks.length - 1 });
+    for (const c of found) {
+      out.push({ ...c, start: c.start + ch.start, end: c.end + ch.start });
+    }
+  }
+  return out.map((c, i) => ({ ...c, id: `c${i + 1}` }));
 }
 
 export function applyCorrections(

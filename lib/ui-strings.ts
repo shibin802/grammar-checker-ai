@@ -28,6 +28,7 @@ export type UiStrings = {
   closingTitle: string;
   closingBody: string;
   closingCta: string;
+  rulesUpdated: string;
   contactIntro: string;
   contactSending: string;
   contactSuccess: string;
@@ -39,7 +40,7 @@ const EN: UiStrings = {
   pastePlaceholder: "Paste the email, essay or cover letter you want checked…",
   dialectLabel: "English",
   exampleLink: "Load an example email",
-  charCounter: (n) => `${n.toLocaleString("en-US")} / 3,000 characters`,
+  charCounter: (n) => `${n.toLocaleString("en-US")} characters`,
   checkNotReady: "Paste some text to check",
   checkReady: "Check my text",
   checkWorking: "Checking your text…",
@@ -65,6 +66,7 @@ const EN: UiStrings = {
   closingBody:
     "Paste a draft, see the corrections on your own device, and copy the clean version back. Nothing is uploaded and no account is needed.",
   closingCta: "Check my text",
+  rulesUpdated: "Correction rules last updated",
   contactIntro: "What should we know?",
   contactSending: "Sending…",
   contactSuccess: "Thank you — your message was stored and will be read.",
