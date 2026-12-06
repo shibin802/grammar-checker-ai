@@ -313,7 +313,7 @@ export default function GrammarChecker() {
                   </div>
                 </div>
                 {catCounts.length > 0 && (
-                  <div className="cat-legend" aria-label="Correction categories">
+                  <div className="cat-legend" role="group" aria-label="Correction categories">
                     {catCounts.map(([cat, n]) => (
                       <span key={cat} className={`cat-chip cat-${catSlug(cat)}`}>
                         <span className="cat-dot" aria-hidden="true" />
