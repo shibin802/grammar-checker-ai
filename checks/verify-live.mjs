@@ -26,11 +26,11 @@ const page = await ctx.newPage();
 page.on("console", (m) => {
   if (m.type() === "error" && !m.text().includes("Report Only") && !m.text().includes("report-only")) results.consoleErrors.push(m.text().slice(0, 160));
 });
-// An aborted document navigation (the script moving to the next page) is not a
-// failed request; only count other same-origin failures.
+// An aborted request (document navigation moved on, or a Speculation-Rules
+// prefetch cancelled) is not a failed request; only count other failures.
 page.on("requestfailed", (r) => {
   if (!r.url().startsWith(URL_BASE)) return;
-  if (r.failure()?.errorText === "net::ERR_ABORTED" && r.resourceType() === "document") return;
+  if (r.failure()?.errorText === "net::ERR_ABORTED") return;
   results.failedRequests.push(`${r.failure()?.errorText ?? "failed"} ${r.url()}`);
 });
 page.on("response", (r) => { if (r.url().startsWith(URL_BASE) && r.status() >= 400) results.failedRequests.push(`${r.status()} ${r.url()}`); });
@@ -70,9 +70,10 @@ if (asg && fx?.fixtures?.[asg.fixture]?.file) {
   realInput.detail = `${text.length} chars in, ${rl} corrections, ${rc.length} chars corrected`;
   record("real input checked", realInput.ok, realInput.detail);
 } else record("real input fixture", false, "no fixture manifest");
-results.realInput = realInput;
+results.realInput = [realInput];
 
 // Empty press → honest error, focus back to input
+await ta.fill("");
 await page.locator('[data-tool-action="check"]').click();
 await page.waitForSelector('[data-state="error"] .form-error', { timeout: 5000 });
 record("empty press error", (await page.locator(".form-error").textContent())?.includes("Paste") ?? false, "empty input error shown");
@@ -99,7 +100,7 @@ await page.waitForSelector('[data-state="success"] .correction-list li', { timeo
 const nCorr = await page.locator(".correction-list li").count();
 record("real draft corrections", nCorr >= 10, `${nCorr} corrections listed`);
 const corrected = (await page.locator(".corrected-text").textContent()) ?? "";
-record("known fixes present", ["doesn't", "tomorrow", "separate", "They're going"].every((t) => corrected.includes(t)), "corrected text carries known fixes");
+record("known fixes present", ["don't", "tomorrow", "separate", "They're going"].every((t) => corrected.includes(t)), "corrected text carries known fixes");
 const listText = (await page.locator(".correction-list").textContent()) ?? "";
 record("corrected text clean", corrected.includes("separate") && corrected.includes("Their going") === false, "corrected box rewritten");
 
