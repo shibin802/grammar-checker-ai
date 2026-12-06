@@ -1,46 +1,35 @@
 {
-  "title": "Cookie Notice - Grammar Checker AI",
-  "description": "Grammar Checker AI uses only the cookies and local storage it needs to run the checker and keep paid plans working. No advertising or cross-site tracking.",
-  "h1": "Cookie notice",
-  "heroText": "This site keeps its cookie use to what it needs to work. There is no advertising tracking and no cross-site profiling.",
-  "ctas": [
-    {
-      "label": "Try a free grammar check",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie Policy — Grammar Checker AI",
+  "description": "Cookie Policy for Grammar Checker AI: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Grammar Checker AI. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-we-store",
-      "title": "What is stored on your device",
-      "body": "The free checker keeps nothing about your draft beyond what is needed while you use the page. Your browser may hold small local entries that remember tool preferences on this site only.",
-      "items": [
-        {
-          "title": "Essential entries",
-          "body": "Entries that keep the tool working on the page and, for paid plans, keep you signed in and remember your allowance."
-        }
-      ]
+      "id": "strictly-necessary-session-billing-cookies-for-s",
+      "title": "Strictly Necessary Session/Billing Cookies For Signed-In Users Only",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "what-is-not-used",
-      "title": "What is not used",
-      "body": "No advertising cookies, no cross-site trackers, no social media pixels. If payment sets a cookie, it is Stripe's, used to complete the purchase under its own terms."
+      "id": "no-advertising-or-tracking-cookies",
+      "title": "No Advertising Or Tracking Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "controlling-cookies",
-      "title": "Controlling cookies",
-      "body": "You can clear or block storage entries in your browser settings at any time. The free grammar check still works with storage blocked; paid sign-in needs the essential entries to stay."
+      "id": "aggregate-cookieless-analytics-disclosure",
+      "title": "Aggregate Cookieless Analytics Disclosure",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Notice",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Grammar Checker AI"
-    },
-    "url": "https://site.example/cookies/"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-06"
   }
 }

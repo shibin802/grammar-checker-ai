@@ -20,6 +20,7 @@
 // script-src is sent for that response, with a console note so the gap is
 // observable.
 const cspManifestCache = new WeakMap();
+import { handleApi } from "./backend/api.mjs";
 
 function loadCspManifest(env, requestUrl) {
   let cached = cspManifestCache.get(env.ASSETS);
@@ -114,6 +115,17 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/")) {
+      const response = await handleApi(request, env);
+      const headers = new Headers(response.headers);
+      headers.set("X-Content-Type-Options", "nosniff");
+      headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+      headers.set("Cache-Control", "no-store");
+      headers.set("Referrer-Policy", referrerPolicyFor(request.url));
+      headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
+      return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

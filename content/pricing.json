@@ -5,36 +5,24 @@
   "heroText": "Every plan starts from the same free check: grammar, spelling and punctuation corrections on your own device, with no sign up. The paid plans add what a device cannot do: full sentence rewrites on a stronger cloud model, plus headroom for longer texts and heavier months.",
   "ctas": [
     {
-      "label": "Start Pro - first month $2",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "label": "Coming soon",
+      "action": "coming_soon",
+      "href": "/pricing/"
     },
     {
-      "label": "Choose Studio",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
+      "label": "Coming soon",
+      "action": "coming_soon",
+      "href": "/pricing/"
     },
     {
-      "label": "Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
+      "label": "Coming soon",
+      "action": "coming_soon",
+      "href": "/pricing/"
     },
     {
-      "label": "Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-annual",
-      "provider": "stripe"
+      "label": "Coming soon",
+      "action": "coming_soon",
+      "href": "/pricing/"
     }
   ],
   "sections": [
