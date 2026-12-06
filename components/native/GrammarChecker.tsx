@@ -56,7 +56,7 @@ export default function GrammarChecker() {
   );
 
   function runCheck() {
-    if (phase === "success" || phase === "working") return;
+    if (phase === "working") return;
     // Read the live textarea: programmatic value changes may not fire React's onChange.
     const value = inputRef.current?.value ?? text;
     if (value.trim().length === 0) {
@@ -79,6 +79,11 @@ export default function GrammarChecker() {
   }
 
   function accept(id: string) {
+    setDismissed((prev) => {
+      const next = new Set(prev);
+      next.delete(id);
+      return next;
+    });
     setApplied((prev) => new Set(prev).add(id));
   }
   function dismiss(id: string) {
@@ -90,7 +95,8 @@ export default function GrammarChecker() {
     });
   }
   function fixAll() {
-    setApplied(new Set(open.map((c) => c.id)));
+    setDismissed(new Set());
+    setApplied(new Set(corrections.map((c) => c.id)));
   }
 
   async function copy() {
@@ -133,9 +139,7 @@ export default function GrammarChecker() {
   }, [phase, checkedText, open, applied]);
 
   const ready = text.trim().length > 0;
-  const remaining = open.length - [...applied].filter((id) =>
-    open.some((c) => c.id === id)
-  ).length;
+  const remaining = corrections.filter((c) => !applied.has(c.id)).length;
 
   return (
     <div className="tool-card checker" data-tool="grammar-check" data-capability="grammar-check" data-operation="text-transform" data-state={phase}>
@@ -148,7 +152,7 @@ export default function GrammarChecker() {
         </div>
         {text === SAMPLE_EMAIL && (
           <p className="example-credit" data-shipsite-example-credit>
-            Example email written for this site to show typical mistakes.
+            Example email written for this site to show typical mistakes, released under CC0.
           </p>
         )}
         <textarea
@@ -220,8 +224,10 @@ export default function GrammarChecker() {
                   </button>
                 </div>
                 <ol className="correction-list">
-                  {open.map((c) => (
-                    <li key={c.id} className={applied.has(c.id) ? "applied" : "open"}>
+                  {corrections.map((c) => {
+                    const isDismissed = dismissed.has(c.id);
+                    return (
+                    <li key={c.id} className={isDismissed ? "dismissed" : applied.has(c.id) ? "applied" : "open"}>
                       <span className="cl-text">
                         <strong className={applied.has(c.id) ? "fix" : undefined}>
                           {c.original === "" ? "(end punctuation)" : c.original}
@@ -237,14 +243,15 @@ export default function GrammarChecker() {
                             {s.accept}
                           </button>
                         )}
-                        {!dismissed.has(c.id) && (
+                        {applied.has(c.id) && !isDismissed && (
                           <button type="button" className="link-quiet" onClick={() => dismiss(c.id)}>
                             {s.dismiss}
                           </button>
                         )}
                       </span>
                     </li>
-                  ))}
+                    );
+                  })}
                 </ol>
               </>
             )}

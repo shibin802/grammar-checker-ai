@@ -54,6 +54,8 @@
 .correction-list li { counter-increment: fix; display: flex; justify-content: space-between; gap: var(--space-2); background: var(--background); border-radius: var(--radius-small); padding: 10px 12px; font-size: var(--step--1); }
 .correction-list li::before { content: counter(fix) "."; font-weight: 700; color: var(--text-muted); }
 .correction-list li.applied .cl-text strong { color: var(--accent-deep); }
+.correction-list li.dismissed { opacity: 0.55; }
+.correction-list li.dismissed .cl-text strong { text-decoration: line-through; }
 .cl-text { display: flex; flex-direction: column; gap: 2px; }
 .cl-text small { color: var(--text-muted); }
 .cl-cat { font-style: italic; }
@@ -239,4 +241,10 @@
 
 .rules-updated time {
   color: var(--ink-soft);
+}
+
+/* Keep the whole loop inside the first screen on desktop: the result area
+   scrolls internally instead of pushing past 900px. */
+@media (min-width: 900px) {
+  .checker-output { max-height: 340px; overflow: auto; }
 }
