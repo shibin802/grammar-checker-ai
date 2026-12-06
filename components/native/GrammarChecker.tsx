@@ -1,15 +1,18 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import {
   applyCorrections,
   checkLongText,
+  checkText,
   countWords,
+  MAX_CHARS,
   type Correction,
   type Dialect,
 } from "@/lib/grammar/rules";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { reportEvent } from "@/lib/analytics";
 
 const SAMPLE_EMAIL = `Hi Sarah,
 
@@ -33,6 +36,8 @@ const DIALECT_OPTIONS: Array<{ value: Dialect; label: string }> = [
 
 type Phase = "empty" | "working" | "success" | "error";
 
+const catSlug = (category: string) => category.replace(/\s+/g, "-");
+
 export default function GrammarChecker() {
   const s = uiStringsFor("en");
   const [text, setText] = useState("");
@@ -44,7 +49,25 @@ export default function GrammarChecker() {
   const [dismissed, setDismissed] = useState<Set<string>>(new Set());
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [past, setPast] = useState<Array<{ applied: Set<string>; dismissed: Set<string> }>>([]);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
+
+  // Events contract (owner-accounts.md): task_start when a check begins,
+  // task_error when it fails, and one tool_job at the visitor's first action
+  // after the result or the failure (play/download/adjust/retry/another/leave).
+  const attemptId = useRef(0);
+  const job = useRef<Record<string, unknown> | null>(null);
+  const jobClosed = useRef(true);
+  function reportJob(next: string) {
+    if (jobClosed.current || !job.current) return;
+    reportEvent("tool_job", { ...job.current, next });
+    jobClosed.current = true;
+  }
+  useEffect(() => {
+    const onLeave = () => reportJob("leave");
+    window.addEventListener("pagehide", onLeave);
+    return () => window.removeEventListener("pagehide", onLeave);
+  }, []);
 
   const open = useMemo(
     () => corrections.filter((c) => !dismissed.has(c.id)),
@@ -54,12 +77,28 @@ export default function GrammarChecker() {
     () => (phase === "success" ? applyCorrections(checkedText, open, applied) : ""),
     [phase, checkedText, open, applied]
   );
+  // The example email has a fixed set of planted errors, counted with the
+  // engine itself so the badge always matches what a check reports.
+  const planted = useMemo(() => checkText(SAMPLE_EMAIL, "en-US").length, []);
+  const catCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const c of open) counts.set(c.category, (counts.get(c.category) ?? 0) + 1);
+    return [...counts.entries()];
+  }, [open]);
 
   function runCheck() {
     if (phase === "working") return;
+    reportJob("retry");
     // Read the live textarea: programmatic value changes may not fire React's onChange.
     const value = inputRef.current?.value ?? text;
+    attemptId.current += 1;
+    const attempt = attemptId.current;
+    const started = performance.now();
     if (value.trim().length === 0) {
+      const ms = Math.round(performance.now() - started);
+      reportEvent("task_error", { attempt_id: attempt, reason: "empty_input" });
+      job.current = { attempt_id: attempt, outcome: "fail", reason: "empty_input", ms, lane: "browser" };
+      jobClosed.current = false;
       flushSync(() => {
         setPhase("error");
         setError(s.emptyError);
@@ -67,18 +106,37 @@ export default function GrammarChecker() {
       inputRef.current?.focus();
       return;
     }
+    reportEvent("task_start", { attempt_id: attempt, task: "grammar_check" });
     const found = checkLongText(value, dialect);
+    const ms = Math.round(performance.now() - started);
     flushSync(() => {
       setCheckedText(value);
       setCorrections(found);
       setApplied(new Set(found.map((c) => c.id)));
       setDismissed(new Set());
       setCopied(false);
+      setPast([]);
+      job.current = {
+        attempt_id: attempt,
+        outcome: "success",
+        ms,
+        lane: "browser",
+        chars: value.length,
+        words: countWords(value),
+        corrections: found.length,
+      };
+      jobClosed.current = false;
       setPhase("success");
     });
   }
 
+  function snapshot() {
+    setPast((prev) => [...prev, { applied: new Set(applied), dismissed: new Set(dismissed) }]);
+  }
+
   function accept(id: string) {
+    reportJob("adjust");
+    snapshot();
     setDismissed((prev) => {
       const next = new Set(prev);
       next.delete(id);
@@ -87,6 +145,8 @@ export default function GrammarChecker() {
     setApplied((prev) => new Set(prev).add(id));
   }
   function dismiss(id: string) {
+    reportJob("adjust");
+    snapshot();
     setDismissed((prev) => new Set(prev).add(id));
     setApplied((prev) => {
       const next = new Set(prev);
@@ -95,11 +155,35 @@ export default function GrammarChecker() {
     });
   }
   function fixAll() {
+    reportJob("adjust");
+    snapshot();
     setDismissed(new Set());
     setApplied(new Set(corrections.map((c) => c.id)));
   }
+  function undo() {
+    reportJob("adjust");
+    const last = past[past.length - 1];
+    if (!last) return;
+    setApplied(last.applied);
+    setDismissed(last.dismissed);
+    setPast(past.slice(0, -1));
+  }
+  function clear() {
+    reportJob("another");
+    setText("");
+    setCheckedText("");
+    setCorrections([]);
+    setApplied(new Set());
+    setDismissed(new Set());
+    setPast([]);
+    setError("");
+    setCopied(false);
+    setPhase("empty");
+    inputRef.current?.focus();
+  }
 
   async function copy() {
+    reportJob("download");
     try {
       await navigator.clipboard.writeText(corrected);
       setCopied(true);
@@ -127,7 +211,7 @@ export default function GrammarChecker() {
         );
       } else {
         parts.push(
-          <mark key={i} className="mark-error" title={c.reason}>
+          <mark key={i} className={`mark-error cat-${catSlug(c.category)}`} title={c.reason}>
             {c.original || "·"}
           </mark>
         );
@@ -146,13 +230,14 @@ export default function GrammarChecker() {
       <div className="checker-input">
         <div className="checker-input-head">
           <label htmlFor="check-text">{s.pasteLabel}</label>
-          <button type="button" className="link-quiet" data-shipsite-example="grammar-check" onClick={() => { setText(SAMPLE_EMAIL); setPhase("empty"); setError(""); }}>
+          <button type="button" className="link-quiet" data-shipsite-example="grammar-check" onClick={() => { reportJob("another"); setText(SAMPLE_EMAIL); setPhase("empty"); setError(""); }}>
             {s.exampleLink}
           </button>
         </div>
         {text === SAMPLE_EMAIL && (
           <p className="example-credit" data-shipsite-example-credit>
-            Example email written for this site to show typical mistakes, released under CC0.
+            Example email written for this site to show typical mistakes,{" "}
+            <strong className="planted-count" data-shipsite-planted>{s.plantedCount(planted)}</strong>, released under CC0.
           </p>
         )}
         <textarea
@@ -164,6 +249,7 @@ export default function GrammarChecker() {
           value={text}
           placeholder={s.pastePlaceholder}
           onChange={(e) => {
+            reportJob("another");
             setText(e.target.value);
             if (phase !== "empty") { setPhase("empty"); setError(""); }
           }}
@@ -184,9 +270,15 @@ export default function GrammarChecker() {
               ))}
             </select>
           </div>
+          <span className="word-count">{s.wordCounter(countWords(text))}</span>
           <span className="char-count" aria-live="polite">
             {s.charCounter(text.length)}
           </span>
+          {text.length > 0 && (
+            <button type="button" className="link-quiet" data-tool-action="clear" onClick={clear}>
+              {s.clear}
+            </button>
+          )}
         </div>
         <div className="capability-actions">
           <button
@@ -211,10 +303,26 @@ export default function GrammarChecker() {
               <>
                 <div className="result-head">
                   <h3>{s.correctionsTitle(open.length)}</h3>
-                  <button type="button" className="btn btn-primary" onClick={fixAll} disabled={remaining === 0}>
-                    {s.fixAll}
-                  </button>
+                  <div className="result-actions">
+                    <button type="button" className="btn btn-secondary" onClick={undo} disabled={past.length === 0} data-tool-action="undo">
+                      {s.undo}
+                    </button>
+                    <button type="button" className="btn btn-primary" onClick={fixAll} disabled={remaining === 0}>
+                      {s.fixAll}
+                    </button>
+                  </div>
                 </div>
+                {catCounts.length > 0 && (
+                  <div className="cat-legend" aria-label="Correction categories">
+                    {catCounts.map(([cat, n]) => (
+                      <span key={cat} className={`cat-chip cat-${catSlug(cat)}`}>
+                        <span className="cat-dot" aria-hidden="true" />
+                        {cat}
+                        <span className="cat-n">{n}</span>
+                      </span>
+                    ))}
+                  </div>
+                )}
                 <div className="marked-text" tabIndex={0}>{marked}</div>
                 <div className="corrected-box">
                   <h3>{s.correctedTitle}</h3>
@@ -235,7 +343,7 @@ export default function GrammarChecker() {
                           {applied.has(c.id) && c.original !== "" ? ` → ${c.suggestion}` : ""}
                         </strong>
                         <small>{c.reason}</small>
-                        <small className="cl-cat">{c.category}</small>
+                        <small className={`cl-cat cat-${catSlug(c.category)}`}>{c.category}</small>
                       </span>
                       <span className="cl-actions">
                         {!applied.has(c.id) && (

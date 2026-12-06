@@ -42,7 +42,12 @@ const SIMPLE: Array<[string, string, CorrectionCategory, string]> = [
   ["tommorow", "tomorrow", "spelling", "Correct spelling of “tomorrow” (one m, two r's… one m and two m's: to-mor-row)."],
   ["becuse", "because", "spelling", "Correct spelling of “because”."],
   ["recieve", "receive", "spelling", "“i” before “e” except after “c”: receive."],
+  ["recieved", "received", "spelling", "“i” before “e” except after “c”: received."],
+  ["recieves", "receives", "spelling", "“i” before “e” except after “c”: receives."],
+  ["recieving", "receiving", "spelling", "“i” before “e” except after “c”: receiving."],
   ["beleive", "believe", "spelling", "“i” before “e”: believe."],
+  ["beleived", "believed", "spelling", "“i” before “e”: believed."],
+  ["beleives", "believes", "spelling", "“i” before “e”: believes."],
   ["seperate", "separate", "spelling", "Correct spelling of “separate”."],
   ["seperated", "separated", "spelling", "Correct spelling of “separated”."],
   ["seperately", "separately", "spelling", "Correct spelling of “separately”."],
@@ -109,6 +114,13 @@ const PHRASES: Array<[RegExp, (m: RegExpExecArray) => string, CorrectionCategory
   [/\bshe\s+dont\b/gi, () => `she doesn't`, "agreement", "Third-person singular: “she doesn't”."],
   [/\bhe\s+dont\b/gi, () => `he doesn't`, "agreement", "Third-person singular: “he doesn't”."],
   [/\bit\s+dont\b/gi, () => `it doesn't`, "agreement", "Third-person singular: “it doesn't”."],
+  // A singular noun-phrase subject takes “doesn't”, not “don't”. The noun list
+  // is curated on purpose: plural subjects (“the reports don't match”) are
+  // correct as they are and must stay untouched.
+  [/\b((?:the|this|that|my|our|his|her|your|their)\s+(?:summary|report|draft|document|file|email|letter|essay|article|answer|version|section|table|figure|team|manager|client|boss|app|page|system|list|result|plan|schedule|invoice|proposal|contract|thesis|paragraph|chapter|review|update|attachment|message|reply|note|meeting|budget|estimate|order|ticket|chart|dataset|title|name|address|number))\s+(?:dont|don't)\b/gi,
+    (m) => `${m[1]} doesn't`, "agreement", "A singular subject takes “doesn't”."],
+  [/\b(this|that|everyone|everybody|somebody|nobody|anybody|someone|anyone|each)\s+(?:dont|don't)\b/gi,
+    (m) => `${m[1]} doesn't`, "agreement", "A singular subject takes “doesn't”."],
   [/\b(they|we|you)\s+doesnt\b/gi, (m) => `${m[1]} don't`, "agreement", "Plural subject takes “don't”."],
   [/\b(i|we|they)\s+does\b/gi, (m) => `${m[1]} do`, "agreement", "“Does” is third-person singular."],
   [/\bshe\s+don't\b/gi, () => `she doesn't`, "agreement", "Third-person singular: “she doesn't”."],
@@ -129,13 +141,18 @@ const PHRASES: Array<[RegExp, (m: RegExpExecArray) => string, CorrectionCategory
   [/\bmust\s+of\b/gi, () => "must have", "verb form", "“Must of” is a mishearing of “must have”."],
   [/\bmore\s+better\b/gi, () => "better", "word choice", "“Better” is already comparative — drop “more”."],
   [/\bmost\s+best\b/gi, () => "best", "word choice", "“Best” is already superlative — drop “most”."],
-  [/\bthere\s+(supplies|car|house|dog|book|work|time|ideas|friends|money|team|report|names)\b/gi,
+  [/\bthere\s+(supplies|car|house|dog|book|work|time|ideas|friends|money|team|report|reports|names|updated|revised|figures|numbers|results|files|documents|notes|questions|answers|emails|attachments|edits|details|budget|budgets|tables|schedule|schedules|clients|plans|comments|slides|drafts|charts|summaries|tasks|tickets|invoices|entries|items|orders|points|versions|copies|links|addresses|records|feedback|input|approval|signature)\b/gi,
     (m) => `their ${m[1]}`, "word choice", "Possessive: their."],
   [/\btheir\s+(going|coming|running|waiting|here|already|not)\b/gi,
     (m) => `they're ${m[1]}`, "word choice", "“They're” is short for “they are”."],
   [/\byour\s+(welcome|going|right|wrong|late|early)\b/gi,
     (m) => `you're ${m[1]}`, "word choice", "“You're” is short for “you are”."],
   [/\bits\s+(raining|snowing|going|been|clear|late|early|important|broken|working|ready|done)\b/gi,
+    (m) => `it's ${m[1]}`, "word choice", "“It's” is short for “it is”; “its” shows possession."],
+  // “Its very important.” → “It's very important.” An adverb before the
+  // adjective rules out the possessive reading, except for fixed possessive
+  // phrases (“its very beginning”).
+  [/\bits\s+(very|really|quite|truly|extremely|definitely|certainly|probably|obviously|clearly|simply|actually|finally|nearly|almost)\b(?!\s+(beginning|end|edge|outset|centre|center|core|heart|start|conclusion|inception|peak|best|worst|finest|first|last|own)\b)/gi,
     (m) => `it's ${m[1]}`, "word choice", "“It's” is short for “it is”; “its” shows possession."],
   [/\bto\s+(the)?\s?much\b/gi, (m) => (m[1] ? "to the much" : "too much"), "word choice", "“Too much” — “too” means excessively."],
   [/\balot\b/gi, () => "a lot", "spelling", "“A lot” is two words."],

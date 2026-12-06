@@ -100,7 +100,7 @@ await page.waitForSelector('[data-state="success"] .correction-list li', { timeo
 const nCorr = await page.locator(".correction-list li").count();
 record("real draft corrections", nCorr >= 10, `${nCorr} corrections listed`);
 const corrected = (await page.locator(".corrected-text").textContent()) ?? "";
-record("known fixes present", ["don't", "tomorrow", "separate", "They're going"].every((t) => corrected.includes(t)), "corrected text carries known fixes");
+record("known fixes present", ["doesn't", "tomorrow", "separate", "They're going"].every((t) => corrected.includes(t)), "corrected text carries known fixes");
 const listText = (await page.locator(".correction-list").textContent()) ?? "";
 record("corrected text clean", corrected.includes("separate") && corrected.includes("Their going") === false, "corrected box rewritten");
 
@@ -111,7 +111,7 @@ record("dismiss removes its fix", afterDismiss !== corrected, "dismissed correct
 await page.locator('.correction-list li .link-quiet:has-text("Accept")').first().click();
 const afterAccept = (await page.locator(".corrected-text").textContent()) ?? "";
 record("accept/dismiss change output", afterDismiss !== afterAccept || (await page.locator(".correction-list li.applied").count()) > 0, "list toggles affect corrected text");
-const fixAllBtn = page.locator(".result-head button");
+const fixAllBtn = page.locator('.result-head button:has-text("Fix all")');
 if (!(await fixAllBtn.isDisabled())) {
   await fixAllBtn.click();
   record("fix all", (await page.locator(".correction-list li.open").count()) === 0, "all items applied");

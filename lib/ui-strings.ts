@@ -15,6 +15,10 @@ export type UiStrings = {
   fixAll: string;
   accept: string;
   dismiss: string;
+  undo: string;
+  clear: string;
+  wordCounter: (n: number) => string;
+  plantedCount: (n: number) => string;
   copyCorrected: string;
   copied: string;
   correctedTitle: string;
@@ -49,6 +53,10 @@ const EN: UiStrings = {
   fixAll: "Fix all",
   accept: "Accept",
   dismiss: "Dismiss",
+  undo: "Undo last change",
+  clear: "Clear",
+  wordCounter: (n) => `${n.toLocaleString("en-US")} words`,
+  plantedCount: (n) => `${n} planted errors in this example`,
   copyCorrected: "Copy corrected text",
   copied: "Copied",
   correctedTitle: "Corrected text",

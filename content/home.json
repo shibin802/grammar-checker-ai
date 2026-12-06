@@ -95,8 +95,8 @@
       "body": "Honest limits, stated plainly:",
       "items": [
         {
-          "title": "No length limit, one pass at a time",
-          "body": "It checks drafts of any length in your browser — long documents included, nothing uploaded."
+          "title": "3,000 characters per pass",
+          "body": "Each pass checks up to 3,000 characters in your browser — an email or a report section at a time, nothing uploaded, and as many passes as you like."
         },
         {
           "title": "Rules, not taste",
@@ -144,11 +144,11 @@
   "faq": [
     {
       "question": "Is this grammar checker really free?",
-      "answer": "Yes. The paste-and-check tool on this page is free and unlimited, with no account required. Paid plans add AI sentence rewrites on top of the corrections."
+      "answer": "Yes. The paste-and-check tool on this page is free — up to 3,000 characters per check, as many checks as you like, no account required. Paid plans add AI sentence rewrites on top of the corrections."
     },
     {
       "question": "Does my text get uploaded anywhere?",
-      "answer": "No. The free check runs entirely in your browser — the text never leaves the page. Only a paid AI rewrite sends your corrected text to the server, over an encrypted connection, and it is not stored."
+      "answer": "No. The free check runs entirely in your browser — the text never leaves the page. Only a paid AI rewrite sends your corrected text to the server, over an encrypted connection; it is kept for at most 7 days, used only to produce your rewrite and improve the service, and then deleted automatically."
     },
     {
       "question": "What is the difference between a correction and a sentence rewrite?",
@@ -156,7 +156,7 @@
     },
     {
       "question": "Can I check a long document?",
-      "answer": "Yes. The check runs in your browser with no length limit — a two-line email and a full report take the same one paste. Nothing you type leaves your device."
+      "answer": "Yes, in sections. One pass takes up to 3,000 characters, so split a long report into parts, check each, and paste the corrected text back together. Nothing you type leaves your device."
     },
     {
       "question": "Which languages does it support?",
@@ -202,7 +202,7 @@
             "name": "Is this grammar checker really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. It runs in your browser with no account to create and no payment step, and you can check as many texts as you like. The only paid feature is cloud sentence rewriting."
+              "text": "Yes. It runs in your browser with no account to create and no payment step — up to 3,000 characters per check, as many checks as you like. The only paid feature is cloud sentence rewriting."
             }
           },
           {

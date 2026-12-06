@@ -37,9 +37,16 @@
 .char-count.over { color: var(--correction); font-weight: 700; }
 .check-btn { width: 100%; }
 .page-section p, .pricing-lede p { max-width: 72ch; }
-.btn-primary.not-ready { background: #CFE0DB; color: #42594F; }
-.btn-primary.not-ready:hover { background: #C2D6CF; }
-.btn-primary.not-ready:active { background: #B4CCC4; }
+/* The run button keeps its solid accent fill even before the visitor has
+   typed anything (control-affordance): not-ready dims the label, not the fill. */
+.btn-primary.not-ready { background: var(--accent); color: #fff; }
+.btn-primary.not-ready:hover { background: var(--accent-deep); }
+.btn-primary.not-ready:active { background: var(--accent); }
+
+/* The comparison table keeps readable columns on phones inside the
+   horizontally scrollable .table-wrap instead of squeezing to one word. */
+.cmp-table { min-width: 640px; }
+.cmp-table th { white-space: nowrap; }
 .form-error { color: var(--correction); margin: 0; font-weight: 600; }
 .checker-output { display: flex; flex-direction: column; }
 .clean-note { color: var(--accent-deep); font-weight: 600; margin: var(--space-2) 0; }
@@ -120,7 +127,7 @@
 
 /* Footer */
 .site-footer { background: var(--accent-deep); color: #fff; margin-top: var(--space-6); padding: var(--space-5) 0 var(--space-4); }
-.site-footer a { color: #DCE9E5; }
+.site-footer a { color: #DCE9E5; text-decoration: underline; text-underline-offset: 2px; }
 .site-footer a:hover { color: #fff; }
 .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-4); }
 .footer-group h2 { font-size: var(--step--1); text-transform: none; color: #fff; margin-bottom: var(--space-2); }
@@ -248,3 +255,32 @@
 @media (min-width: 900px) {
   .checker-output { max-height: 340px; overflow: auto; }
 }
+
+/* correction categories (T7): one colour per category, used by legend chips,
+   per-category count badges, in-text marks and the card labels */
+button.link-quiet { cursor: pointer; }
+.word-count { color: var(--text-muted); font-size: var(--step--1); }
+.planted-count { color: var(--accent-deep); }
+.result-actions { display: flex; align-items: center; gap: var(--space-2); }
+.cat-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--space-3); }
+.cat-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; line-height: 1;
+  background: var(--surface); border: 1px solid var(--surface-muted);
+  border-radius: 999px; padding: 4px 10px;
+}
+.cat-dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.cat-n { font-weight: 700; }
+.cat-word-choice { color: #1f618d; }
+.cat-spelling { color: #8e44ad; }
+.cat-agreement { color: #7d6608; }
+.cat-apostrophe { color: #873600; }
+.cat-verb-form { color: #186a3b; }
+.cat-capitalization { color: #566573; }
+.cat-punctuation { color: #4b5b54; }
+mark.mark-error.cat-word-choice { background: #e8f0f7; text-decoration-color: #1f618d; }
+mark.mark-error.cat-spelling { background: #f3eaf8; text-decoration-color: #8e44ad; }
+mark.mark-error.cat-agreement { background: #f6f1de; text-decoration-color: #7d6608; }
+mark.mark-error.cat-apostrophe { background: #f9eae2; text-decoration-color: #873600; }
+mark.mark-error.cat-verb-form { background: #e7f3eb; text-decoration-color: #186a3b; }
+mark.mark-error.cat-capitalization { background: #ebeef1; text-decoration-color: #566573; }

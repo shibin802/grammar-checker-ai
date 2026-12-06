@@ -157,9 +157,7 @@ export default function PricingPage({
           </div>
         )}
 
-        <div className="container">
-          <FaqList faq={(content.faq ?? []) as Array<{ question: string; answer: string }>} />
-        </div>
+        <FaqList faq={(content.faq ?? []) as Array<{ question: string; answer: string }>} />
       </main>
       <SiteFooter config={config} />
     </>

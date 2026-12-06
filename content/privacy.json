@@ -19,7 +19,7 @@
     {
       "id": "paid-rewrites",
       "title": "Paid AI rewrites",
-      "body": "A paid AI rewrite sends your input to the site's server, which produces the rewrite and returns it. This is the only time your text is uploaded. The input is used to produce your result and is not sold or shared with advertisers."
+      "body": "A paid AI rewrite sends your input to the site's server, which produces the rewrite and returns it. This is the only time your text is uploaded. The input is used to produce your result and, while it is kept, to test and improve this tool's quality; it is never sold or shared with advertisers, and it is deleted automatically after at most 7 days."
     },
     {
       "id": "accounts-and-payments",

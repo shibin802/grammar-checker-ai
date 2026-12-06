@@ -96,8 +96,8 @@ export default function HomePage({ route, content, config }: { route: Route; con
 
         <div className="container">
           <section className="page-section">
+            <h2>{s.closingTitle}</h2>
             <div className="closing">
-              <h2>{s.closingTitle}</h2>
               <p className="prose"><CopyInline text={s.closingBody} /></p>
               <Link className="btn btn-primary" href="#start-checking">{s.closingCta}</Link>
             </div>

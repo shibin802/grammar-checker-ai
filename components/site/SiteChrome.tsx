@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import type { SiteConfig } from "@/lib/site-config";
+import { pageViewProps, reportEvent } from "@/lib/analytics";
 
 // The site's shared chrome. Every page renders SiteHeader and SiteFooter;
 // the platform paints nothing, so the look here is the site's look.
@@ -23,6 +25,15 @@ export function SiteHeader({
   const isActive = (href: string) =>
     current === href || (href !== "/" && current.startsWith(href));
 
+  // One page_view per rendered page (owner-accounts.md, "Events"): the first
+  // view of a tab or an external referrer counts as an entrance.
+  const lastViewed = useRef<string | null>(null);
+  useEffect(() => {
+    if (lastViewed.current === current) return;
+    lastViewed.current = current;
+    reportEvent("page_view", pageViewProps());
+  }, [current]);
+
   return (
     <header className="site-header">
       <div className="container header-row">
@@ -32,7 +43,7 @@ export function SiteHeader({
             <img src={config.brandLogo} alt="" width={28} height={28} />
           )}
           <span className="brand-name">Grammar Checker AI</span>
-        </Link>
+        </Link>{" "}
         <nav className="header-nav" aria-label="Main">
           {nav.map((item: { label: string; href: string }) => (
             <Link
@@ -80,7 +91,10 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
           </div>
         ))}
         <div className="footer-note">
-          <p>{config.footerNote}</p>
+          <p>
+            {config.footerNote}{" "}
+            <a href="https://shipsite.ai" rel="noopener">Made with ShipSite.ai</a>
+          </p>
         </div>
       </div>
     </footer>

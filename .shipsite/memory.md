@@ -14,11 +14,11 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-06 · Maker chose build: (1) The checker's 'Corrected text' contains no error the checker itself claims to catch: every reported correction is actually applied to the output text — regr — why: QA run_2eebf4d0-93e blocked on two layers, both in-code fixes on built pages: (a) the on-device correction pipeline applies only some of the corrections it reports (W26→D01), which breaks the core beat-T1 promise that our output beats Gramm (from run_2eebf4d0-93e-infra-qa)
+- 2026-12-06 · 免费层文案绝不能写"不限次/unlimited"：定价契约对免费路径是计量的，所有页面（首页 hero/features/FAQ 与 /pricing/ 档位文字）必须写契约里的具体额度，且全站数字一致。 — why: QA run_2eebf4d0-93e 阻断项 route-1/route-2：首页与定价页的 unlimited 措辞超出工具实际执行的计量限制，属文案缺陷（契约不动，改文案）。 (from run_2eebf4d0-93e-infra-qa)
 
 ## Open issues
-- 2026-12-06 · 首页首屏 render_draft 连续三回合因 site_browser_busy 失败（累计 25+ 次尝试）；草稿与三态（empty,working,done）已保存。下个回合第一步：render_draft(pages:"/", states:"empty,working,done", 空 edits) 重发即可出图，无需改稿；出图后按反模板清单核对再 finish。 — why: 站长的 Cloudflare 浏览器配额长期被其他任务占满，非草稿问题；契约本身已过 check_design（findings 为空）。 (from run_4165b177-907-design)
-- 2026-12-06 · 首页首屏草稿已提交并过 self_check_draft，但 render_draft 长时间返回 site_browser_busy（站长的 Cloudflare 浏览器配额被占满）。下个设计/构建回合先做：用空 edits 重发 render_draft（pages:/，states empty,working,done）绘制首屏，再对照反模板清单核对。 — why: 避免下回合重新写 HTML 或重复排查：契约（check_design 通过）与草稿都已保存，只差绘制这一步。 (from run_4165b177-907-design)
+_(none yet)_
 
 ## Lessons
 _(none yet)_
