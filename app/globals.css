@@ -19,6 +19,37 @@
 .header-nav a:hover { color: var(--accent-deep); }
 .header-nav a[aria-current="page"] { color: var(--accent-deep); box-shadow: inset 0 -2px var(--accent-deep); }
 
+/* The header menu folds the same links as .header-nav into a disclosure.
+   Its links stack as blocks so the labels never run together as one word. */
+.header-menu { position: relative; }
+.header-menu summary {
+  cursor: pointer; list-style: none; font-weight: 600;
+  color: var(--text-muted); padding: 12px 8px;
+}
+.header-menu summary::-webkit-details-marker { display: none; }
+.header-menu summary::after { content: " ▾"; }
+.header-menu[open] summary::after { content: " ▴"; }
+.header-menu[open] .header-menu-list {
+  position: absolute; top: 100%; right: 0; z-index: 20;
+  display: flex; flex-direction: column; min-width: 200px;
+  background: var(--surface); border: 1px solid var(--surface-muted);
+  border-radius: var(--radius-small); padding: var(--space-2);
+}
+.header-menu-list a {
+  display: block; padding: 10px 12px;
+  text-decoration: none; color: var(--text); white-space: nowrap;
+}
+.header-menu-list a:hover { color: var(--accent-deep); }
+
+/* Two links fit side by side on every wide screen; below 720px the nav folds
+   into the disclosure menu, so the labels are never shown twice on one header
+   and never run together. */
+.header-menu { display: none; }
+@media (max-width: 719px) {
+  .header-nav { display: none; }
+  .header-menu { display: block; }
+}
+
 /* Hero brand band */
 .hero-band { background: var(--accent-deep); color: #fff; padding: var(--space-5) 0 var(--space-5); }
 .hero-band h1 { color: #fff; max-width: 22ch; }
@@ -85,6 +116,10 @@
 .split > * { min-width: 0; }
 .media-card img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); display: block; }
 .media-card.tall { height: 100%; }
+/* Full-width figures (how it works, who it is for) cap their height so the
+   home keeps a home's length; the picture crops, it is not lost. Figures in a
+   split column are sized by their column and stay as they are. */
+.container > .media-card img { height: auto; max-height: 380px; }
 .media-card figcaption { color: var(--text-muted); font-size: var(--step--1); padding-top: var(--space-1); }
 
 /* FAQ */
@@ -284,3 +319,7 @@ mark.mark-error.cat-agreement { background: #f6f1de; text-decoration-color: #7d6
 mark.mark-error.cat-apostrophe { background: #f9eae2; text-decoration-color: #873600; }
 mark.mark-error.cat-verb-form { background: #e7f3eb; text-decoration-color: #186a3b; }
 mark.mark-error.cat-capitalization { background: #ebeef1; text-decoration-color: #566573; }
+
+/* Pricing page reading measure: body paragraphs at 45-75 characters a line
+   (finding A26); cards, table cells and the footer keep their own widths. */
+.page-pricing p { max-width: 62ch; }

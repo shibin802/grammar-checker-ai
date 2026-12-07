@@ -56,7 +56,6 @@ export default function PricingPage({
         caption?: string;
         columns: string[];
         rows: Array<{ cells: string[] } | string[]>;
-        lastCheckedAt?: string;
       }
     | undefined;
 
@@ -66,7 +65,7 @@ export default function PricingPage({
         Skip to the plans
       </a>
       <SiteHeader config={config} currentPath={route.path} />
-      <main id="main">
+      <main id="main" className="page-pricing">
         <section className="hero-band">
           <div className="container">
             <h1>{content.h1}</h1>
@@ -148,11 +147,6 @@ export default function PricingPage({
                   </tbody>
                 </table>
               </div>
-              {table.lastCheckedAt !== undefined && (
-                <p className="table-note">
-                  Limits last checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>.
-                </p>
-              )}
             </section>
           </div>
         )}

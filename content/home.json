@@ -2,7 +2,7 @@
   "title": "Grammar Checker AI - Free Online Grammar Check",
   "description": "Check grammar, spelling and punctuation free in your browser. No sign up, nothing uploaded - paste your text and get a corrected draft to copy.",
   "h1": "Grammar Checker AI checks your English in one paste",
-  "heroText": "Paste your draft and get corrections for grammar, spelling and punctuation. Grammar Checker AI runs the check on your own device: no sign up, nothing uploaded, and a corrected text ready to copy when the check finishes. If you want more than quick fixes, the [paid plans](/pricing/) add full sentence rewrites on a stronger cloud model.",
+  "heroText": "Paste your draft and get corrections for grammar, spelling and punctuation. The check runs on your own device — no sign up, nothing uploaded — and hands back a corrected text to copy. The [paid plans](/pricing/) add full sentence rewrites.",
   "ctas": [
     {
       "label": "Check my text now",
@@ -77,7 +77,7 @@
       "items": [
         {
           "title": "No upload",
-          "body": "No paste is uploaded, stored or logged — the check happens in the page you have open, and it works offline once loaded."
+          "body": "No paste is uploaded, stored or logged — the check happens in the page you have open."
         },
         {
           "title": "No account",
@@ -85,7 +85,7 @@
         },
         {
           "title": "No leftovers",
-          "body": "Reloading clears everything — your draft lives only in the open tab and is gone when you close it."
+          "body": "Reloading clears everything — your draft lives only in the open tab."
         }
       ]
     },
@@ -144,7 +144,7 @@
   "faq": [
     {
       "question": "Is this grammar checker really free?",
-      "answer": "Yes. The paste-and-check tool on this page is free — up to 3,000 characters per check, as many checks as you like, no account required. Paid plans add AI sentence rewrites on top of the corrections."
+      "answer": "Yes. The paste-and-check tool on this page is free — as many checks as you like, no account required. Paid plans add AI sentence rewrites on top of the corrections."
     },
     {
       "question": "Does my text get uploaded anywhere?",

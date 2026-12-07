@@ -30,9 +30,18 @@
       "body": "The free check is the whole on-device tool: paste a draft of up to 3,000 characters per check, as many checks as you like, pick your English dialect, and get every correction with Accept, Dismiss, Fix all and Copy. It needs no account. Pro adds the one thing the browser cannot do: cloud AI rewrites of your sentences, with a monthly allowance. Studio raises the check limit to 50,000 characters, raises the rewrite allowance, lifts the file-size cap on uploads and puts your jobs on a priority queue.",
       "id": "plans",
       "items": [
-        "Free — the on-device check, up to 3,000 characters per check and as many checks as you like, all corrections and dialects, nothing uploaded.",
-        "Pro — $2 for your first month, then $9 a month ($84 a year): everything in Free plus cloud AI sentence rewrites.",
-        "Studio — $19 a month ($168 a year): a 50,000-character check limit, 900 rewrites a month and a priority cloud queue."
+        {
+          "title": "Free",
+          "body": "The on-device check: up to 3,000 characters per check and as many checks as you like, all corrections and dialects, nothing uploaded."
+        },
+        {
+          "title": "Pro",
+          "body": "$2 for your first month, then $9 a month ($84 a year): everything in Free plus cloud AI sentence rewrites."
+        },
+        {
+          "title": "Studio",
+          "body": "$19 a month ($168 a year): a 50,000-character check limit, 900 rewrites a month and a priority cloud queue."
+        }
       ],
       "steps": [],
       "title": "The plans"
@@ -59,8 +68,7 @@
               "50,000 characters"
             ],
             "status": "working",
-            "recordKey": "cmp-check-limit",
-            "observedAt": "2026-12-06"
+            "recordKey": "cmp-check-limit"
           },
           {
             "cells": [
@@ -70,8 +78,7 @@
               "900 a month"
             ],
             "status": "working",
-            "recordKey": "cmp-rewrites",
-            "observedAt": "2026-12-06"
+            "recordKey": "cmp-rewrites"
           },
           {
             "cells": [
@@ -81,8 +88,7 @@
               "priority"
             ],
             "status": "working",
-            "recordKey": "cmp-queue",
-            "observedAt": "2026-12-06"
+            "recordKey": "cmp-queue"
           },
           {
             "cells": [
@@ -92,8 +98,7 @@
               "cloud rewrites send your text to the server"
             ],
             "status": "working",
-            "recordKey": "cmp-handling",
-            "observedAt": "2026-12-06"
+            "recordKey": "cmp-handling"
           },
           {
             "cells": [
@@ -103,8 +108,7 @@
               "$19 a month ($168 a year)"
             ],
             "status": "working",
-            "recordKey": "cmp-price",
-            "observedAt": "2026-12-06"
+            "recordKey": "cmp-price"
           }
         ]
       },
