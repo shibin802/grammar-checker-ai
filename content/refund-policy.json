@@ -1,0 +1,46 @@
+{
+  "title": "Refund Policy - Grammar Checker AI",
+  "description": "Grammar Checker AI refunds: cancelling a paid plan stops the next charge, and a charge made in error or for an allowance that never worked is refunded within 14 days.",
+  "h1": "Refund policy",
+  "heroText": "Plans renew each period until you cancel, and cancelling stops the next charge. This page states when a charge already made is refunded.",
+  "ctas": [
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "You can cancel a plan at any time. Cancelling stops the next renewal charge; your plan and its monthly allowance run to the end of the period you already paid, and no further charge follows."
+    },
+    {
+      "id": "when-you-get-a-refund",
+      "title": "When you get a refund",
+      "body": "Ask through the form on the contact page within 14 days of the charge. A refund is given when you were charged in error, charged after you had already cancelled, or when the paid allowance never worked for you in that period. Refunds are made to the original payment method.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "The email address you bought the plan with, roughly when you were charged, and what went wrong."
+        }
+      ]
+    },
+    {
+      "id": "when-no-refund-is-due",
+      "title": "When no refund is due",
+      "body": "Used allowances at the end of a period you chose to keep are not refunded, and a charge made after the 14-day window without an error behind it follows the cancellation rule above instead."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Grammar Checker AI"
+    },
+    "url": "https://site.example/refund-policy/"
+  }
+}

@@ -1,0 +1,24 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+- 2026-12-06 · Maker chose build: (1) The checker's 'Corrected text' contains no error the checker itself claims to catch: every reported correction is actually applied to the output text — regr — why: QA run_2eebf4d0-93e blocked on two layers, both in-code fixes on built pages: (a) the on-device correction pipeline applies only some of the corrections it reports (W26→D01), which breaks the core beat-T1 promise that our output beats Gramm (from run_2eebf4d0-93e-infra-qa)
+- 2026-12-06 · 免费层文案绝不能写"不限次/unlimited"：定价契约对免费路径是计量的，所有页面（首页 hero/features/FAQ 与 /pricing/ 档位文字）必须写契约里的具体额度，且全站数字一致。 — why: QA run_2eebf4d0-93e 阻断项 route-1/route-2：首页与定价页的 unlimited 措辞超出工具实际执行的计量限制，属文案缺陷（契约不动，改文案）。 (from run_2eebf4d0-93e-infra-qa)
+
+## Open issues
+_(none yet)_
+
+## Lessons
+_(none yet)_

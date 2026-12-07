@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+/* Grammar Checker AI — site styles on top of the recipe (recipe-styles.ts,
+   linked in every page head) supplies the palette, type steps and controls. */
+
+.container { max-width: var(--container); margin-inline: auto; padding-inline: var(--space-3); }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.skip-link { position: absolute; left: 8px; top: 8px; z-index: 50; transform: translateY(-300%); background: var(--accent-deep); color: #fff; padding: 10px 16px; border-radius: var(--radius-small); }
+.skip-link:focus { transform: none; }
+
+/* Header */
+.site-header { background: var(--surface); }
+.header-row { display: flex; align-items: center; gap: var(--space-4); min-height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-family: var(--font-head); font-weight: 700; }
+.header-nav { display: flex; gap: var(--space-3); margin-left: var(--space-3); }
+.header-nav a { text-decoration: none; color: var(--text-muted); font-weight: 600; padding: 12px 8px; display: inline-block; }
+.header-nav a:hover { color: var(--accent-deep); }
+.header-nav a[aria-current="page"] { color: var(--accent-deep); box-shadow: inset 0 -2px var(--accent-deep); }
+
+/* The header menu folds the same links as .header-nav into a disclosure.
+   Its links stack as blocks so the labels never run together as one word. */
+.header-menu { position: relative; }
+.header-menu summary {
+  cursor: pointer; list-style: none; font-weight: 600;
+  color: var(--text-muted); padding: 12px 8px;
+}
+.header-menu summary::-webkit-details-marker { display: none; }
+.header-menu summary::after { content: " ▾"; }
+.header-menu[open] summary::after { content: " ▴"; }
+.header-menu[open] .header-menu-list {
+  position: absolute; top: 100%; right: 0; z-index: 20;
+  display: flex; flex-direction: column; min-width: 200px;
+  background: var(--surface); border: 1px solid var(--surface-muted);
+  border-radius: var(--radius-small); padding: var(--space-2);
+}
+.header-menu-list a {
+  display: block; padding: 10px 12px;
+  text-decoration: none; color: var(--text); white-space: nowrap;
+}
+.header-menu-list a:hover { color: var(--accent-deep); }
+
+/* Two links fit side by side on every wide screen; below 720px the nav folds
+   into the disclosure menu, so the labels are never shown twice on one header
+   and never run together. */
+.header-menu { display: none; }
+@media (max-width: 719px) {
+  .header-nav { display: none; }
+  .header-menu { display: block; }
+}
+
+/* Hero brand band */
+.hero-band { background: var(--accent-deep); color: #fff; padding: var(--space-5) 0 var(--space-5); }
+.hero-band h1 { color: #fff; max-width: 22ch; }
+.hero-band .lead { color: #DCE9E5; margin: 0; }
+.hero-band .lead a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Checker card */
+.checker { display: grid; grid-template-columns: 3fr 2fr; gap: var(--space-4); padding: var(--space-4); margin-top: calc(-1 * var(--space-5)); position: relative; box-shadow: 0 8px 28px rgba(26,36,33,.12); }
+.checker-input { display: flex; flex-direction: column; gap: var(--space-2); }
+.checker-input-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
+.checker-input-head label { font-family: var(--font-head); font-weight: 600; }
+.checker textarea { width: 100%; min-height: 220px; resize: vertical; line-height: 1.5; }
+.checker textarea:focus-visible, .checker select:focus-visible, .checker button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.checker-controls { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.char-count { color: var(--text-muted); font-size: var(--step--1); }
+.char-count.over { color: var(--correction); font-weight: 700; }
+.check-btn { width: 100%; }
+.page-section p, .pricing-lede p { max-width: 72ch; }
+/* The run button keeps its solid accent fill even before the visitor has
+   typed anything (control-affordance): not-ready dims the label, not the fill. */
+.btn-primary.not-ready { background: var(--accent); color: #fff; }
+.btn-primary.not-ready:hover { background: var(--accent-deep); }
+.btn-primary.not-ready:active { background: var(--accent); }
+
+/* The comparison table keeps readable columns on phones inside the
+   horizontally scrollable .table-wrap instead of squeezing to one word. */
+.cmp-table { min-width: 640px; }
+.cmp-table th { white-space: nowrap; }
+.form-error { color: var(--correction); margin: 0; font-weight: 600; }
+.checker-output { display: flex; flex-direction: column; }
+.clean-note { color: var(--accent-deep); font-weight: 600; margin: var(--space-2) 0; }
+.result-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
+.result-head h3 { margin: 0; }
+.marked-text { background: var(--background); border-radius: var(--radius-small); padding: var(--space-3); line-height: 1.7; font-size: var(--step--1); max-height: 260px; overflow: auto; }
+.corrected-box { margin-top: var(--space-3); background: var(--surface-muted); border-radius: var(--radius-small); padding: var(--space-3); }
+.corrected-box h3 { font-size: var(--step--1); margin-bottom: var(--space-1); }
+.corrected-text { font-size: var(--step--1); line-height: 1.6; }
+.corrected-box .btn { min-height: 40px; padding: 8px 16px; width: 100%; }
+.correction-list { list-style: none; margin: var(--space-3) 0 0; padding: 0; counter-reset: fix; display: flex; flex-direction: column; gap: var(--space-2); }
+.correction-list li { counter-increment: fix; display: flex; justify-content: space-between; gap: var(--space-2); background: var(--background); border-radius: var(--radius-small); padding: 10px 12px; font-size: var(--step--1); }
+.correction-list li::before { content: counter(fix) "."; font-weight: 700; color: var(--text-muted); }
+.correction-list li.applied .cl-text strong { color: var(--accent-deep); }
+.correction-list li.dismissed { opacity: 0.55; }
+.correction-list li.dismissed .cl-text strong { text-decoration: line-through; }
+.cl-text { display: flex; flex-direction: column; gap: 2px; }
+.cl-text small { color: var(--text-muted); }
+.cl-cat { font-style: italic; }
+.cl-actions { display: flex; gap: var(--space-2); align-items: flex-start; flex-shrink: 0; }
+
+/* Sections */
+.page-section { padding: var(--space-5) 0; }
+.page-section > h2 { margin-bottom: var(--space-3); }
+.lead-block { margin-bottom: var(--space-3); }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-3); }
+.card h3, .card-muted h3 { margin-bottom: var(--space-1); font-size: var(--step-0); }
+.steps-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-3); counter-reset: step; }
+.steps-row li { display: flex; gap: var(--space-2); }
+.step-num { font-family: var(--font-head); font-size: var(--step-1); font-weight: 700; color: var(--accent-deep); }
+.steps-row h3 { font-size: var(--step-0); margin-bottom: 4px; }
+.steps-row p { margin: 0; color: var(--text-muted); font-size: var(--step--1); }
+
+/* Split rows */
+.split { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-4); align-items: start; }
+.split > * { min-width: 0; }
+.media-card img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); display: block; }
+.media-card.tall { height: 100%; }
+/* Full-width figures (how it works, who it is for) cap their height so the
+   home keeps a home's length; the picture crops, it is not lost. Figures in a
+   split column are sized by their column and stay as they are. */
+.container > .media-card img { height: auto; max-height: 380px; }
+.media-card figcaption { color: var(--text-muted); font-size: var(--step--1); padding-top: var(--space-1); }
+
+/* FAQ */
+.faq-list { display: flex; flex-direction: column; }
+.faq-item { background: var(--surface); border-radius: var(--radius-small); padding: var(--space-3) var(--space-3); }
+.faq-item summary { cursor: pointer; font-family: var(--font-head); font-weight: 600; min-height: 32px; }
+.faq-item p { margin: var(--space-2) 0 0; color: var(--text-muted); }
+
+/* Closing */
+.closing { background: var(--surface-muted); border-radius: var(--radius); padding: var(--space-4); }
+
+/* Legal / doc pages */
+.doc-hero { padding: var(--space-5) 0 var(--space-4); }
+.doc-hero .lead { margin-top: 0; }
+.doc-body { max-width: 72ch; }
+.doc-body .page-section { padding: var(--space-4) 0; }
+
+/* Contact form */
+.contact-form { display: flex; flex-direction: column; gap: var(--space-3); max-width: 560px; }
+.contact-form label { font-family: var(--font-head); font-weight: 600; display: block; margin-bottom: 4px; }
+.contact-form textarea { min-height: 140px; width: 100%; }
+.contact-form input { width: 100%; }
+.form-status { margin: 0; font-weight: 600; color: var(--text-muted); }
+
+/* Pricing */
+.plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-3); align-items: start; }
+.plan-card { background: var(--surface); border-radius: var(--radius); padding: var(--space-4); }
+.plan-card.featured { background: var(--accent-deep); color: #fff; }
+.plan-card.featured h3, .plan-card.featured .plan-price { color: #fff; }
+.plan-price { font-family: var(--font-head); font-size: var(--step-2); font-weight: 700; margin: var(--space-1) 0; }
+.plan-note { color: var(--text-muted); font-size: var(--step--1); }
+.plan-card.featured .plan-note { color: #DCE9E5; }
+.plan-card ul { margin: var(--space-2) 0; padding-left: 20px; }
+.plan-card li { margin-bottom: 6px; }
+.compare-table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+.compare-table caption { text-align: left; font-weight: 700; font-family: var(--font-head); padding-bottom: var(--space-2); }
+.compare-table th, .compare-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--surface-muted); font-size: var(--step--1); }
+.compare-table thead th { font-family: var(--font-head); background: var(--surface-muted); }
+.table-wrap { overflow-x: auto; }
+
+/* Footer */
+.site-footer { background: var(--accent-deep); color: #fff; margin-top: var(--space-6); padding: var(--space-5) 0 var(--space-4); }
+.site-footer a { color: #DCE9E5; text-decoration: underline; text-underline-offset: 2px; }
+.site-footer a:hover { color: #fff; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-4); }
+.footer-group h2 { font-size: var(--step--1); text-transform: none; color: #fff; margin-bottom: var(--space-2); }
+.footer-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.footer-group a { display: block; padding: 10px 0; }
+.footer-note { grid-column: 1 / -1; padding-top: var(--space-3); }
+.footer-note p { font-size: var(--step--1); color: #CFE3DD; max-width: 90ch; }
+
+@media (max-width: 860px) {
+  .checker { grid-template-columns: 1fr; margin-top: calc(-1 * var(--space-4)); }
+  .split { grid-template-columns: 1fr; }
+  .header-row { flex-wrap: wrap; padding-block: 10px; gap: var(--space-2); }
+  .header-nav { margin-left: 0; width: 100%; overflow-x: auto; }
+  h1 { font-size: var(--step-3); }
+  .hero-band { padding: var(--space-4) 0; }
+}
+
+/* ---- Inner-page composition (pricing, about, contact, legal) ---- */
+.article-col { max-width: 68ch; }
+.legal-col { max-width: 72ch; padding-block: var(--space-6) var(--space-7); }
+.narrow-with-aside {
+  display: grid;
+  grid-template-columns: minmax(0, 68ch) minmax(220px, 300px);
+  gap: var(--space-6);
+  align-items: start;
+  padding-block: var(--space-6) var(--space-7);
+}
+.aside-col { border-left: 1px solid var(--border); padding-left: var(--space-4); }
+.contact-aside h2 { font-size: 1.05rem; margin-top: 0; }
+.aside-link { color: var(--accent-deep); font-weight: 600; text-underline-offset: 3px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+.prose p { margin: 0 0 var(--space-3); line-height: 1.6; max-width: 72ch; }
+.prose a { text-decoration: underline; text-underline-offset: 2px; }
+.lead a { text-decoration: underline; text-underline-offset: 2px; }
+.prose .lead-block p:last-child { margin-bottom: 0; }
+
+/* Pricing */
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+.plan-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.plan-card.featured { border: 2px solid var(--accent); }
+.plan-badge {
+  align-self: flex-start;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+.plan-card h3 { margin: 0; }
+.plan-card p { margin: 0; flex: 1; }
+.plan-card .btn { width: 100%; justify-content: center; }
+
+/* Comparison table */
+.table-wrap { overflow-x: auto; margin-top: var(--space-4); }
+.table-note { color: var(--muted); font-size: 0.85rem; margin-top: var(--space-2); }
+.cmp-table { width: 100%; border-collapse: collapse; background: var(--surface); }
+.cmp-table th, .cmp-table td {
+  border: 1px solid var(--border);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  vertical-align: top;
+}
+.cmp-table thead th { background: var(--accent-soft); color: var(--accent-deep); }
+
+/* Contact form */
+.contact-form { display: grid; gap: var(--space-3); max-width: 560px; margin-top: var(--space-4); }
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 600; }
+.field input, .field textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+.field textarea { min-height: 140px; resize: vertical; }
+.field input:focus-visible, .field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.form-status { min-height: 1.4em; margin-top: var(--space-2); color: var(--muted); }
+.form-status[data-state="ok"] { color: var(--accent-deep); }
+.form-status[data-state="error"] { color: var(--correction); }
+
+@media (max-width: 900px) {
+  .narrow-with-aside { grid-template-columns: minmax(0, 1fr); }
+  .aside-col { border-left: 0; padding-left: 0; }
+}
+
+@media (max-width: 860px) {
+  .header-row { min-height: 52px; padding-block: 6px; }
+  .hero-band { padding: var(--space-3) 0 var(--space-4); }
+  .hero-band h1 { font-size: var(--step-2); }
+  .checker { margin-top: calc(-1 * var(--space-4)); padding: var(--space-3); }
+}
+
+.rules-updated {
+  margin-top: var(--space-3);
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.rules-updated time {
+  color: var(--ink-soft);
+}
+
+/* Keep the whole loop inside the first screen on desktop: the result area
+   scrolls internally instead of pushing past 900px. */
+@media (min-width: 900px) {
+  .checker-output { max-height: 340px; overflow: auto; }
+}
+
+/* correction categories (T7): one colour per category, used by legend chips,
+   per-category count badges, in-text marks and the card labels */
+button.link-quiet { cursor: pointer; }
+.word-count { color: var(--text-muted); font-size: var(--step--1); }
+.planted-count { color: var(--accent-deep); }
+.result-actions { display: flex; align-items: center; gap: var(--space-2); }
+.cat-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--space-3); }
+.cat-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; line-height: 1;
+  background: var(--surface); border: 1px solid var(--surface-muted);
+  border-radius: 999px; padding: 4px 10px;
+}
+.cat-dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.cat-n { font-weight: 700; }
+.cat-word-choice { color: #1f618d; }
+.cat-spelling { color: #8e44ad; }
+.cat-agreement { color: #7d6608; }
+.cat-apostrophe { color: #873600; }
+.cat-verb-form { color: #186a3b; }
+.cat-capitalization { color: #566573; }
+.cat-punctuation { color: #4b5b54; }
+mark.mark-error.cat-word-choice { background: #e8f0f7; text-decoration-color: #1f618d; }
+mark.mark-error.cat-spelling { background: #f3eaf8; text-decoration-color: #8e44ad; }
+mark.mark-error.cat-agreement { background: #f6f1de; text-decoration-color: #7d6608; }
+mark.mark-error.cat-apostrophe { background: #f9eae2; text-decoration-color: #873600; }
+mark.mark-error.cat-verb-form { background: #e7f3eb; text-decoration-color: #186a3b; }
+mark.mark-error.cat-capitalization { background: #ebeef1; text-decoration-color: #566573; }
+
+/* Pricing page reading measure: body paragraphs at 45-75 characters a line
+   (finding A26); cards, table cells and the footer keep their own widths. */
+.page-pricing p { max-width: 62ch; }

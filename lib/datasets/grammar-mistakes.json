@@ -1,0 +1,175 @@
+{
+ "collection": "grammar-mistakes",
+ "observedAt": "2026-12-06T14:41:29.669Z",
+ "recordCount": 20,
+ "records": [
+  {
+   "name": "Write without mistakes",
+   "fields": {
+    "free": "Checkmark",
+    "pro": "Checkmark",
+    "enterprise": "Checkmark"
+   },
+   "sourceUrl": "https://www.grammarly.com/plans"
+  },
+  {
+   "name": "See your writing tone",
+   "fields": {
+    "free": "Checkmark",
+    "pro": "Checkmark",
+    "enterprise": "Checkmark"
+   },
+   "sourceUrl": "https://www.grammarly.com/plans"
+  },
+  {
+   "name": "Adjust your writing tone",
+   "fields": {
+    "free": "Unavailable",
+    "pro": "Checkmark",
+    "enterprise": "Checkmark"
+   },
+   "sourceUrl": "https://www.grammarly.com/plans"
+  },
+  {
+   "name": "Rewrite full sentences",
+   "fields": {
+    "free": "Unavailable",
+    "pro": "Checkmark",
+    "enterprise": "Checkmark"
+   },
+   "sourceUrl": "https://www.grammarly.com/plans"
+  },
+  {
+   "name": "Write fluently in English",
+   "fields": {
+    "free": "Unavailable",
+    "pro": "Checkmark",
+    "enterprise": "Checkmark"
+   },
+   "sourceUrl": "https://www.grammarly.com/plans"
+  },
+  {
+   "name": "Use inclusive language",
+   "fields": {
+    "free": "Unavailable",
+    "pro": "Checkmark",
+    "enterprise": "Checkmark"
+   },
+   "sourceUrl": "https://www.grammarly.com/plans"
+  },
+  {
+   "name": "Keep your citations consistent",
+   "fields": {
+    "free": "Unavailable",
+    "pro": "Checkmark",
+    "enterprise": "Checkmark"
+   },
+   "sourceUrl": "https://www.grammarly.com/plans"
+  },
+  {
+   "name": "Detect AI generated text",
+   "fields": {
+    "free": "Unavailable",
+    "pro": "Checkmark",
+    "enterprise": "Checkmark"
+   },
+   "sourceUrl": "https://www.grammarly.com/plans"
+  },
+  {
+   "name": "Catch accidental plagiarism",
+   "fields": {
+    "free": "Unavailable",
+    "pro": "Checkmark",
+    "enterprise": "Checkmark"
+   },
+   "sourceUrl": "https://www.grammarly.com/plans"
+  },
+  {
+   "name": "Generate text with AI prompts",
+   "fields": {
+    "free": "100 prompts / month",
+    "pro": "2,000 prompts / member / month",
+    "enterprise": "Unlimited prompts / member / month"
+   },
+   "sourceUrl": "https://www.grammarly.com/plans"
+  },
+  {
+   "name": "Many more grammar & punctuation corrections",
+   "fields": {
+    "basic-for-beginners-try-for-free": "Try for free",
+    "premium-for-professionals-current-plan-get-premium": "Get Premium"
+   },
+   "sourceUrl": "https://languagetool.org/premium"
+  },
+  {
+   "name": "Many more stylistic improvements",
+   "fields": {
+    "basic-for-beginners-try-for-free": "Try for free",
+    "premium-for-professionals-current-plan-get-premium": "Get Premium"
+   },
+   "sourceUrl": "https://languagetool.org/premium"
+  },
+  {
+   "name": "Many more semantic optimizations",
+   "fields": {
+    "basic-for-beginners-try-for-free": "Try for free",
+    "premium-for-professionals-current-plan-get-premium": "Get Premium"
+   },
+   "sourceUrl": "https://languagetool.org/premium"
+  },
+  {
+   "name": "Many more format & typography contributions",
+   "fields": {
+    "basic-for-beginners-try-for-free": "Try for free",
+    "premium-for-professionals-current-plan-get-premium": "Get Premium"
+   },
+   "sourceUrl": "https://languagetool.org/premium"
+  },
+  {
+   "name": "Many more spelling suggestions",
+   "fields": {
+    "basic-for-beginners-try-for-free": "Try for free",
+    "premium-for-professionals-current-plan-get-premium": "Get Premium"
+   },
+   "sourceUrl": "https://languagetool.org/premium"
+  },
+  {
+   "name": "Character limit per text field",
+   "fields": {
+    "basic-for-beginners-try-for-free": "2,000",
+    "premium-for-professionals-current-plan-get-premium": "150,000"
+   },
+   "sourceUrl": "https://languagetool.org/premium"
+  },
+  {
+   "name": "Picky Mode",
+   "fields": {
+    "basic-for-beginners-try-for-free": "Limited"
+   },
+   "sourceUrl": "https://languagetool.org/premium"
+  },
+  {
+   "name": "Sentence rephrasing by A.I.",
+   "fields": {
+    "basic-for-beginners-try-for-free": "3 per day"
+   },
+   "sourceUrl": "https://languagetool.org/premium"
+  },
+  {
+   "name": "Many more useful features",
+   "fields": {
+    "basic-for-beginners-try-for-free": "Try for free",
+    "premium-for-professionals-current-plan-get-premium": "Get Premium"
+   },
+   "sourceUrl": "https://languagetool.org/premium"
+  },
+  {
+   "name": "Many more app integrations",
+   "fields": {
+    "basic-for-beginners-try-for-free": "Try for free",
+    "premium-for-professionals-current-plan-get-premium": "Get Premium"
+   },
+   "sourceUrl": "https://languagetool.org/premium"
+  }
+ ]
+}

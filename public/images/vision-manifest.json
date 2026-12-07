@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-06T14:21:00.265Z",
+  "assets": {
+    "/images/about-local-device.png": {
+      "path": "/images/about-local-device.png",
+      "width": 732,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A closed laptop rests on a dark wooden table in a dim room, with two chairs and a bright window with curtains in the background.",
+      "subjectTags": [
+        "laptop",
+        "desk",
+        "window",
+        "interior",
+        "daylight",
+        "home"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 72,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T14:21:00.265Z",
+      "sourceEtag": "72e885067ec053a0f85fb08e5caa8f09"
+    },
+    "/images/library-study-essay.png": {
+      "path": "/images/library-study-essay.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A man in a sweater and glasses studies at a desk lamp-lit in a library at dusk, surrounded by tall bookshelves and large windows.",
+      "subjectTags": [
+        "library",
+        "student",
+        "studying",
+        "bookshelves",
+        "books",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T14:21:00.265Z",
+      "sourceEtag": "7995d18d5257d3353f69192253e6fcc4"
+    },
+    "/images/private-laptop-desk.png": {
+      "path": "/images/private-laptop-desk.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A minimal home workspace: a closed tan laptop on a light wood desk with a notebook, pencil, and a small vase of flowers against white paneled walls.",
+      "subjectTags": [
+        "desk",
+        "laptop",
+        "minimal",
+        "workspace",
+        "home",
+        "flowers"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T14:21:00.265Z",
+      "sourceEtag": "204629d58445e54123d24243f9a5920f"
+    },
+    "/images/typing-hands-laptop.png": {
+      "path": "/images/typing-hands-laptop.png",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Black-and-white close-up of hands wearing bracelets typing on a laptop keyboard near a window with blurred buildings in the background.",
+      "subjectTags": [
+        "typing",
+        "laptop",
+        "hands",
+        "black-and-white",
+        "keyboard",
+        "workspace"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T14:21:00.265Z",
+      "sourceEtag": "8043b9f1665c19776e0696f9a9013409"
+    },
+    "/images/writer-desk-notes.png": {
+      "path": "/images/writer-desk-notes.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Overhead view of a desk with open notebooks of handwritten pages marked in red pen corrections, sticky notes, a crumpled paper ball, and a wooden pencil.",
+      "subjectTags": [
+        "writing",
+        "editing",
+        "notebook",
+        "handwriting",
+        "desk",
+        "red-pen"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T14:21:00.265Z",
+      "sourceEtag": "906432b9fabd630bb5cc004b5245ef21"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-06T14:21:00.265Z"
+  }
+}

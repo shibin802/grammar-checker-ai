@@ -1,0 +1,56 @@
+{
+  "title": "Privacy Policy - Grammar Checker AI",
+  "description": "Grammar Checker AI privacy policy: free grammar checks run in your browser with nothing uploaded; only paid AI rewrites reach this site's server. How to ask for deletion.",
+  "h1": "Privacy policy",
+  "heroText": "This page states what happens to the text you paste here and to the data a paid plan creates. The short version: a free grammar check never leaves your device, and the only uploads are the texts you send for a paid AI rewrite.",
+  "ctas": [
+    {
+      "label": "Try a free grammar check",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "free-check",
+      "title": "The free check",
+      "body": "The grammar, spelling and punctuation analysis runs in your browser on your own device. Your draft is never uploaded or stored by the site, and no account is needed for it."
+    },
+    {
+      "id": "paid-rewrites",
+      "title": "Paid AI rewrites",
+      "body": "A paid AI rewrite sends your input to the site's server, which produces the rewrite and returns it. This is the only time your text is uploaded. The input is used to produce your result and, while it is kept, to test and improve this tool's quality; it is never sold or shared with advertisers, and it is deleted automatically after at most 7 days."
+    },
+    {
+      "id": "accounts-and-payments",
+      "title": "Accounts and payments",
+      "body": "Paid plans are bought through checkout and payment is handled by Stripe. Stripe processes your payment details under its own terms; this site never sees your card number. Your account with the site holds only what it needs to track your plan's monthly allowance."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights and how to use them",
+      "body": "You can ask what data is held about you, or ask for it to be deleted, through the form on the contact page. Name the email address the purchase was made with so the request can be matched to the account. Deletion requests are carried out promptly.",
+      "items": [
+        {
+          "title": "Contact",
+          "body": "Privacy questions and deletion requests go through the contact page form."
+        }
+      ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Grammar Checker AI"
+    },
+    "url": "https://site.example/privacy/"
+  }
+}

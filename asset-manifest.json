@@ -1,0 +1,16 @@
+{
+  "available": [
+    "/images/about-local-device.png",
+    "/images/library-study-essay.png",
+    "/images/private-laptop-desk.png",
+    "/images/typing-hands-laptop.png",
+    "/images/vision-manifest.json",
+    "/images/writer-desk-notes.png",
+    "/images/entities/cmp-check-limit.svg",
+    "/images/entities/cmp-rewrites.svg",
+    "/images/entities/cmp-queue.svg",
+    "/images/entities/cmp-handling.svg",
+    "/images/entities/cmp-price.svg"
+  ],
+  "missing": []
+}
