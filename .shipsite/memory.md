@@ -21,4 +21,4 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
-_(none yet)_
+- 2026-12-07 · PricingPage.tsx renders section "items" as {title, body} objects; plain strings in content/pricing.json render as empty tier cards (title/body undefined). Keep new/edited pricing items as objects. — why: Finding 5 of the post-launch repair: all three tier cards rendered blank except the CTA because items were strings; fixed by converting them to objects with every word kept. (from run_3e31f9d7-b2c)

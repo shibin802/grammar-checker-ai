@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "One paste, one click, corrections you accept by hand. The checker reads your text where it is — in your browser — and highlights every fix it finds, so nothing is changed without your say-so.",
+      "body": "One paste, one click, corrections you accept by hand. The checker reads your text where it is — in your browser — and highlights every fix it finds, so nothing is changed without your say-so. Curious what happens under the hood? [How AI grammar checkers work](/methodology/) walks through the parsing, rule-matching and AI model pass step by step.",
       "steps": [
         {
           "title": "Paste your draft",
