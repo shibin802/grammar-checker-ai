@@ -1,0 +1,108 @@
+{
+  "title": "How Do AI Grammar Checkers Work? A Plain-English Guide",
+  "description": "How AI grammar checkers work: the parsing, rule-matching and AI model pass, what they catch beyond spellcheck, where they err, and how this checker runs in your browser.",
+  "h1": "How Do AI Grammar Checkers Work?",
+  "heroText": "Paste a sentence and three things happen in quick succession: your text is parsed into structure, matched against grammar rules, and read by an AI model that judges meaning and flow. This page walks through each stage in plain English, shows a worked example, and explains where suggestions deserve your suspicion before you click Accept.",
+  "ctas": [
+    {
+      "label": "Try the free checker",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what the paid plans add",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "pipeline",
+      "title": "What happens when you paste your text",
+      "body": "The check runs as a short pipeline, and each stage catches a different kind of mistake. First, the parsing stage: the checker splits your text into sentences, tags each word's role, and builds a rough map of which words belong together — who did what to whom. Second, rule matching: that map is compared against known grammar rules, so a singular subject sitting next to a plural verb or a doubled negative gets flagged with a specific correction. Third, the AI model pass: a language model reads the flagged text in context and weighs whether each suggestion actually fits the meaning, which is how the checker can tell a real error from a rare construction a rule alone would misjudge. What you see at the end is the combined output: underlined errors, each with its category and a one-click fix, plus an explanation of why the change is proposed. The three stages overlap on purpose — rules are fast and precise on clear-cut errors, and the model pass catches what no finite rule list can. Paste the same draft twice and you get the same result each time, because the check is deterministic at the rule stage.",
+      "items": [
+        {
+          "title": "1. Parsing",
+          "body": "Your text is split into sentences and each word's grammatical role is identified, so the checker knows which words form a subject, a verb and an object."
+        },
+        {
+          "title": "2. Rule matching",
+          "body": "The parsed text is compared against grammar, spelling and punctuation rules. Clear-cut errors — a doubled negative, a missing comma, a misspelled word — are flagged here."
+        },
+        {
+          "title": "3. The AI model pass",
+          "body": "A language model reads the text in context and weighs each flag against meaning, catching errors that no fixed rule list can describe."
+        }
+      ]
+    },
+    {
+      "id": "rules-vs-ai",
+      "title": "Rule-based checking vs AI checking",
+      "body": "A rule-based checker is a large list of if-then tests: if a singular noun is followed by a plural verb, flag it. Rules are fast, predictable and explainable — you can trace exactly why a correction was offered. But English resists fixed rules. A rule can check that a verb agrees with its subject, yet it cannot tell whether \"the team is\" or \"the team are\" reads naturally in your sentence, and a strict rule list applied blindly flags correct but unusual phrasing. An AI checker works differently: a language model trained on enormous amounts of English predicts how the sentence should read and compares that with what you wrote. It handles context, word order and tone, but it is a probability machine — it can confidently propose a change that suits the style of its training data better than your intent. That is why serious tools combine the two: rules carry the clear-cut, checkable errors, and the AI pass adds judgment on everything context-dependent. Neither alone is as good as both together.",
+      "items": [
+        {
+          "title": "What rules are good at",
+          "body": "Deterministic errors with a correct answer: agreement, spelling, doubled negatives, punctuation. Fast, free to run, and every flag comes with a traceable reason."
+        },
+        {
+          "title": "What AI is good at",
+          "body": "Everything that depends on context: word order, natural phrasing, tone, and whether a technically valid sentence actually says what you meant."
+        },
+        {
+          "title": "Why they are combined",
+          "body": "Rules alone over-flag unusual-but-correct writing; AI alone can invent plausible-but-wrong fixes. Together, each covers the other's blind spot."
+        }
+      ]
+    },
+    {
+      "id": "beyond-spellcheck",
+      "title": "What AI catches that a spellchecker misses",
+      "body": "A spellchecker asks one question: is this a real word? An AI grammar checker asks a bigger one: does this sentence work? Here is the same sentence with a spellchecker's verdict and then what a full AI check finds — nothing in it is misspelled, which is exactly why spellcheck alone passes it:",
+      "items": [
+        {
+          "title": "Word order",
+          "body": "\"I very much like this course\" is fine; \"I like very much this course\" is not — spellcheck sees only correctly spelled words. AI checkers read the sequence and reorder it: \"I like this course very much.\""
+        },
+        {
+          "title": "Agreement",
+          "body": "\"The results shows a clear trend\" slips past a spellchecker — \"shows\" is a word. Agreement checking links \"results\" to \"shows\" across the verb and corrects it to \"show\"."
+        },
+        {
+          "title": "Tone",
+          "body": "\"Kindly do the needful at the earliest\" is grammatically clean but reads dated in an email to a Western employer. AI checking can suggest \"Please take care of this as soon as possible\" — a rewrite, not a correction."
+        },
+        {
+          "title": "Clarity",
+          "body": "\"Despite of the delay, which was caused by factors outside of our control, we was able to deliver\" stacks errors no single rule names. AI checking untangles the hedging, fixes \"was\" to \"were\", and tightens the sentence into one readable line."
+        }
+      ]
+    },
+    {
+      "id": "disclaimer",
+      "title": "Where AI suggestions go wrong",
+      "body": "AI grammar checking is a strong first reader, not an authority. It over-corrects — flattening deliberate style, dialect or emphasis into \"safer\" generic English — and occasionally proposes a change that breaks your meaning. Before accepting a suggestion, ask two questions: does the explanation make sense, and does the sentence still say what I intended? If a fix changes your tone or deletes something you wrote on purpose, dismiss it. Suggestions are generated automatically and are not a human guarantee; the final judgment on every sentence stays with you, the writer."
+    },
+    {
+      "id": "data-handling",
+      "title": "How this site's checker runs",
+      "body": "The free check on this site is different from most cloud tools: it runs entirely in your browser. Your text is parsed, rule-checked and corrected on your own device — it is never uploaded to a server, so there is nothing sent that could be stored or read. No account or sign up is required, and there is no limit on how many checks you run. Open the checker, paste your draft, and see the corrections immediately. The paid upgrade — full sentence rewrites on a stronger cloud model — is the only feature that sends text to a server, and it is clearly labelled as such before you use it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do AI grammar checkers work on a phone?",
+      "answer": "Yes. Because the free check runs in your browser rather than as an installed app, it behaves the same on a phone as on a desktop: paste your text, review the underlined corrections, and copy the fixed version. Nothing to install."
+    },
+    {
+      "question": "Can an AI grammar checker replace learning grammar?",
+      "answer": "It replaces the panic, not the learning. Every correction on this site comes with the reason it was proposed, so a repeated mistake — say, subject-verb agreement — is one you can eventually stop making. Use the checker to catch what you cannot yet see, and read the explanations to close the gap."
+    },
+    {
+      "question": "Is an AI grammar checker better than a human proofreader?",
+      "answer": "It is faster, free and available at the moment you finish writing, which is when you actually need it. A skilled human proofreader still outperforms it on voice, intent and subject-matter judgment. The practical order is: run the AI check first to clear the mechanical errors, then ask a human to read anything whose stakes justify it."
+    },
+    {
+      "question": "Why did the checker flag something I wrote on purpose?",
+      "answer": "Most likely because the sentence is unusual enough that the rules or the model read it as an error. Dialect forms, deliberate fragments and stylistic emphasis are the usual causes. Every suggestion has a Dismiss option — use it whenever the correction would flatten something you chose, as explained in the section above."
+    }
+  ]
+}

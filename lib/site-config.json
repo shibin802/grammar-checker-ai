@@ -238,12 +238,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "role": "guide",
+      "title": "How Do AI Grammar Checkers Work? A Plain-English Guide",
+      "description": "How AI grammar checkers work: the parsing, rule-matching and AI model pass, what they catch beyond spellcheck, where they err, and how this checker runs in your browser.",
+      "index": true,
+      "navLabel": "How it works",
+      "lastModified": "2026-12-09",
+      "canonical": "/methodology/"
     }
   ],
   "nav": [
     {
       "label": "Grammar Checker",
       "href": "/"
+    },
+    {
+      "label": "How it works",
+      "href": "/methodology/"
     },
     {
       "label": "Pricing",
@@ -1281,5 +1296,8 @@
       "google_sign_in",
       "live_payment_keys"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-DBKNKZJ7MS"
   }
 }
