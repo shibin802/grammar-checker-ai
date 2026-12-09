@@ -125,21 +125,31 @@ async function handleContact(request, env) {
   if (!message || message.length > 10000) {
     return json({ ok: false, error: "invalid_message" }, 400);
   }
-  const ip = clientIp(request);
+  const name = String(body?.name ?? "").trim().slice(0, 200);
+  // One row in the platform's contact contract: id "msg_" + 16 hex chars, the
+  // page path, a JSON payload with name, email and message, created_at. That
+  // is the shape the owner's inbox and QA's storage probe read.
+  const referer = request.headers.get("referer");
+  let path = "/contact/";
+  if (referer && referer.startsWith("http")) {
+    try { path = new URL(referer).pathname || path; } catch { /* keep the default */ }
+  }
   const recent = await env.DB
     .prepare(
-      "SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip = ? AND created_at > datetime('now', '-10 minutes')"
+      "SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE json_extract(payload, '$.email') = ? AND created_at > datetime('now', '-10 minutes')"
     )
-    .bind(ip)
+    .bind(email)
     .first();
   if ((recent?.n ?? 0) >= 5) {
     return json({ ok: false, error: "rate_limited" }, 429);
   }
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const id = "msg_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
   await env.DB
-    .prepare("INSERT INTO shipsite_contact_messages (email, message, ip) VALUES (?, ?, ?)")
-    .bind(email, message, ip)
+    .prepare("INSERT INTO shipsite_contact_messages (id, path, payload) VALUES (?, ?, ?)")
+    .bind(id, path, JSON.stringify({ name, email, message }))
     .run();
-  return json({ ok: true, stored: true });
+  return json({ ok: true, stored: true, id });
 }
 
 // Google OAuth. When the owner's client is not configured yet, a script gets

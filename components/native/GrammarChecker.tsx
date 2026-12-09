@@ -193,26 +193,42 @@ export default function GrammarChecker() {
     }
   }
 
-  // Marked text: applied fixes highlighted green, the rest struck in red.
+  // Marked text: applied fixes highlighted green (click to dismiss that one),
+  // everything not yet fixed struck in red (click to accept it). The marks
+  // are the per-item accept/dismiss controls; no second copy of each button.
   const marked = useMemo(() => {
     if (phase !== "success") return null;
     const parts: React.ReactNode[] = [];
     let cursor = 0;
-    const openSorted = [...open].sort((a, b) => a.start - b.start);
-    openSorted.forEach((c, i) => {
+    const ordered = [...corrections].sort((a, b) => a.start - b.start);
+    ordered.forEach((c, i) => {
       if (c.start < cursor) return;
       if (c.start > cursor) parts.push(checkedText.slice(cursor, c.start));
-      if (applied.has(c.id)) {
+      if (applied.has(c.id) && !dismissed.has(c.id)) {
         parts.push(
           <mark key={i} className="mark-fix">
-            {c.original === "" ? "" : c.suggestion}
-            {c.original === "" ? "." : ""}
+            <button
+              type="button"
+              className="mark-toggle"
+              title={s.dismiss}
+              aria-label={`${s.dismiss}: ${c.original === "" ? "end punctuation" : c.original}`}
+              onClick={() => dismiss(c.id)}
+            >
+              {c.original === "" ? "." : c.suggestion}
+            </button>
           </mark>
         );
       } else {
         parts.push(
           <mark key={i} className={`mark-error cat-${catSlug(c.category)}`} title={c.reason}>
-            {c.original || "·"}
+            <button
+              type="button"
+              className="mark-toggle"
+              aria-label={`${s.accept}: ${c.original || "·"} → ${c.suggestion}`}
+              onClick={() => accept(c.id)}
+            >
+              {c.original || "·"}
+            </button>
           </mark>
         );
       }
@@ -220,7 +236,7 @@ export default function GrammarChecker() {
     });
     parts.push(checkedText.slice(cursor));
     return parts;
-  }, [phase, checkedText, open, applied]);
+  }, [phase, checkedText, corrections, applied, dismissed, s]);
 
   const ready = text.trim().length > 0;
   const remaining = corrections.filter((c) => !applied.has(c.id)).length;
@@ -255,30 +271,33 @@ export default function GrammarChecker() {
           }}
         />
         <div className="checker-controls">
-          <div className="select-wrap">
-            <label className="visually-hidden" htmlFor="check-dialect">{s.dialectLabel}</label>
-            <select
-              id="check-dialect"
-              data-tool-input="dialect"
-              name="dialect"
-              value={dialect}
-              onChange={(e) => setDialect(e.target.value as Dialect)}
-              aria-label={s.dialectLabel}
-            >
-              {DIALECT_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value}>{o.label}</option>
-              ))}
-            </select>
-          </div>
+          <details className="more-options">
+            <summary>More options</summary>
+            <div className="select-wrap">
+              <label className="visually-hidden" htmlFor="check-dialect">{s.dialectLabel}</label>
+              <select
+                id="check-dialect"
+                data-tool-input="dialect"
+                name="dialect"
+                value={dialect}
+                onChange={(e) => setDialect(e.target.value as Dialect)}
+                aria-label={s.dialectLabel}
+              >
+                {DIALECT_OPTIONS.map((o) => (
+                  <option key={o.value} value={o.value}>{o.label}</option>
+                ))}
+              </select>
+            </div>
+            {text.length > 0 && (
+              <button type="button" className="link-quiet" data-tool-action="clear" onClick={clear}>
+                {s.clear}
+              </button>
+            )}
+          </details>
           <span className="word-count">{s.wordCounter(countWords(text))}</span>
           <span className="char-count" aria-live="polite">
             {s.charCounter(text.length)}
           </span>
-          {text.length > 0 && (
-            <button type="button" className="link-quiet" data-tool-action="clear" onClick={clear}>
-              {s.clear}
-            </button>
-          )}
         </div>
         <div className="capability-actions">
           <button
@@ -344,18 +363,6 @@ export default function GrammarChecker() {
                         </strong>
                         <small>{c.reason}</small>
                         <small className={`cl-cat cat-${catSlug(c.category)}`}>{c.category}</small>
-                      </span>
-                      <span className="cl-actions">
-                        {!applied.has(c.id) && (
-                          <button type="button" className="link-quiet" onClick={() => accept(c.id)}>
-                            {s.accept}
-                          </button>
-                        )}
-                        {applied.has(c.id) && !isDismissed && (
-                          <button type="button" className="link-quiet" onClick={() => dismiss(c.id)}>
-                            {s.dismiss}
-                          </button>
-                        )}
                       </span>
                     </li>
                     );
