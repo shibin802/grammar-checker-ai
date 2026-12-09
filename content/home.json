@@ -57,35 +57,8 @@
           "body": "should of changed, I have went through, would of known — the helper-verb and past-participle forms that autocomplete encourages."
         },
         {
-          "title": "Confusable words",
-          "body": "than/then, to/too, loose/lose, affect/effect — pairs that are each spelled correctly on their own and wrong in the sentence."
-        },
-        {
           "title": "Punctuation",
           "body": "missing end punctuation, doubled periods and missing apostrophes in contractions like dont, wont and cant."
-        },
-        {
-          "title": "Dialect spelling",
-          "body": "organise against organize, colour against color, centre against center — each dialect's list applied only when you pick it."
-        }
-      ]
-    },
-    {
-      "id": "on-your-device",
-      "title": "Your text stays on your device",
-      "body": "The free checker runs entirely in your browser. Nothing about your draft leaves the page while you work on it.",
-      "items": [
-        {
-          "title": "No upload",
-          "body": "No paste is uploaded, stored or logged — the check happens in the page you have open."
-        },
-        {
-          "title": "No account",
-          "body": "No account is needed to run it, and no sign-in screen stands between you and a result."
-        },
-        {
-          "title": "No leftovers",
-          "body": "Reloading clears everything — your draft lives only in the open tab."
         }
       ]
     },
@@ -111,40 +84,12 @@
           "body": "It works on English text, in the four dialects it offers."
         }
       ]
-    },
-    {
-      "id": "who-it-for",
-      "title": "Who it is for",
-      "body": "Built for the moments a second pair of eyes is not available:",
-      "items": [
-        {
-          "title": "Email writers",
-          "body": "Check a reply before the send button wins, and keep the fixes you agree with."
-        },
-        {
-          "title": "Students",
-          "body": "An essay checked before submission, without installing anything or creating an account."
-        },
-        {
-          "title": "Non-native speakers",
-          "body": "Every fix is explained, not silently applied, so each correction teaches the rule behind it."
-        },
-        {
-          "title": "Privacy-first writers",
-          "body": "Anyone who prefers a tool that never asks for an account for a basic check."
-        }
-      ]
-    },
-    {
-      "id": "start-checking",
-      "title": "Check your text now",
-      "body": "Paste a draft, see the corrections, accept the ones you agree with and copy the result. It is free, it needs no sign-up, and your text stays on your device."
     }
   ],
   "faq": [
     {
       "question": "Is this grammar checker really free?",
-      "answer": "Yes. The paste-and-check tool on this page is free — as many checks as you like, no account required. Paid plans add AI sentence rewrites on top of the corrections."
+      "answer": "Yes. The paste-and-check tool on this page is free — as many checks as you like, no account required. An example email is one click away above, if you want to see a full check before pasting your own draft."
     },
     {
       "question": "Does my text get uploaded anywhere?",
@@ -152,15 +97,11 @@
     },
     {
       "question": "What is the difference between a correction and a sentence rewrite?",
-      "answer": "A correction fixes a specific mistake: its to it's, there is to there are. A rewrite rephrases a whole sentence for flow. Corrections are free on this page; rewrites are part of the paid plans."
+      "answer": "A correction fixes a specific mistake: its to it's, there is to there are. A rewrite rephrases a whole sentence for flow. Full AI rewriting is where this category charges: [LanguageTool](https://languagetool.org/pricing) keeps AI sentence paraphrasing for its Premium tier, and [ProWritingAid](https://prowritingaid.com/pricing) limits free rewriting to a few runs a day. Our plans are on the [pricing page](/pricing/)."
     },
     {
       "question": "Can I check a long document?",
-      "answer": "Yes, in sections. One pass takes up to 3,000 characters, so split a long report into parts, check each, and paste the corrected text back together. Nothing you type leaves your device."
-    },
-    {
-      "question": "Which languages does it support?",
-      "answer": "English only, in four dialects: US, UK, Canadian and Australian. The dialect changes which spelling and usage rules apply."
+      "answer": "Yes, in sections. Split a long report into parts, check each, and paste the corrected text back together. Nothing you type leaves your device."
     }
   ],
   "schema": {
@@ -202,7 +143,7 @@
             "name": "Is this grammar checker really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. It runs in your browser with no account to create and no payment step — up to 3,000 characters per check, as many checks as you like. The only paid feature is cloud sentence rewriting."
+              "text": "Yes. The paste-and-check tool on this page is free — as many checks as you like, no account required. An example email is one click away above, if you want to see a full check before pasting your own draft."
             }
           },
           {
@@ -210,7 +151,7 @@
             "name": "Does my text get uploaded anywhere?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Free checks run locally in your browser, and your text never leaves your device. The one exception is a paid cloud rewrite: sending your text to the rewrite model is what that feature is."
+              "text": "No. The free check runs entirely in your browser — the text never leaves the page. Only a paid AI rewrite sends your corrected text to the server, over an encrypted connection; it is kept for at most 7 days, used only to produce your rewrite and improve the service, and then deleted automatically."
             }
           },
           {
@@ -218,7 +159,7 @@
             "name": "What is the difference between a correction and a sentence rewrite?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A correction fixes a mechanical mistake: wrong tense, missing comma, confused word pair. A rewrite rebuilds the whole sentence for clarity or tone on a stronger cloud model. Full AI rewriting is where this category charges: LanguageTool keeps AI sentence paraphrasing for its Premium tier, and ProWritingAid limits free rewriting to a few runs a day. Our plans are on the pricing page."
+              "text": "A correction fixes a specific mistake: its to it's, there is to there are. A rewrite rephrases a whole sentence for flow. Full AI rewriting is where this category charges: LanguageTool keeps AI sentence paraphrasing for its Premium tier, and ProWritingAid limits free rewriting to a few runs a day. Our plans are on the pricing page."
             }
           },
           {
@@ -226,15 +167,7 @@
             "name": "Can I check a long document?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, in sections. Split a 900-word essay into its introduction and first half, then the rest, check each part, and paste the corrected text back together. Fewer characters per pass also keeps the list of corrections readable."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which languages does it support?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "English only. The correction rules, the confused-word lists and the rewrite model are all built for English text. If you need another language, tell us through the contact form."
+              "text": "Yes, in sections. Split a long report into parts, check each, and paste the corrected text back together. Nothing you type leaves your device."
             }
           }
         ]

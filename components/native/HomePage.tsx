@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
@@ -82,27 +81,8 @@ export default function HomePage({ route, content, config }: { route: Route; con
           </div>
         </div>
 
-        {byId.get("who-it-for") !== undefined && (
-          <div className="container">
-            <CardsSection section={byId.get("who-it-for") as Section} />
-            <figure className="media-card">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/library-study-essay.png" alt="A student working on an essay at a library desk" loading="lazy" />
-            </figure>
-          </div>
-        )}
-
         <FaqList faq={(content.faq ?? []) as Array<{ question: string; answer: string }>} />
 
-        <div className="container">
-          <section className="page-section">
-            <h2>{s.closingTitle}</h2>
-            <div className="closing">
-              <p className="prose"><CopyInline text={s.closingBody} /></p>
-              <Link className="btn btn-primary" href="#start-checking">{s.closingCta}</Link>
-            </div>
-          </section>
-        </div>
       </main>
       <SiteFooter config={config} />
     </>
