@@ -55,6 +55,12 @@
 .hero-band h1 { color: #fff; max-width: 22ch; }
 .hero-band .lead { color: #DCE9E5; margin: 0; }
 .hero-band .lead a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+/* The hero band paints a dark ground, so its secondary button cannot keep the
+   recipe's dark-on-transparent look (ink #0E4F46 on #0E4F46): it sets its own
+   light ink and border, and a translucent white hover that keeps that ink. */
+.hero-band .btn-secondary { color: #fff; border-color: rgba(255,255,255,.85); }
+.hero-band .btn-secondary:hover { background: rgba(255,255,255,.14); }
+.hero-band .btn-secondary:active { background: rgba(255,255,255,.24); }
 
 /* Checker card */
 .checker { display: grid; grid-template-columns: 3fr 2fr; gap: var(--space-4); padding: var(--space-4); margin-top: calc(-1 * var(--space-5)); position: relative; box-shadow: 0 8px 28px rgba(26,36,33,.12); }
