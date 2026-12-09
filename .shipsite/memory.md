@@ -21,4 +21,5 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-09 · Analytics tags load only from lib/site-config.json's analyticsTags via components/AnalyticsTags.tsx, in the layout, on the production build only (NEXT_PUBLIC_BUILD_ENV=production); never hard-code a tag id into a compone — why: Shipsite's read of the production page found GA4 missing; the loader was added in run_29266c15-20a (verified: prod build loads gtag with G-DBKNKZJ7MS, preview build loads none). (from run_29266c15-20a)
 - 2026-12-07 · PricingPage.tsx renders section "items" as {title, body} objects; plain strings in content/pricing.json render as empty tier cards (title/body undefined). Keep new/edited pricing items as objects. — why: Finding 5 of the post-launch repair: all three tier cards rendered blank except the CTA because items were strings; fixed by converting them to objects with every word kept. (from run_3e31f9d7-b2c)

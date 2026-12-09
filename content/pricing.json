@@ -1,6 +1,6 @@
 {
   "title": "Pricing - Grammar Checker AI",
-  "description": "Grammar Checker AI: free checks on your own device, paid cloud sentence rewrites from $9 a month coming soon ($2 for your first month of Pro at launch). Cancel anytime.",
+  "description": "Grammar Checker AI pricing: how much AI grammar checkers cost at Grammarly, LanguageTool and ProWritingAid, what each free version covers, and our plans - free on-device checks, paid cloud rewrites from $9 a month coming soon.",
   "h1": "Grammar Checker AI pricing",
   "heroText": "Every plan starts from the same free check: grammar, spelling and punctuation corrections on your own device, with no sign up. The paid plans add what a device cannot do: full sentence rewrites on a stronger cloud model, plus headroom for longer texts and heavier months.",
   "ctas": [
@@ -27,7 +27,7 @@
   ],
   "sections": [
     {
-      "body": "The free check is the whole on-device tool: paste a draft of up to 3,000 characters per check, as many checks as you like, pick your English dialect, and get every correction with Accept, Dismiss, Fix all and Copy. It needs no account. Pro adds the one thing the browser cannot do: cloud AI rewrites of your sentences, with a monthly allowance. Studio raises the check limit to 50,000 characters, raises the rewrite allowance, lifts the file-size cap on uploads and puts your jobs on a priority queue.",
+      "body": "One free plan and two paid ones, and nothing held back on the free plan. Free is the whole on-device checker - every correction, every English dialect, no account. The paid tiers exist for the one job a browser cannot do: rebuilding sentences on a stronger cloud model, with a monthly allowance. Studio adds headroom for drafts that outgrow the free per-check limit, lifts the file-size cap on uploads and puts your jobs on a priority queue.",
       "id": "plans",
       "items": [
         {
@@ -115,6 +115,56 @@
       "title": "What the tiers differ on"
     },
     {
+      "body": "The three tools that lead this category all charge for their strongest AI features and ration the free tier with tight daily or monthly limits. Their prices below were read on each provider's own pricing page on 6 December 2026: [Grammarly](https://www.grammarly.com/plans) shows Pro at €12 a month with no annual price on the page, [LanguageTool](https://languagetool.org/pricing) only renders its Premium price at checkout behind a 20% discount timer, and [ProWritingAid](https://prowritingaid.com/pricing) charges €30 a month or €120 a year (about €10 a month) and sells a €399 one-time licence. Annual billing at all three works out to roughly 8-10 months of the monthly price, so it only pays if you keep the plan a full year. Grammar Checker AI's Pro at $9 a month undercuts all three monthly prices, and its free check is metered by length per check, not by a count of rewrites a day.",
+      "id": "what-checkers-cost",
+      "items": [],
+      "steps": [],
+      "table": {
+        "caption": "Free versions and paid prices across leading AI grammar checkers",
+        "columns": [
+          "Checker",
+          "What the free version covers",
+          "What the paid tiers charge"
+        ],
+        "lastCheckedAt": "2026-12-06",
+        "rows": [
+          {
+            "cells": [
+              "Grammarly",
+              "Grammar, spelling and punctuation corrections plus tone checks, and 100 AI prompts a month. No full-sentence rewrites, plagiarism checks or AI detection on the free tier.",
+              "Pro: €12 a month - 2,000 AI prompts, full-sentence rewrites, plagiarism and AI detection. No annual price is shown on the pricing page."
+            ],
+            "observedAt": "2026-12-06"
+          },
+          {
+            "cells": [
+              "LanguageTool",
+              "Basic: grammar, spelling and punctuation checks on texts of up to 2,000 characters per field, and 3 AI rephrases a day.",
+              "Premium: the price renders at checkout, with a 20% discount timer counting down on the page. Premium raises texts to 150,000 characters, adds AI sentence rephrasing, a personal style guide and a custom dictionary, and bills monthly, quarterly, yearly or two-yearly."
+            ],
+            "observedAt": "2026-12-06"
+          },
+          {
+            "cells": [
+              "ProWritingAid",
+              "10 AI rephrases a day and 2 style reports a day, on texts of up to 500 words.",
+              "Premium: €30 a month or €120 a year. Premium Pro: €36 a month or €144 a year. A €399 one-time licence exists, with a 3-day refund window."
+            ],
+            "observedAt": "2026-12-06"
+          },
+          {
+            "cells": [
+              "Grammar Checker AI",
+              "The whole on-device checker: every grammar, spelling and punctuation correction, all English dialects, checks of up to 3,000 characters as often as you like, no account, nothing uploaded.",
+              "Pro: $9 a month ($2 first month), 200 rewrites a month. Studio: $19 a month, 900 rewrites a month and a 50,000-character check limit. Both coming soon."
+            ],
+            "observedAt": "2026-12-06"
+          }
+        ]
+      },
+      "title": "How much AI grammar checkers cost"
+    },
+    {
       "body": "A short list of the questions buyers actually ask, answered the way billing works.",
       "id": "faq",
       "items": [],
@@ -124,7 +174,7 @@
   ],
   "faq": [
     {
-      "answer": "The free check: grammar, spelling and punctuation corrections that run on your own device — up to 3,000 characters per check, as many checks as you like, no account, nothing uploaded. Cloud sentence rewrites are the paid feature; there is no free trial of them.",
+      "answer": "Every correction the on-device engine can make — grammar, spelling and punctuation in all English dialects — with no account and nothing uploaded. The paid feature is the cloud sentence rewrite: a stronger model rebuilding whole sentences, within a monthly allowance. There is no free trial of the cloud rewrites.",
       "question": "What do I get without paying?"
     },
     {
@@ -156,7 +206,7 @@
             "name": "What do I get without paying?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free check: grammar, spelling and punctuation corrections that run on your own device — up to 3,000 characters per check, as many checks as you like, no account, nothing uploaded. Cloud sentence rewrites are the paid feature; there is no free trial of them."
+              "text": "Every correction the on-device engine can make — grammar, spelling and punctuation in all English dialects — with no account and nothing uploaded. The paid feature is the cloud sentence rewrite: a stronger model rebuilding whole sentences, within a monthly allowance. There is no free trial of the cloud rewrites."
             }
           },
           {

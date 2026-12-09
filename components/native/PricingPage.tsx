@@ -9,6 +9,70 @@ import { FaqList, Paragraphs, CopyInline, type Section } from "@/components/site
 
 type PlanCta = { label: string; product?: string; action?: string; href?: string; primary?: boolean };
 
+type TableShape = {
+  caption?: string;
+  columns: string[];
+  rows: Array<{ cells: string[]; observedAt?: string } | string[]>;
+  lastCheckedAt?: string;
+};
+
+const MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+] as const;
+
+function formatDate(iso?: string): string | undefined {
+  if (iso === undefined) return undefined;
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return undefined;
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
+function SectionTable({ table }: { table: TableShape }) {
+  const checked = formatDate(table.lastCheckedAt);
+  return (
+    <>
+      <div className="table-wrap">
+        <table className="cmp-table">
+          {table.caption !== undefined && <caption>{table.caption}</caption>}
+          <thead>
+            <tr>
+              {table.columns.map((col) => (
+                <th key={col} scope="col">
+                  {col}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((row, i) => {
+              const cells = Array.isArray(row) ? row : row.cells;
+              return (
+                <tr key={i}>
+                  {cells.map((cell, j) =>
+                    j === 0 ? (
+                      <th key={j} scope="row">
+                        {cell}
+                      </th>
+                    ) : (
+                      <td key={j}>{cell}</td>
+                    )
+                  )}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {checked !== undefined && (
+        <p className="table-note">
+          Prices and free-tier limits last checked on {checked} on each provider's own pricing page.
+        </p>
+      )}
+    </>
+  );
+}
+
 const CHECKOUT: Record<string, string> = {
   pro: "pro",
   "pro-annual": "pro-annual",
@@ -51,13 +115,9 @@ export default function PricingPage({
     );
   }
 
-  const table = comparison?.table as
-    | {
-        caption?: string;
-        columns: string[];
-        rows: Array<{ cells: string[] } | string[]>;
-      }
-    | undefined;
+  const table = comparison?.table as TableShape | undefined;
+  const market = byId.get("what-checkers-cost");
+  const marketTable = market?.table as TableShape | undefined;
 
   return (
     <>
@@ -115,38 +175,21 @@ export default function PricingPage({
                   <Paragraphs body={comparison?.body ?? ""} />
                 </div>
               )}
-              <div className="table-wrap">
-                <table className="cmp-table">
-                  {table.caption !== undefined && <caption>{table.caption}</caption>}
-                  <thead>
-                    <tr>
-                      {table.columns.map((col) => (
-                        <th key={col} scope="col">
-                          {col}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {table.rows.map((row, i) => {
-                      const cells = Array.isArray(row) ? row : row.cells;
-                      return (
-                        <tr key={i}>
-                          {cells.map((cell, j) =>
-                            j === 0 ? (
-                              <th key={j} scope="row">
-                                {cell}
-                              </th>
-                            ) : (
-                              <td key={j}>{cell}</td>
-                            )
-                          )}
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+              <SectionTable table={table} />
+            </section>
+          </div>
+        )}
+
+        {market !== undefined && (
+          <div className="container">
+            <section id={market.id} className="page-section">
+              <h2>{market.title}</h2>
+              {market.body !== undefined && market.body !== "" && (
+                <div className="prose lead-block">
+                  <Paragraphs body={market.body ?? ""} />
+                </div>
+              )}
+              {marketTable !== undefined && <SectionTable table={marketTable} />}
             </section>
           </div>
         )}
