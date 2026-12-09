@@ -205,6 +205,7 @@
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: var(--space-4);
   margin-top: var(--space-4);
+  align-items: stretch;
 }
 .plan-card {
   background: var(--surface);
@@ -227,7 +228,8 @@
   letter-spacing: 0.02em;
 }
 .plan-card h3 { margin: 0; }
-.plan-card p { margin: 0; flex: 1; }
+.plan-card p { margin: 0; }
+.plan-card ul { flex: 1; margin-bottom: 0; }
 .plan-card .btn { width: 100%; justify-content: center; }
 
 /* Comparison table */
