@@ -109,7 +109,10 @@
 .page-section { padding: var(--space-5) 0; }
 .page-section > h2 { margin-bottom: var(--space-3); }
 .lead-block { margin-bottom: var(--space-3); }
-.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-3); }
+/* Reading measure: card paragraphs are body text, so each card gets the full
+   column width (45-90 characters a line); a one-column card grid also keeps
+   the cards readable inside .split and .article-col columns. */
+.card-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-3); }
 .card h3, .card-muted h3 { margin-bottom: var(--space-1); font-size: var(--step-0); }
 .steps-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-3); counter-reset: step; }
 .steps-row li { display: flex; gap: var(--space-2); }
@@ -191,7 +194,7 @@
 .legal-col { max-width: 72ch; padding-block: var(--space-6) var(--space-7); }
 .narrow-with-aside {
   display: grid;
-  grid-template-columns: minmax(0, 68ch) minmax(220px, 300px);
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
   gap: var(--space-6);
   align-items: start;
   padding-block: var(--space-6) var(--space-7);
@@ -208,10 +211,15 @@
 /* Pricing */
 .plan-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: 1fr;
   gap: var(--space-4);
   margin-top: var(--space-4);
   align-items: stretch;
+}
+/* Tiers sit side by side on desktop, two per row: wide enough that each
+   card's paragraphs keep a 45-90 character reading measure. */
+@media (min-width: 861px) {
+  .plan-grid { grid-template-columns: repeat(2, 1fr); }
 }
 .plan-card {
   background: var(--surface);
@@ -271,8 +279,16 @@
 .form-status[data-state="ok"] { color: var(--accent-deep); }
 .form-status[data-state="error"] { color: var(--correction); }
 
+/* The article always takes the wide column and the aside (form, index) the
+   narrow one, whatever the DOM order — the contact page leads with the form
+   on mobile but must not push its reading text into the 300px column. */
+.narrow-with-aside > .article-col { grid-column: 1; grid-row: 1; min-width: 0; max-width: 68ch; }
+.narrow-with-aside > .aside-col { grid-column: 2; grid-row: 1; min-width: 0; }
+
 @media (max-width: 900px) {
   .narrow-with-aside { grid-template-columns: minmax(0, 1fr); }
+  .narrow-with-aside > .article-col,
+  .narrow-with-aside > .aside-col { grid-column: auto; grid-row: auto; max-width: none; }
   .aside-col { border-left: 0; padding-left: 0; }
 }
 
@@ -331,3 +347,39 @@ mark.mark-error.cat-capitalization { background: #ebeef1; text-decoration-color:
 /* Pricing page reading measure: body paragraphs at 45-75 characters a line
    (finding A26); cards, table cells and the footer keep their own widths. */
 .page-pricing p { max-width: 62ch; }
+
+/* Tool control economy (P5): the dialect setting and Clear are rarely used,
+   so they fold behind one "More options" toggle beside the counters. */
+.more-options { font-size: 0.9rem; }
+.more-options summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 600;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.more-options summary::-webkit-details-marker { display: none; }
+.more-options summary::before { content: "▸"; font-size: 0.8em; }
+.more-options[open] summary::before { content: "▾"; }
+.more-options summary:hover { color: var(--ink); }
+.more-options .select-wrap { margin-top: 8px; }
+.more-options .link-quiet { margin-top: 8px; }
+
+/* The in-text marks are the per-item accept/dismiss controls: a button reset
+   to the mark's own look, underlined so both states read as actionable. */
+button.mark-toggle {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: inherit;
+  border-radius: 2px;
+}
+button.mark-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
