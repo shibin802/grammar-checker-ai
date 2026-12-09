@@ -4,10 +4,27 @@ import type { PageContent } from "@/lib/content";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { FaqList, Paragraphs, CopyInline, type Section } from "@/components/site/Sections";
 
-// Pricing: the tiers side by side, one comparison table, the billing FAQ.
-// Every paid card's call to action is that tier's own checkout link.
+// Pricing: the tiers side by side (name, price, what it includes, one CTA),
+// one comparison table, the billing FAQ. Free-first launch: a paid tier's
+// call to action shows as coming soon, with no checkout control to click.
 
 type PlanCta = { label: string; product?: string; action?: string; href?: string; primary?: boolean };
+
+// A plan card: the tier's title, body and one CTA (content/pricing.json).
+type PlanItem = {
+  title?: string;
+  body?: string;
+};
+
+// Presentation only: each card leads with the tier's price, derived from the
+// prices the approved copy itself states. No new facts.
+const PLAN_PRICE: Record<string, string> = {
+  Free: "$0",
+  Pro: "$9 a month",
+  "Pro yearly": "$84 a year",
+  Studio: "$19 a month",
+  "Studio yearly": "$168 a year",
+};
 
 type TableShape = {
   caption?: string;
@@ -153,12 +170,17 @@ export default function PricingPage({
                         : item.title === "Studio yearly"
                           ? "studio-annual"
                           : "";
+                const plan = item as unknown as PlanItem;
                 const featured = product === "pro";
+                const price = PLAN_PRICE[plan.title ?? ""];
+                const badge = featured ? "Most popular" : undefined;
                 return (
                   <div key={i} className={featured ? "card plan-card featured" : "card plan-card"}>
-                    <h3>{item.title}</h3>
-                    <p><CopyInline text={item.body} /></p>
-                    {planCta(product, featured ? "btn btn-primary" : "btn btn-secondary")}
+                    {badge !== undefined && <span className="plan-badge">{badge}</span>}
+                    <h3>{plan.title}</h3>
+                    {price !== undefined && <div className="plan-price">{price}</div>}
+                    <p><CopyInline text={plan.body ?? ""} /></p>
+                    <div className="plan-cta">{planCta(product, featured ? "btn btn-primary" : "btn btn-secondary")}</div>
                   </div>
                 );
               })}
