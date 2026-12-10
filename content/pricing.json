@@ -54,7 +54,8 @@
             "cells": [
               "Cloud AI rewrites per month",
               "None",
-              "200"
+              "200",
+              "900"
             ],
             "status": "working",
             "recordKey": "pricing-rewrites",
@@ -64,7 +65,8 @@
             "cells": [
               "Max characters per check",
               "3,000",
-              "10,000"
+              "10,000",
+              "50,000"
             ],
             "status": "working",
             "recordKey": "pricing-chars",
@@ -74,6 +76,7 @@
             "cells": [
               "Where rewrites run",
               "On your device",
+              "Cloud",
               "Stronger cloud model"
             ],
             "status": "working",
@@ -84,7 +87,8 @@
             "cells": [
               "Where rewrites run — priority",
               "No",
-              "No"
+              "Yes",
+              "Yes"
             ],
             "status": "working",
             "recordKey": "pricing-queue",
