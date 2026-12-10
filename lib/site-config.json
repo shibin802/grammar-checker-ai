@@ -6,688 +6,367 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Grammar Checker AI — Free Online Grammar Check",
-    "description": "Free grammar checker AI in your browser: paste your text, get instant spelling, punctuation and clarity fixes, and copy the corrected draft. No sign-up.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Grammar Checker",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "701d9aea6de8839b1a0139c3ac890a36c22d8fd8155aa18289277037a571ec64",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:3273bb536d40556e9a34355a49c01e91cc65a4abe5e0b3e796e426eb49ca8522",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing — Grammar Checker AI",
-    "description": "Plans for Grammar Checker AI: a free in-browser grammar check, and subscriptions that add cloud AI sentence rewrites. Compare the limits, pick a plan, cancel anytime.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "5ab9392db125e6b9c1db162a9ee27b0e3e30727121428912ce0b8d87752dc0a5",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:f046ff5c695489e0530e1106587632364e759a86cc795cf274bcdb57400a8525",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/methodology/",
-    "contentKey": "methodology",
-    "title": "How Do AI Grammar Checkers Work — Grammar Checker AI",
-    "description": "How Grammar Checker AI checks your English: a dictionary and rules pass on your own device, then AI rewrite suggestions. Free to check, no sign-up.",
-    "index": true,
-    "canonical": "/methodology/",
-    "navLabel": "How It Works",
-    "role": "feature",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/methodology/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "8226d3ade0cf9e099cc150d26b6cac01cced4060ab28cb267e31b3826b026c17",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:4effbec890cd1bfb7becabccb220911cb2e4e80ec48b14a4098f38151a7d0f70",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "About Grammar Checker AI",
-    "description": "Who runs Grammar Checker AI, how the free on-device check and the paid AI rewrites work, and what the site does not do.",
-    "index": false,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "65aa159030d8762c7935d38e44d377c8e75cca4407153df0db42e2612ba0bc0f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:c7a1649bfdca177d40fcc46832d4056f35bde83de6eb49ac1727519ba205cff0",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Grammar Checker AI",
-    "description": "Write to the Grammar Checker AI owner through the message form: wrong results, missing features, billing questions and privacy requests.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1b788e0ec47edf4a2c2a3a144cf4c6f4b607ff224753f55920eea636cc6b4bf6",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:39fb7cf663419dc29bdcd6ccd6c31f90f6d1d44b5e8a008dacbe19cd0ec8c4e3",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy — Grammar Checker AI",
-    "description": "What Grammar Checker AI collects, what never leaves your device, what a paid rewrite sends, and how to request deletion.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:57fbb8ab01e77d9cd20bb073002ce6d62329c5560c05df2f0f5b6d21235f947f",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service — Grammar Checker AI",
-    "description": "The terms that govern your use of Grammar Checker AI: the free browser check, paid plans, acceptable use and liability.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:ad4f308754763b98ca9a0216f55025e4c22e0607e0c454a61010f16ebd0c4d24",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy — Grammar Checker AI",
-    "description": "How Grammar Checker AI uses cookies and local browser storage: what is kept on your device, what expires and how to control it.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:9d0e2c5ef120befff641b7ea3adca0c7d75197fba5df04522e9e6d4b6c3dcdf0",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/refund-policy/",
-    "contentKey": "refund-policy",
-    "title": "Refund and Cancellation Policy — Grammar Checker AI",
-    "description": "How to cancel a Grammar Checker AI plan, what cancelling does to your allowance, and when a refund is given.",
-    "index": false,
-    "canonical": "/refund-policy/",
-    "navLabel": "Refund Policy",
-    "role": "legal",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:bf67e5a536855ff997f0eff33063677afa959123cdc62e9857745169eb9d5119",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Grammar Checker AI — Free Online Grammar Check",
+      "description": "Free grammar checker AI in your browser: paste your text, get instant spelling, punctuation and clarity fixes, and copy the corrected draft. No sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Grammar Checker",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "701d9aea6de8839b1a0139c3ac890a36c22d8fd8155aa18289277037a571ec64",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:3273bb536d40556e9a34355a49c01e91cc65a4abe5e0b3e796e426eb49ca8522",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing — Grammar Checker AI",
+      "description": "Plans for Grammar Checker AI: a free in-browser grammar check, and subscriptions that add cloud AI sentence rewrites. Compare the limits, pick a plan, cancel anytime.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "5ab9392db125e6b9c1db162a9ee27b0e3e30727121428912ce0b8d87752dc0a5",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:f046ff5c695489e0530e1106587632364e759a86cc795cf274bcdb57400a8525",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "title": "How Do AI Grammar Checkers Work — Grammar Checker AI",
+      "description": "How Grammar Checker AI checks your English: a dictionary and rules pass on your own device, then AI rewrite suggestions. Free to check, no sign-up.",
+      "index": true,
+      "canonical": "/methodology/",
+      "navLabel": "How It Works",
+      "role": "feature",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/methodology/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8226d3ade0cf9e099cc150d26b6cac01cced4060ab28cb267e31b3826b026c17",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:4effbec890cd1bfb7becabccb220911cb2e4e80ec48b14a4098f38151a7d0f70",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Grammar Checker AI",
+      "description": "Who runs Grammar Checker AI, how the free on-device check and the paid AI rewrites work, and what the site does not do.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "65aa159030d8762c7935d38e44d377c8e75cca4407153df0db42e2612ba0bc0f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:c7a1649bfdca177d40fcc46832d4056f35bde83de6eb49ac1727519ba205cff0",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Grammar Checker AI",
+      "description": "Write to the Grammar Checker AI owner through the message form: wrong results, missing features, billing questions and privacy requests.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1b788e0ec47edf4a2c2a3a144cf4c6f4b607ff224753f55920eea636cc6b4bf6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:39fb7cf663419dc29bdcd6ccd6c31f90f6d1d44b5e8a008dacbe19cd0ec8c4e3",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Grammar Checker AI",
+      "description": "What Grammar Checker AI collects, what never leaves your device, what a paid rewrite sends, and how to request deletion.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:57fbb8ab01e77d9cd20bb073002ce6d62329c5560c05df2f0f5b6d21235f947f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service — Grammar Checker AI",
+      "description": "The terms that govern your use of Grammar Checker AI: the free browser check, paid plans, acceptable use and liability.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:ad4f308754763b98ca9a0216f55025e4c22e0607e0c454a61010f16ebd0c4d24",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy — Grammar Checker AI",
+      "description": "How Grammar Checker AI uses cookies and local browser storage: what is kept on your device, what expires and how to control it.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:9d0e2c5ef120befff641b7ea3adca0c7d75197fba5df04522e9e6d4b6c3dcdf0",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/refund-policy/",
+      "contentKey": "refund-policy",
+      "title": "Refund and Cancellation Policy — Grammar Checker AI",
+      "description": "How to cancel a Grammar Checker AI plan, what cancelling does to your allowance, and when a refund is given.",
+      "index": false,
+      "canonical": "/refund-policy/",
+      "navLabel": "Refund Policy",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:bf67e5a536855ff997f0eff33063677afa959123cdc62e9857745169eb9d5119",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    }
+  ],
   "nav": [
-  {
-    "label": "Grammar Checker",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  },
-  {
-    "label": "How It Works",
-    "href": "/methodology/"
-  }
-],
+    {
+      "label": "Grammar Checker",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "How It Works",
+      "href": "/methodology/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#f4f4f2",
-  "surface": "#ffffff",
-  "text": "#201b16",
-  "accent": "#b3261e",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "A single content edge: one container for header, tool, secti",
-  "navigationModel": "Four header links (Grammar Checker, Pricing, How It Works, A",
-  "heroComposition": "Display serif headline over one short lede, then the tool ca",
-  "radiusFamily": "Soft but plain: 10px controls, 16px cards; nothing pill-shap",
-  "buttonGeometry": "Filled rectangles with 44px minimum height; one accent-fille",
-  "surfaceTreatment": "Cards are white surfaces one tone step above the paper groun",
-  "backgroundTexture": "None: flat paper ground; the marked-up manuscript lives in c",
-  "dataDisplay": "Tables for comparisons (pricing, coverage), margin-note list",
-  "iconLanguage": "No icon tiles; inline proofing marks (strike, caret) are the",
-  "sectionSequence": [
-    "tool-first-screen",
-    "what-you-get",
-    "who-its-for",
-    "how-it-works",
-    "limitations",
-    "start-now"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "findings enter line by line with a short stagger",
-    "the corrected draft fades in once complete",
-    "buttons answer press by deepening the fill"
-  ],
-  "typeScale": 1.35,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 85,
-  "maxWidth": 1120,
-  "colors": {
     "background": "#f4f4f2",
     "surface": "#ffffff",
     "text": "#201b16",
     "accent": "#b3261e",
-    "secondary": "#2e2a26",
-    "gradient": {
-      "angle": 195,
-      "from": "#ecdbd9",
-      "to": "#e1b6b2"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "A single content edge: one container for header, tool, secti",
+    "navigationModel": "Four header links (Grammar Checker, Pricing, How It Works, A",
+    "heroComposition": "Display serif headline over one short lede, then the tool ca",
+    "radiusFamily": "Soft but plain: 10px controls, 16px cards; nothing pill-shap",
+    "buttonGeometry": "Filled rectangles with 44px minimum height; one accent-fille",
+    "surfaceTreatment": "Cards are white surfaces one tone step above the paper groun",
+    "backgroundTexture": "None: flat paper ground; the marked-up manuscript lives in c",
+    "dataDisplay": "Tables for comparisons (pricing, coverage), margin-note list",
+    "iconLanguage": "No icon tiles; inline proofing marks (strike, caret) are the",
+    "sectionSequence": [
+      "tool-first-screen",
+      "what-you-get",
+      "who-its-for",
+      "how-it-works",
+      "limitations",
+      "start-now"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "findings enter line by line with a short stagger",
+      "the corrected draft fades in once complete",
+      "buttons answer press by deepening the fill"
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 85,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#f4f4f2",
+      "surface": "#ffffff",
+      "text": "#201b16",
+      "accent": "#b3261e",
+      "secondary": "#2e2a26",
+      "gradient": {
+        "angle": 195,
+        "from": "#ecdbd9",
+        "to": "#e1b6b2"
+      },
+      "font": "\"Work Sans\", \"Helvetica Neue\", Arial, sans-serif",
+      "headingFont": "\"Source Serif 4\", Georgia, serif"
     },
-    "font": "\"Work Sans\", \"Helvetica Neue\", Arial, sans-serif",
-    "headingFont": "\"Source Serif 4\", Georgia, serif"
-  },
-  "variantDefaults": {
-    "hero": "Display serif headline, one lede sentence, the working surfa",
-    "cards": "White surface cards, one sentence body, no icon headers.",
-    "table": "Warm-grey header row, 1px row rules, recommended column tint"
-  },
-  "aestheticDirection": "marked-up proof sheet — photocopy white, ink black, proofing",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1.3
+    "variantDefaults": {
+      "hero": "Display serif headline, one lede sentence, the working surfa",
+      "cards": "White surface cards, one sentence body, no icon headers.",
+      "table": "Warm-grey header row, 1px row rules, recommended column tint"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 0.8,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Fix your English before anyone else reads it.",
-    "lede": "Paste your text, see every fix with its reason, and copy the corrected draft — free, no sign-up, nothing uploaded."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "marked-up proof sheet — photocopy white, ink black, proofing",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.3
       },
-      {
-        "type": "tool",
-        "emphasis": "lead",
-        "capability": "contact-message"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "hero",
-                "variant": "display serif headline over one short lede, tool card direct",
-                "emphasis": "lead"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "two-by-two compact benefit cards without icons, each body on",
-                "source": "what-you-get"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "prose",
-                "variant": "short lede plus three named audiences as a plain list",
-                "source": "who-its-for"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "steps",
-                "variant": "numbered plainly at text size, one line of body each",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "prose",
-                "variant": "honest limits as a tight list, quiet emphasis",
-                "source": "limitations"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "prose",
-                "variant": "one closing band whose single action says the tool's own ver",
-                "source": "start-now",
-                "emphasis": "lead"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one-line headline with the monthly/yearly billing toggle bes",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "cards",
-              "variant": "three plan cards side by side, Free quiet, Pro highlighted w",
-              "source": "plans",
-              "span": 12
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "table",
-              "variant": "comparison rows grouped under small headings, recommended co",
-              "source": "comparison",
-              "span": 12,
-              "mobilePresentation": "cards"
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "faq",
-              "variant": "collapsed billing questions, refund page linked",
-              "source": "faq",
-              "span": 12
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Fix your English before anyone else reads it.",
+      "lede": "Paste your text, see every fix with its reason, and copy the corrected draft — free, no sign-up, nothing uploaded."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/methodology/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "headline with the short version lede and its link to run a f",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "steps",
-              "variant": "the four pipeline steps numbered plainly, one paragraph each",
-              "source": "pipeline",
-              "span": 7
-            },
-            {
-              "type": "media",
-              "variant": "the library study photograph set as a tall editorial figure",
-              "source": "pipeline",
-              "span": 5
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "table",
-              "variant": "error-type map with example column, drawn as the proofing ta",
-              "source": "coverage",
-              "span": 12,
-              "mobilePresentation": "cards"
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "source": "ai-disclaimer",
-              "span": 7
-            },
-            {
-              "type": "prose",
-              "source": "data-handling",
-              "span": 5
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "short about headline",
-          "emphasis": "normal"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "variant": "how the two passes work, written plainly",
-              "source": "how-a-result-is-made",
-              "span": 7
-            },
-            {
-              "type": "media",
-              "variant": "the red-pen corrected pages photograph beside the explanatio",
-              "source": "how-a-result-is-made",
-              "span": 5
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "source": "who-it-is-for",
-              "span": 7
-            },
-            {
-              "type": "prose",
-              "source": "what-it-does-not-do",
-              "span": 5
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "variant": "who runs it with the contact page linked in the same sentenc",
-              "source": "who-runs-it",
-              "span": 7
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "short contact headline",
-          "emphasis": "normal"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "variant": "what to include and when to expect an answer, beside the for",
-              "source": "what-to-write",
-              "span": 5
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "variant": "short honest list",
-              "source": "what-cannot-be-helped",
-              "span": 12
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -791,427 +470,771 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one-line headline with the monthly/yearly billing toggle bes",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "three plan cards side by side, Free quiet, Pro highlighted w",
+                "source": "plans",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "table",
+                "variant": "comparison rows grouped under small headings, recommended co",
+                "source": "comparison",
+                "span": 12,
+                "mobilePresentation": "cards"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "faq",
+                "variant": "collapsed billing questions, refund page linked",
+                "source": "faq",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/methodology/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "headline with the short version lede and its link to run a f",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "steps",
+                "variant": "the four pipeline steps numbered plainly, one paragraph each",
+                "source": "pipeline",
+                "span": 7
+              },
+              {
+                "type": "media",
+                "variant": "the library study photograph set as a tall editorial figure",
+                "source": "pipeline",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "table",
+                "variant": "error-type map with example column, drawn as the proofing ta",
+                "source": "coverage",
+                "span": 12,
+                "mobilePresentation": "cards"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "ai-disclaimer",
+                "span": 7
+              },
+              {
+                "type": "prose",
+                "source": "data-handling",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "short about headline",
+            "emphasis": "normal"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "how the two passes work, written plainly",
+                "source": "how-a-result-is-made",
+                "span": 7
+              },
+              {
+                "type": "media",
+                "variant": "the red-pen corrected pages photograph beside the explanatio",
+                "source": "how-a-result-is-made",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "who-it-is-for",
+                "span": 7
+              },
+              {
+                "type": "prose",
+                "source": "what-it-does-not-do",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "who runs it with the contact page linked in the same sentenc",
+                "source": "who-runs-it",
+                "span": 7
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "short contact headline",
+            "emphasis": "normal"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "what to include and when to expect an answer, beside the for",
+                "source": "what-to-write",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "short honest list",
+                "source": "what-cannot-be-helped",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "tool",
+            "emphasis": "lead",
+            "capability": "contact-message"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "display serif headline over one short lede, tool card direct",
+                    "emphasis": "lead"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "two-by-two compact benefit cards without icons, each body on",
+                    "source": "what-you-get"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "short lede plus three named audiences as a plain list",
+                    "source": "who-its-for"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "numbered plainly at text size, one line of body each",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "honest limits as a tight list, quiet emphasis",
+                    "source": "limitations"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "one closing band whose single action says the tool's own ver",
+                    "source": "start-now",
+                    "emphasis": "lead"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [
-  {
-    "id": "contact-message",
-    "title": "Contact message",
-    "summary": "Validates and forwards the visitor's contact-form message to the owner's inbox.",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "trim",
-        "collapse-whitespace"
+    {
+      "id": "contact-message",
+      "title": "Contact message",
+      "summary": "Validates and forwards the visitor's contact-form message to the owner's inbox.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message, name and email are sent to the site owner only.",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Your name",
+          "required": true
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Your message",
+          "required": true
+        }
       ],
-      "sourceInput": "message"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The message, name and email are sent to the site owner only.",
-    "inputs": [
-      {
-        "id": "name",
-        "kind": "text",
-        "label": "Your name",
-        "required": true
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Sent confirmation"
+        }
+      ],
+      "states": {
+        "idle": "The form waits with empty fields and a visible Send button.",
+        "working": "The status line says the message is being sent.",
+        "success": "The status line confirms the message was sent and what happens next.",
+        "error": "The status line names the field that is missing or wrong.",
+        "empty": "No message yet."
       },
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "Your email",
-        "required": true
+      "validation": [
+        {
+          "id": "message-required",
+          "rule": "message must not be empty after trim",
+          "message": "Please write your message before sending."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 20480,
+        "notes": "Contact form only; no file inputs."
       },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Your message",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "Sent confirmation"
-      }
-    ],
-    "states": {
-      "idle": "The form waits with empty fields and a visible Send button.",
-      "working": "The status line says the message is being sent.",
-      "success": "The status line confirms the message was sent and what happens next.",
-      "error": "The status line names the field that is missing or wrong.",
-      "empty": "No message yet."
-    },
-    "validation": [
-      {
-        "id": "message-required",
-        "rule": "message must not be empty after trim",
-        "message": "Please write your message before sending."
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 20480,
-      "notes": "Contact form only; no file inputs."
-    },
-    "telemetry": [
-      "contact-submit"
-    ]
-  }
-],
+      "telemetry": [
+        "contact-submit"
+      ]
+    }
+  ],
   "toolSpecs": [],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["text-transform"],"requiresAuth":true,"requiresBilling":false},
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "text-transform"
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","live_payment_keys"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "2c563cb1b3f254d6524a397a55c553cd3deac694600c06bb2cd6e67200bb1d00",
   "assetPlan": [
-  {
-    "path": "/images/typing-hands-laptop.png",
-    "subject": "A woman's hands typing on a laptop by a window, black-and-white",
-    "purpose": "",
-    "alt": "A writer typing a draft on a laptop beside a window",
-    "source": "https://images.pexels.com/photos/1181644/pexels-photo-1181644.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/grayscale-photography-of-a-woman-working-in-front-of-laptop-1181644/",
-    "license": "pexels-license",
-    "attribution": "Christina Morillo via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set as a quiet editorial figure below the tool card on the home, desaturated further toward the ink palette and cropped wide, never competing with the first scr",
-    "shape": "wide 3:1 crop",
-    "caption": "The draft before the check: the moment every writer hands to this tool."
-  },
-  {
-    "path": "/images/writer-desk-notes.png",
-    "subject": "Overhead view of handwritten pages corrected in red pen on a desk",
-    "purpose": "",
-    "alt": "Handwritten pages marked with red pen corrections on a wooden desk",
-    "source": "https://images.pexels.com/photos/5185091/pexels-photo-5185091.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/lesson-written-on-notebook-5185091/",
-    "license": "pexels-license",
-    "attribution": "cottonbro studio via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/about/",
-    "sectionId": "how-a-result-is-made",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "The page's one photograph, cropped overhead-wide and set beside the method text; its red pen marks rhyme with the site's proofing-red accent.",
-    "shape": "overhead 4:3 crop",
-    "caption": "Corrections the old way: red pen in the margin, a reason beside every mark."
-  },
-  {
-    "path": "/images/library-study-essay.png",
-    "subject": "A man studying a draft on a laptop under a desk lamp in a library at dusk",
-    "purpose": "",
-    "alt": "A student reviewing a draft on a laptop at a lamp-lit library desk at dusk",
-    "source": "https://images.pexels.com/photos/6549588/pexels-photo-6549588.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/a-man-in-a-library-looking-at-his-laptop-6549588/",
-    "license": "pexels-license",
-    "attribution": "Tima Miroshnichenko via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/methodology/",
-    "sectionId": "pipeline",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "A tall editorial figure set beside the pipeline steps, lamp warmth kept and shadows pulled toward the ink text colour with a small caption.",
-    "shape": "portrait 3:4 crop",
-    "caption": "Checking a draft the night before it is due: where the two passes do their work."
-  },
-  {
-    "path": "/images/private-laptop-desk.png",
-    "subject": "A closed tan laptop, notebook and pencil on a light wood desk",
-    "purpose": "",
-    "alt": "A closed laptop with a notebook and pencil on a light wooden desk",
-    "source": "https://images.pexels.com/photos/8092461/pexels-photo-8092461.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/laptop-and-notebook-on-brown-wooden-table-8092461/",
-    "license": "pexels-license",
-    "attribution": "kaboompics via Pexels",
-    "kind": "decorative",
-    "role": "atmospheric-background",
-    "route": "/pricing/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set as a low-contrast band (about 12% overlay toward the paper ground) behind the pricing page's trust line, desk objects cropped to the band's lower edge so no",
-    "shape": "wide letterbox band"
-  },
-  {
-    "path": "/images/entities/pricing-rewrites.svg",
-    "subject": "Cloud AI rewrites per month",
-    "purpose": "",
-    "alt": "Cloud AI rewrites per month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-rewrites",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-chars.svg",
-    "subject": "Max characters per check",
-    "purpose": "",
-    "alt": "Max characters per check",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-chars",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-runtime.svg",
-    "subject": "Where rewrites run",
-    "purpose": "",
-    "alt": "Where rewrites run",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-runtime",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-queue.svg",
-    "subject": "Where rewrites run — priority",
-    "purpose": "",
-    "alt": "Where rewrites run — priority",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-queue",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/mth-agreement.svg",
-    "subject": "Subject-verb agreement",
-    "purpose": "",
-    "alt": "Subject-verb agreement",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "mth-agreement",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/mth-tense.svg",
-    "subject": "Tense confusion",
-    "purpose": "",
-    "alt": "Tense confusion",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "mth-tense",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/mth-comma.svg",
-    "subject": "Comma splice",
-    "purpose": "",
-    "alt": "Comma splice",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "mth-comma",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/mth-apostrophe.svg",
-    "subject": "Apostrophe misuse",
-    "purpose": "",
-    "alt": "Apostrophe misuse",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "mth-apostrophe",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/mth-article.svg",
-    "subject": "Article misuse",
-    "purpose": "",
-    "alt": "Article misuse",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "mth-article",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/mth-spelling.svg",
-    "subject": "Misspellings",
-    "purpose": "",
-    "alt": "Misspellings",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "mth-spelling",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/mth-rewrite.svg",
-    "subject": "Awkward whole sentences",
-    "purpose": "",
-    "alt": "Awkward whole sentences",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "mth-rewrite",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/typing-hands-laptop.png",
+      "subject": "A woman's hands typing on a laptop by a window, black-and-white",
+      "purpose": "",
+      "alt": "A writer typing a draft on a laptop beside a window",
+      "source": "https://images.pexels.com/photos/1181644/pexels-photo-1181644.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/grayscale-photography-of-a-woman-working-in-front-of-laptop-1181644/",
+      "license": "pexels-license",
+      "attribution": "Christina Morillo via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set as a quiet editorial figure below the tool card on the home, desaturated further toward the ink palette and cropped wide, never competing with the first scr",
+      "shape": "wide 3:1 crop",
+      "caption": "The draft before the check: the moment every writer hands to this tool."
+    },
+    {
+      "path": "/images/writer-desk-notes.png",
+      "subject": "Overhead view of handwritten pages corrected in red pen on a desk",
+      "purpose": "",
+      "alt": "Handwritten pages marked with red pen corrections on a wooden desk",
+      "source": "https://images.pexels.com/photos/5185091/pexels-photo-5185091.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/lesson-written-on-notebook-5185091/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/about/",
+      "sectionId": "how-a-result-is-made",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "The page's one photograph, cropped overhead-wide and set beside the method text; its red pen marks rhyme with the site's proofing-red accent.",
+      "shape": "overhead 4:3 crop",
+      "caption": "Corrections the old way: red pen in the margin, a reason beside every mark."
+    },
+    {
+      "path": "/images/library-study-essay.png",
+      "subject": "A man studying a draft on a laptop under a desk lamp in a library at dusk",
+      "purpose": "",
+      "alt": "A student reviewing a draft on a laptop at a lamp-lit library desk at dusk",
+      "source": "https://images.pexels.com/photos/6549588/pexels-photo-6549588.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-man-in-a-library-looking-at-his-laptop-6549588/",
+      "license": "pexels-license",
+      "attribution": "Tima Miroshnichenko via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/methodology/",
+      "sectionId": "pipeline",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "A tall editorial figure set beside the pipeline steps, lamp warmth kept and shadows pulled toward the ink text colour with a small caption.",
+      "shape": "portrait 3:4 crop",
+      "caption": "Checking a draft the night before it is due: where the two passes do their work."
+    },
+    {
+      "path": "/images/private-laptop-desk.png",
+      "subject": "A closed tan laptop, notebook and pencil on a light wood desk",
+      "purpose": "",
+      "alt": "A closed laptop with a notebook and pencil on a light wooden desk",
+      "source": "https://images.pexels.com/photos/8092461/pexels-photo-8092461.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/laptop-and-notebook-on-brown-wooden-table-8092461/",
+      "license": "pexels-license",
+      "attribution": "kaboompics via Pexels",
+      "kind": "decorative",
+      "role": "atmospheric-background",
+      "route": "/pricing/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set as a low-contrast band (about 12% overlay toward the paper ground) behind the pricing page's trust line, desk objects cropped to the band's lower edge so no",
+      "shape": "wide letterbox band"
+    },
+    {
+      "path": "/images/entities/pricing-rewrites.svg",
+      "subject": "Cloud AI rewrites per month",
+      "purpose": "",
+      "alt": "Cloud AI rewrites per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-rewrites",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-chars.svg",
+      "subject": "Max characters per check",
+      "purpose": "",
+      "alt": "Max characters per check",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-chars",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-runtime.svg",
+      "subject": "Where rewrites run",
+      "purpose": "",
+      "alt": "Where rewrites run",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-runtime",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-queue.svg",
+      "subject": "Where rewrites run — priority",
+      "purpose": "",
+      "alt": "Where rewrites run — priority",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-queue",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/mth-agreement.svg",
+      "subject": "Subject-verb agreement",
+      "purpose": "",
+      "alt": "Subject-verb agreement",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "mth-agreement",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/mth-tense.svg",
+      "subject": "Tense confusion",
+      "purpose": "",
+      "alt": "Tense confusion",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "mth-tense",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/mth-comma.svg",
+      "subject": "Comma splice",
+      "purpose": "",
+      "alt": "Comma splice",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "mth-comma",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/mth-apostrophe.svg",
+      "subject": "Apostrophe misuse",
+      "purpose": "",
+      "alt": "Apostrophe misuse",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "mth-apostrophe",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/mth-article.svg",
+      "subject": "Article misuse",
+      "purpose": "",
+      "alt": "Article misuse",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "mth-article",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/mth-spelling.svg",
+      "subject": "Misspellings",
+      "purpose": "",
+      "alt": "Misspellings",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "mth-spelling",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/mth-rewrite.svg",
+      "subject": "Awkward whole sentences",
+      "purpose": "",
+      "alt": "Awkward whole sentences",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "mth-rewrite",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#F4F4F2;--surface:#FFFFFF;--text:#201B16;--accent:#B3261E;--muted:#5C564F;--line:#D9D6D1;--radius:8px;}\nhtml{background:var(--background);color:var(--text);font-family:'Work Sans',sans-serif;font-size:17px;line-height:1.6;}\nh1,h2,h3{font-family:'Source Serif 4',Georgia,serif;font-weight:600;text-wrap:balance;}\np,li,figcaption{text-wrap:pretty;}\na{color:var(--accent);text-decoration-thickness:1.5px;}\n.container{max-width:1120px;margin-inline:auto;padding-inline:24px;}\n \n.btn-primary{min-height:48px;padding:12px 32px;border-radius:var(--radius);background:var(--accent);color:#fff;border:0;font-weight:600;cursor:pointer;}\n.btn-primary:hover{background:#991F19;}\n.btn-primary:active{background:#7A1611;}\n.btn-primary[aria-disabled='true']{background:#D9A19C;color:#7A1611;cursor:not-allowed;}\n.btn-secondary{min-height:44px;padding:11px 24px;border-radius:var(--radius);background:var(--surface);color:var(--text);border:1.5px solid var(--text);font-weight:600;cursor:pointer;}\n.btn-secondary:hover{background:#EDEBE8;}\n.btn-secondary:active{background:#DCD9D4;}\n.btn-copy{min-height:44px;padding:10px 22px;border-radius:var(--radius);background:var(--surface);border:1.5px solid var(--text);font-weight:600;cursor:pointer;}\n.btn-copy:hover{background:#EDEBE8;}\n.btn-copy:active{background:#DCD9D4;}\n.quiet-link{color:var(--accent);text-decoration:underline;min-height:24px;display:inline-block;}\n.input,textarea.paste-box,select{background:var(--surface);border:1.5px solid #8F8A83;border-radius:var(--radius);padding:12px 14px;font:inherit;color:var(--text);width:100%;}\n.input:hover,textarea.paste-box:hover{border-color:var(--text);}\n.input:focus-visible,textarea.paste-box:focus-visible,select:focus-visible{outline:none;border-color:var(--accent);border-width:2px;}\n.tool-card{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:24px;}\n.margin-note{border-left:3px solid var(--accent);padding:8px 0 8px 14px;margin-bottom:12px;}\n.margin-note .was{text-decoration:line-through;color:var(--muted);}\n.margin-note .fix{color:var(--accent);font-weight:600;}\n.tool-alert{border:1.5px solid var(--accent);border-radius:var(--radius);padding:12px 14px;margin-top:12px;color:var(--text);background:var(--surface);}\n.tool-alert .retry{font-weight:600;color:var(--accent);}\n:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}\n@media (max-width:900px){.container{padding-inline:16px;}.btn-primary{width:100%;min-height:48px;}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "contact-message"
+    "executableCapabilityIds": [
+      "contact-message"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&display=swap"],
   "ogImage": "/images/typing-hands-laptop.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Grammar Checker",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "How It Works",
-        "href": "/methodology/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Grammar Checker",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "How It Works",
+          "href": "/methodology/"
+        }
+      ]
+    },
+    {
+      "title": "Site",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund-policy/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Grammar Checker AI is an independent site run by its owner and is not affiliated with Grammarly, LanguageTool or QuillBot. The free grammar check is not professional editing advice.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "live_payment_keys"
     ]
   },
-  {
-    "title": "Site",
-    "links": [
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Service",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie Policy",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund Policy",
-        "href": "/refund-policy/"
-      }
-    ]
+  "analyticsTags": {
+    "ga4": "G-DBKNKZJ7MS"
   }
-],
-  "footerNote": "Grammar Checker AI is an independent site run by its owner and is not affiliated with Grammarly, LanguageTool or QuillBot. The free grammar check is not professional editing advice."
 }
