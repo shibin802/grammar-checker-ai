@@ -51,11 +51,8 @@ export const CSP_EXTRA_SCRIPT_HOSTS = Object.freeze([
   "https://*.adtrafficquality.google",
   "https://fundingchoicesmessages.google.com",
   "https://*.clarity.ms",
-  // Cloudflare Web Analytics' beacon (the owner's analyticsTags.cloudflare):
-  // the loader from static.cloudflareinsights.com, its reporting endpoint on
-  // the bare cloudflareinsights.com host.
+  // Cloudflare Web Analytics' beacon (the owner's analyticsTags.cloudflare).
   "https://static.cloudflareinsights.com",
-  "https://cloudflareinsights.com",
 ]);
 
 /**

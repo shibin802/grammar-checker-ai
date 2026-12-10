@@ -1,46 +1,38 @@
 {
-  "title": "Refund Policy - Grammar Checker AI",
-  "description": "Grammar Checker AI refunds: cancelling a paid plan stops the next charge, and a charge made in error or for an allowance that never worked is refunded within 14 days.",
-  "h1": "Refund policy",
-  "heroText": "Plans renew each period until you cancel, and cancelling stops the next charge. This page states when a charge already made is refunded.",
-  "ctas": [
-    {
-      "label": "See plans and prices",
-      "href": "/pricing/",
-      "primary": true
-    }
-  ],
+  "title": "Refund and Cancellation Policy — Grammar Checker AI",
+  "description": "How to cancel a Grammar Checker AI plan, what cancelling does to your allowance, and when a refund is given.",
+  "h1": "Refund and Cancellation Policy",
+  "heroText": "",
+  "ctas": [],
   "sections": [
     {
+      "id": "plans",
+      "title": "Plans this covers",
+      "body": "The paid plans are Pro at $9 a month or $84 a year (200 rewrites a month), and Studio at $19 a month or $168 a year (900 rewrites a month). New customers are offered $2 for their first month of Pro. Free use is not billed: the free grammar check runs on your own device with no sign-in and no count, so nothing on it can be charged."
+    },
+    {
       "id": "cancelling",
-      "title": "Cancelling",
-      "body": "You can cancel a plan at any time. Cancelling stops the next renewal charge; your plan and its monthly allowance run to the end of the period you already paid, and no further charge follows."
+      "title": "How to cancel",
+      "body": "Cancelling stops the next renewal; your plan and its rewrites stay active to the end of the period you paid for, then the plan ends and the site returns to the free check. Request cancellation through the form on the [contact page](/contact/), naming the email you paid with. If you cancel during a $2 first month, the month still runs to its end; no further charge follows."
     },
     {
-      "id": "when-you-get-a-refund",
-      "title": "When you get a refund",
-      "body": "Ask through the form on the contact page within 14 days of the charge. A refund is given when you were charged in error, charged after you had already cancelled, or when the paid allowance never worked for you in that period. Refunds are made to the original payment method.",
-      "items": [
-        {
-          "title": "What to include",
-          "body": "The email address you bought the plan with, roughly when you were charged, and what went wrong."
-        }
-      ]
+      "id": "refunds",
+      "title": "When a refund applies",
+      "body": "Ask for a refund within 14 days of a charge if the paid features did not work for you, through the [contact page](/contact/), including what you paid and what went wrong. Renewal charges after a working first period are reviewed case by case; a plan whose allowance was heavily used may be refunded in part. If the result looks wrong, send the input you used and what you expected, and we will fix the cause or refund."
     },
     {
-      "id": "when-no-refund-is-due",
-      "title": "When no refund is due",
-      "body": "Used allowances at the end of a period you chose to keep are not refunded, and a charge made after the 14-day window without an error behind it follows the cancellation rule above instead."
+      "id": "billing-questions",
+      "title": "Billing questions",
+      "body": "Prices, allowances and what each plan includes are listed on the [pricing page](/pricing/). For a charge you do not recognise, a failed payment or a plan that did not activate, write through the contact page with the date and amount of the charge."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refund Policy",
+    "@type": "Article",
+    "headline": "Refund and Cancellation Policy",
     "publisher": {
       "@type": "Organization",
       "name": "Grammar Checker AI"
-    },
-    "url": "https://site.example/refund-policy/"
+    }
   }
 }

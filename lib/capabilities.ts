@@ -4,21 +4,27 @@ import { run as textTransform } from "./capability-ops/text-transform";
 
 export const capabilityContracts: CapabilityContract[] = [
   {
-    "id": "contact-form",
-    "title": "Send a message",
-    "summary": "The contact page's working message form: cleans the visitor's message and hands it to the site's own backend contact route.",
+    "id": "contact-message",
+    "title": "Contact message",
+    "summary": "Validates and forwards the visitor's contact-form message to the owner's inbox.",
     "operation": "text-transform",
     "params": {
       "pipeline": [
-        "strip-html",
-        "count"
+        "trim",
+        "collapse-whitespace"
       ],
       "sourceInput": "message"
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "The message goes to the site's own contact backend and is shown to the owner; nothing is shared.",
+    "privacyNote": "The message, name and email are sent to the site owner only.",
     "inputs": [
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "Your name",
+        "required": true
+      },
       {
         "id": "email",
         "kind": "text",
@@ -29,38 +35,32 @@ export const capabilityContracts: CapabilityContract[] = [
         "id": "message",
         "kind": "text",
         "label": "Your message",
-        "required": true,
-        "multiline": true
+        "required": true
       }
     ],
     "outputs": [
       {
         "kind": "text",
-        "label": "Message sent"
+        "label": "Sent confirmation"
       }
     ],
     "states": {
-      "idle": "The form waits with both fields empty and a labelled send button.",
-      "working": "The button reads 'Sending…' and the status line says so.",
-      "success": "The status line confirms the message was sent and when to expect a reply.",
-      "error": "The status line names what is missing or what failed, with the text intact.",
-      "empty": "Not used."
+      "idle": "The form waits with empty fields and a visible Send button.",
+      "working": "The status line says the message is being sent.",
+      "success": "The status line confirms the message was sent and what happens next.",
+      "error": "The status line names the field that is missing or wrong.",
+      "empty": "No message yet."
     },
     "validation": [
       {
-        "id": "email-format",
-        "rule": "email must contain @",
-        "message": "Add a reply address so we can answer."
-      },
-      {
-        "id": "message-length",
-        "rule": "message must not be empty",
-        "message": "Write your message first."
+        "id": "message-required",
+        "rule": "message must not be empty after trim",
+        "message": "Please write your message before sending."
       }
     ],
     "limits": {
-      "maxInputBytes": 26214400,
-      "notes": "One message per submit."
+      "maxInputBytes": 20480,
+      "notes": "Contact form only; no file inputs."
     },
     "telemetry": [
       "contact-submit"
@@ -69,7 +69,7 @@ export const capabilityContracts: CapabilityContract[] = [
 ];
 
 export const capabilityRunners: Record<string, CapabilityRunner> = {
-  "contact-form": textTransform,
+  "contact-message": textTransform,
 };
 
 export function capabilityById(id?: string): CapabilityContract | undefined {

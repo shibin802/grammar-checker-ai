@@ -6,11 +6,17 @@
     "/images/typing-hands-laptop.png",
     "/images/vision-manifest.json",
     "/images/writer-desk-notes.png",
-    "/images/entities/cmp-check-limit.svg",
-    "/images/entities/cmp-rewrites.svg",
-    "/images/entities/cmp-queue.svg",
-    "/images/entities/cmp-handling.svg",
-    "/images/entities/cmp-price.svg"
+    "/images/entities/pricing-rewrites.svg",
+    "/images/entities/pricing-chars.svg",
+    "/images/entities/pricing-runtime.svg",
+    "/images/entities/pricing-queue.svg",
+    "/images/entities/mth-agreement.svg",
+    "/images/entities/mth-tense.svg",
+    "/images/entities/mth-comma.svg",
+    "/images/entities/mth-apostrophe.svg",
+    "/images/entities/mth-article.svg",
+    "/images/entities/mth-spelling.svg",
+    "/images/entities/mth-rewrite.svg"
   ],
   "missing": []
 }

@@ -1,8 +1,8 @@
 {
-  "title": "Grammar Checker AI - Free Online Grammar Check",
-  "description": "Check grammar, spelling and punctuation free in your browser. No sign up, nothing uploaded - paste your text and get a corrected draft to copy.",
-  "h1": "Grammar Checker AI checks your English in one paste",
-  "heroText": "Paste your draft and get corrections for grammar, spelling and punctuation. The check runs on your own device — no sign up, nothing uploaded — and hands back a corrected text to copy. The [paid plans](/pricing/) add full sentence rewrites.",
+  "title": "Grammar Checker AI — Free Online Grammar Check",
+  "description": "Free grammar checker AI in your browser: paste your text, get instant spelling, punctuation and clarity fixes, and copy the corrected draft. No sign-up.",
+  "h1": "Fix your English with Grammar Checker AI",
+  "heroText": "Paste your text below and get instant corrections for spelling, punctuation and wordy or unclear sentences. The free grammar check runs entirely in your browser, so nothing is uploaded and the result is ready in seconds. Accept each fix with one tap, then copy the final draft straight into your email, application or assignment. If a sentence still does not read the way you want, whole-sentence rewrites on a stronger cloud model come with the paid plans.",
   "ctas": [
     {
       "label": "Check my text now",
@@ -10,110 +10,132 @@
       "primary": true
     },
     {
-      "label": "See paid plans",
+      "label": "See what the paid plans add",
       "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "One paste, one click, corrections you accept by hand. The checker reads your text where it is — in your browser — and highlights every fix it finds, so nothing is changed without your say-so. Curious what happens under the hood? [How AI grammar checkers work](/methodology/) walks through the parsing, rule-matching and AI model pass step by step.",
-      "steps": [
+      "id": "what-you-get",
+      "title": "What you get back",
+      "body": "The check returns a list of corrections you can accept one by one, plus a final draft ready to copy. Everything runs while the page is open, so there is no upload and no waiting.",
+      "items": [
         {
-          "title": "Paste your draft",
-          "body": "Drop any email, essay or report into the box. An example email is one click away if you want to see it work first."
+          "title": "One-tap corrections",
+          "body": "Each fix comes with a short explanation, so you see why the original was wrong and learn from it instead of guessing."
         },
         {
-          "title": "Pick the English",
-          "body": "Choose US, UK, Canadian or Australian English and the spelling rules follow it."
+          "title": "A copy-ready final draft",
+          "body": "Copy corrected text in one click once you have accepted the fixes. No retyping, and the formatting you pasted in stays intact."
         },
         {
-          "title": "Run the check",
-          "body": "Press Check text. Corrections are listed one by one, each with the original, the suggested fix and a short reason."
+          "title": "Suggestions for flat sentences",
+          "body": "Where a sentence is grammatically fine but reads stiff, the tool offers sentence rewrite options from an on-device model, clearly marked as suggestions."
         },
         {
-          "title": "Accept or dismiss, then copy",
-          "body": "Fix everything with one press, keep or reject each suggestion individually, and copy the corrected text back out."
+          "title": "Nothing to install",
+          "body": "No plug-in, no download, no account. Open the page, paste your text and read the corrections in place."
         }
       ]
     },
     {
-      "id": "what-it-catches",
-      "title": "What it catches",
-      "body": "The rule set covers the mistakes that most often slip through a quick read:",
+      "id": "who-its-for",
+      "title": "Who this is for",
+      "body": "Grammar Checker AI is built for non-native English writers who need a clean draft before a deadline: students handing in essays, applicants polishing cover letters, and professionals writing email in a second language.",
       "items": [
         {
-          "title": "Spelling slips the eye forgives",
-          "body": "its/it's, their/there/they're, alot, seperate, adress and the rest of the misspellings a fast reader waves through."
+          "title": "Students",
+          "body": "Check an essay before submission and catch the small errors that cost marks — a missing article, a tense slip, a word spelled the wrong way."
         },
         {
-          "title": "Subject–verb agreement",
-          "body": "the summary don't match, there is a few points — number mismatches the eye reads past are flagged with the pair shown side by side."
+          "title": "Job applicants",
+          "body": "A resume or cover letter with a visible mistake is filtered out before anyone reads your skills. Ten seconds of checking removes that risk."
         },
         {
-          "title": "Verb forms",
-          "body": "should of changed, I have went through, would of known — the helper-verb and past-participle forms that autocomplete encourages."
+          "title": "Busy professionals",
+          "body": "Send email in confident English without asking a colleague to look over every message first."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three steps and no set-up. The whole check runs in your browser on your own device.",
+      "steps": [
+        {
+          "title": "Paste your text",
+          "body": "Paste your draft into the editor on this page, up to the free length limit. The check starts as soon as the text is in, and you can edit and re-check as often as you like."
         },
         {
-          "title": "Punctuation",
-          "body": "missing end punctuation, doubled periods and missing apostrophes in contractions like dont, wont and cant."
+          "title": "Review the corrections",
+          "body": "Spelling, punctuation and wordy or unclear phrasing are marked in place. Accept each fix with a tap, or keep your original wording where you prefer it."
+        },
+        {
+          "title": "Copy corrected text",
+          "body": "Copy the final draft with one click and send it. If a sentence still does not read the way you want, the paid plans rewrite whole sentences on a stronger cloud model."
         }
       ]
     },
     {
       "id": "limitations",
       "title": "What it does not do",
-      "body": "Honest limits, stated plainly:",
+      "body": "The free check is deliberately small, and its honest limits are part of the deal:",
       "items": [
         {
-          "title": "3,000 characters per pass",
-          "body": "Each pass checks up to 3,000 characters in your browser — an email or a report section at a time, nothing uploaded, and as many passes as you like."
-        },
-        {
-          "title": "Rules, not taste",
-          "body": "It corrects what its rule set knows; unusual idioms and creative phrasing are left alone."
-        },
-        {
-          "title": "No free rewrites",
-          "body": "It corrects mistakes but does not rewrite sentences for flow — AI rewrites are a paid feature."
-        },
-        {
           "title": "English only",
-          "body": "It works on English text, in the four dialects it offers."
+          "body": "The checker works on English text. It does not translate, and it does not check other languages."
+        },
+        {
+          "title": "On-device rewrite quality",
+          "body": "Rephrase suggestions come from a small model running in your browser. They are a starting point, not a final polish — that quality jump is exactly what the paid plans sell."
+        },
+        {
+          "title": "No plug-ins or office integration",
+          "body": "This is a web page, not a browser extension. Copy text in, fix it, copy it out."
+        },
+        {
+          "title": "Corrections are suggestions",
+          "body": "No checker is infallible. If a correction looks wrong, tell us through the form on the [contact page](/contact/) and we will look at it."
         }
       ]
+    },
+    {
+      "id": "start-now",
+      "title": "Check your text now",
+      "body": "Paste your draft above and see every correction in seconds — free, no sign-up."
     }
   ],
   "faq": [
     {
-      "question": "Is this grammar checker really free?",
-      "answer": "Yes. The paste-and-check tool on this page is free — as many checks as you like, no account required. An example email is one click away above, if you want to see a full check before pasting your own draft."
+      "question": "Is the grammar check really free?",
+      "answer": "Yes. The basic check runs in your browser and needs no account or payment, and there is no daily count to watch. The paid plans exist for one thing: rewriting whole sentences on a stronger cloud model than your browser can run. See [what each plan includes](/pricing/)."
     },
     {
-      "question": "Does my text get uploaded anywhere?",
-      "answer": "No. The free check runs entirely in your browser — the text never leaves the page. Only a paid AI rewrite sends your corrected text to the server, over an encrypted connection; it is kept for at most 7 days, used only to produce your rewrite and improve the service, and then deleted automatically."
+      "question": "What happens to the text I paste?",
+      "answer": "For the free check, nothing leaves your device: the analysis runs in your browser and the text is not sent to any server. A paid cloud rewrite works differently — it sends the passage you selected to our server to be rewritten, and the [methodology page](/methodology/) explains that in full."
     },
     {
-      "question": "What is the difference between a correction and a sentence rewrite?",
-      "answer": "A correction fixes a specific mistake: its to it's, there is to there are. A rewrite rephrases a whole sentence for flow. Full AI rewriting is where this category charges: [LanguageTool](https://languagetool.org/pricing) keeps AI sentence paraphrasing for its Premium tier, and [ProWritingAid](https://prowritingaid.com/pricing) limits free rewriting to a few runs a day. Our plans are on the [pricing page](/pricing/)."
+      "question": "How much text can I check at once?",
+      "answer": "A single free check covers up to 3,000 characters — roughly 500 words, most of an email or a short essay. The paid plans raise that to 10,000 and 50,000 characters, so a whole term paper fits in one pass."
     },
     {
-      "question": "Can I check a long document?",
-      "answer": "Yes, in sections. Split a long report into parts, check each, and paste the corrected text back together. Nothing you type leaves your device."
+      "question": "What is the difference between a correction and an AI rewrite?",
+      "answer": "A correction fixes something definite: a misspelled word, a missing comma, a wordy phrase. An AI rewrite replaces a whole sentence with a new one that says the same thing more naturally. Corrections and on-device suggestions are free; cloud rewrites are part of the paid plans."
+    },
+    {
+      "question": "Who is behind this site?",
+      "answer": "Grammar Checker AI is an independent site run by its owner. It is not affiliated with any other grammar tool or writing platform. What the site does and does not collect is described on the [about page](/about/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebApplication",
+        "@type": "SoftwareApplication",
         "name": "Grammar Checker AI",
         "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Any modern web browser",
-        "url": "https://site.example/",
-        "description": "Free online grammar, spelling and punctuation check that runs in your browser, with paid cloud sentence rewrites.",
+        "operatingSystem": "Web",
         "offers": [
           {
             "@type": "Offer",
@@ -124,13 +146,13 @@
           {
             "@type": "Offer",
             "name": "Pro",
-            "price": "9.00",
+            "price": "9",
             "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
             "name": "Studio",
-            "price": "19.00",
+            "price": "19",
             "priceCurrency": "USD"
           }
         ]
@@ -140,34 +162,42 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is this grammar checker really free?",
+            "name": "Is the grammar check really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The paste-and-check tool on this page is free — as many checks as you like, no account required. An example email is one click away above, if you want to see a full check before pasting your own draft."
+              "text": "Yes. The basic check runs in your browser and needs no account or payment, and there is no daily count to watch. The paid plans exist for one thing: rewriting whole sentences on a stronger cloud model than your browser can run."
             }
           },
           {
             "@type": "Question",
-            "name": "Does my text get uploaded anywhere?",
+            "name": "What happens to the text I paste?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The free check runs entirely in your browser — the text never leaves the page. Only a paid AI rewrite sends your corrected text to the server, over an encrypted connection; it is kept for at most 7 days, used only to produce your rewrite and improve the service, and then deleted automatically."
+              "text": "For the free check, nothing leaves your device: the analysis runs in your browser and the text is not sent to any server. A paid cloud rewrite sends the passage you selected to our server to be rewritten."
             }
           },
           {
             "@type": "Question",
-            "name": "What is the difference between a correction and a sentence rewrite?",
+            "name": "How much text can I check at once?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A correction fixes a specific mistake: its to it's, there is to there are. A rewrite rephrases a whole sentence for flow. Full AI rewriting is where this category charges: LanguageTool keeps AI sentence paraphrasing for its Premium tier, and ProWritingAid limits free rewriting to a few runs a day. Our plans are on the pricing page."
+              "text": "A single free check covers up to 3,000 characters — roughly 500 words. The paid plans raise that to 10,000 and 50,000 characters."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I check a long document?",
+            "name": "What is the difference between a correction and an AI rewrite?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, in sections. Split a long report into parts, check each, and paste the corrected text back together. Nothing you type leaves your device."
+              "text": "A correction fixes something definite: a misspelled word, a missing comma, a wordy phrase. An AI rewrite replaces a whole sentence with a new one that says the same thing more naturally."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who is behind this site?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Grammar Checker AI is an independent site run by its owner. It is not affiliated with any other grammar tool or writing platform."
             }
           }
         ]

@@ -155,24 +155,15 @@ function stripEvidenceMarkers(value: string): string {
   return value.replace(EVIDENCE_MARKER_GROUP, "").replace(EVIDENCE_MARKER, "").replace(/\s+([,.;:!?，。；：！？])/g, "$1");
 }
 
-// Paragraph breaks (\n\n) in approved copy are real paragraphs: sanitize each
-// one on its own and keep the breaks, so Paragraphs can set them as separate
-// <p> elements instead of one collapsed block.
 function sanitizeProse(value: string): string {
-  return String(value ?? "")
-    .split(/\n{2,}/)
-    .map((paragraph) => {
-      const normalized = stripEvidenceMarkers(paragraph).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
-      if (!normalized) return "";
-      return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
-        .map((sentence) => sentence.trim())
-        .filter(Boolean)
-        .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
-        .join(" ")
-        .trim();
-    })
+  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
+  if (!normalized) return "";
+  return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+    .map((sentence) => sentence.trim())
     .filter(Boolean)
-    .join("\n\n");
+    .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
+    .join(" ")
+    .trim();
 }
 
 export function sanitizePageContent(page: PageContent): PageContent {

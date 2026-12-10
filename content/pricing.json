@@ -1,68 +1,50 @@
 {
-  "title": "Pricing - Grammar Checker AI",
-  "description": "Grammar Checker AI pricing: how much AI grammar checkers cost at Grammarly, LanguageTool and ProWritingAid, what each free version covers, and our plans - free on-device checks, paid cloud rewrites from $9 a month coming soon.",
-  "h1": "Grammar Checker AI pricing",
-  "heroText": "Every plan starts from the same free check: grammar, spelling and punctuation corrections on your own device, with no sign up. The paid plans add what a device cannot do: full sentence rewrites on a stronger cloud model, plus headroom for longer texts and heavier months.",
+  "title": "Pricing — Grammar Checker AI",
+  "description": "Plans for Grammar Checker AI: a free in-browser grammar check, and subscriptions that add cloud AI sentence rewrites. Compare the limits, pick a plan, cancel anytime.",
+  "h1": "Pricing",
+  "heroText": "These plans are for writers who check their English before they send it. The free check on the home page runs in your browser; the subscriptions add whole-sentence rewrites on a stronger cloud model, with more room for long texts. Choose monthly or yearly — every paid plan starts working as soon as checkout is done.",
   "ctas": [
     {
-      "label": "Coming soon",
-      "action": "coming_soon",
-      "href": "/pricing/"
-    },
-    {
-      "label": "Coming soon",
-      "action": "coming_soon",
-      "href": "/pricing/"
-    },
-    {
-      "label": "Coming soon",
-      "action": "coming_soon",
-      "href": "/pricing/"
-    },
-    {
-      "label": "Coming soon",
-      "action": "coming_soon",
-      "href": "/pricing/"
+      "label": "Start with the free check",
+      "href": "/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "body": "Five plans, one job: free checks stay free, and the paid tiers sell cloud rewrites by the month.",
       "id": "plans",
+      "title": "Plans",
+      "body": "A free tier and two paid tiers, each paid tier with a monthly and a yearly price.",
       "items": [
         {
           "title": "Free",
-          "body": "For anyone who needs a clean check before sending. $0. Corrections, one-click fixes and a copyable final text, all on your own device, with up to 3,000 characters per check. Your text never leaves your device. Includes best-effort on-device rewrite suggestions."
+          "body": "$0. The check on this site: instant spelling and grammar fixes in your browser, no rewrites — the rewrite step is the paid, cloud-only AI pass, no account and no daily count. For trying the tool and for everyday email."
         },
         {
           "title": "Pro",
-          "body": "Pro is $2 for your first month - for new customers, then $9 a month. It buys 200 cloud sentence rewrites each month and raises the single-check limit to 10,000 characters. Everything in Free stays on your device."
+          "body": "The plan most weekly writers take. First month $2 ~~$9~~ — then $9/month. Rewrites whole sentences on a stronger cloud model, so they read the way a fluent colleague would write them. Everything in Free stays on-device and instant."
         },
         {
           "title": "Pro yearly",
-          "body": "For people who will rewrite all year: $84 billed once a year, which works out to $7 a month - 22% below monthly billing. Everything in the Pro plan, nothing added, nothing removed."
+          "body": "$7/month, billed $84 yearly — save 22%. Same 200 rewrites a month as monthly Pro, for writers who check every week all year."
         },
         {
           "title": "Studio",
-          "body": "For daily writers: essays, reports, client work. $19 a month buys 900 rewrites a month, one pass of up to 50,000 characters, and priority in the cloud queue when rewrites are busy."
+          "body": "$19/month. For deadline weeks and long documents: a much larger monthly rewrite allowance, whole essays in a single check, and priority in the cloud queue when it matters."
         },
         {
           "title": "Studio yearly",
-          "body": "One payment of $168 covers Studio for a full year, $14 a month at that rate - a deeper cut than Pro's annual discount."
+          "body": "$14/month, billed $168 yearly — save 26%. Same allowance and limits as monthly Studio, for thesis seasons and book drafts."
         }
-      ],
-      "steps": [],
-      "title": "The plans"
+      ]
     },
     {
-      "body": "One comparison, every difference between the plans.",
       "id": "comparison",
-      "items": [],
-      "steps": [],
+      "title": "What separates the plans",
+      "body": "Prices in USD, secure checkout, cancel anytime.",
       "table": {
-        "caption": "Plan limits and features",
+        "caption": "Plan limits side by side",
         "columns": [
-          "What differs",
           "Free",
           "Pro",
           "Studio"
@@ -70,175 +52,142 @@
         "rows": [
           {
             "cells": [
-              "Check length limit",
-              "3,000 characters",
-              "10,000 characters",
-              "50,000 characters"
+              "Cloud AI rewrites per month",
+              "None",
+              "200"
             ],
             "status": "working",
-            "recordKey": "cmp-check-limit"
+            "recordKey": "pricing-rewrites",
+            "observedAt": "2026-12-06"
           },
           {
             "cells": [
-              "Cloud sentence rewrites",
-              "none included",
-              "200 a month",
-              "900 a month"
+              "Max characters per check",
+              "3,000",
+              "10,000"
             ],
             "status": "working",
-            "recordKey": "cmp-rewrites"
+            "recordKey": "pricing-chars",
+            "observedAt": "2026-12-06"
           },
           {
             "cells": [
-              "Cloud queue",
-              "standard",
-              "standard",
-              "priority"
+              "Where rewrites run",
+              "On your device",
+              "Stronger cloud model"
             ],
             "status": "working",
-            "recordKey": "cmp-queue"
+            "recordKey": "pricing-runtime",
+            "observedAt": "2026-12-06"
           },
           {
             "cells": [
-              "Text handling",
-              "never leaves your device",
-              "cloud rewrites send your text to the server",
-              "cloud rewrites send your text to the server"
+              "Where rewrites run — priority",
+              "No",
+              "No"
             ],
             "status": "working",
-            "recordKey": "cmp-handling"
-          },
-          {
-            "cells": [
-              "Price",
-              "$0",
-              "$9 a month ($2 first month, or $84 a year)",
-              "$19 a month ($168 a year)"
-            ],
-            "status": "working",
-            "recordKey": "cmp-price"
+            "recordKey": "pricing-queue",
+            "observedAt": "2026-12-06"
           }
-        ]
-      },
-      "title": "What the tiers differ on"
-    },
-    {
-      "body": "The three tools that lead this category all charge for their strongest AI features and ration the free tier with tight daily or monthly limits. Their prices below were read on each provider's own pricing page on 6 December 2026.\n\n[Grammarly](https://www.grammarly.com/plans) shows Pro at €12 a month with no annual price on the page, [LanguageTool](https://languagetool.org/pricing) only renders its Premium price at checkout behind a 20% discount timer, and [ProWritingAid](https://prowritingaid.com/pricing) charges €30 a month or €120 a year (about €10 a month) and sells a €399 one-time licence. Annual billing at all three works out to roughly 8-10 months of the monthly price, so it only pays if you keep the plan a full year.\n\nGrammar Checker AI undercuts all three monthly prices, and it does not ration its free check by a daily count of rewrites the way they do: every correction runs free on your own device, and the paid plans buy cloud sentence rewrites on top — the allowances are in the plans above.",
-      "id": "what-checkers-cost",
-      "items": [],
-      "steps": [],
-      "table": {
-        "caption": "Free versions and paid prices across leading AI grammar checkers",
-        "columns": [
-          "Checker",
-          "What the free version covers",
-          "What the paid tiers charge"
         ],
-        "lastCheckedAt": "2026-12-06",
-        "rows": [
-          {
-            "cells": [
-              "Grammarly",
-              "Grammar, spelling and punctuation corrections plus tone checks, and 100 AI prompts a month. No full-sentence rewrites, plagiarism checks or AI detection on the free tier.",
-              "Pro: €12 a month - 2,000 AI prompts, full-sentence rewrites, plagiarism and AI detection. No annual price is shown on the pricing page."
-            ],
-            "observedAt": "2026-12-06"
-          },
-          {
-            "cells": [
-              "LanguageTool",
-              "Basic: grammar, spelling and punctuation checks on texts of up to 2,000 characters per field, and 3 AI rephrases a day.",
-              "Premium: the price renders at checkout, with a 20% discount timer counting down on the page. Premium raises texts to 150,000 characters, adds AI sentence rephrasing, a personal style guide and a custom dictionary, and bills monthly, quarterly, yearly or two-yearly."
-            ],
-            "observedAt": "2026-12-06"
-          },
-          {
-            "cells": [
-              "ProWritingAid",
-              "10 AI rephrases a day and 2 style reports a day, on texts of up to 500 words.",
-              "Premium: €30 a month or €120 a year. Premium Pro: €36 a month or €144 a year. A €399 one-time licence exists, with a 3-day refund window."
-            ],
-            "observedAt": "2026-12-06"
-          },
-          {
-            "cells": [
-              "Grammar Checker AI",
-              "Every grammar, spelling and punctuation correction, all English dialects, and best-effort rewrite suggestions - with no watermark or attribution on the corrected text, and no billing details taken for the free tier. The cloud sentence rewrites are the only paid feature.",
-              "Pro: $9 a month ($2 first month), 200 rewrites a month. Studio: $19 a month, 900 rewrites a month and a 50,000-character check limit. Both coming soon."
-            ],
-            "observedAt": "2026-12-06"
-          }
-        ]
-      },
-      "title": "How much AI grammar checkers cost"
+        "lastCheckedAt": "2026-12-06"
+      }
     },
     {
-      "body": "A short list of the questions buyers actually ask, answered the way billing works.",
       "id": "faq",
-      "items": [],
-      "steps": [],
-      "title": "Billing questions"
+      "title": "Billing questions",
+      "body": "Short answers to what buyers ask before checkout. Refund terms live on their own page, linked below."
     }
   ],
   "faq": [
     {
-      "answer": "Every correction the on-device engine can make — grammar, spelling and punctuation in all English dialects — with no account and nothing uploaded. The paid feature is the cloud sentence rewrite: a stronger model rebuilding whole sentences, within a monthly allowance. There is no free trial of the cloud rewrites.",
-      "question": "What do I get without paying?"
+      "question": "What does the discounted first month include?",
+      "answer": "The first-month price is for new customers making their first purchase, and it covers a full month of the plan. When it ends, your plan continues at its regular monthly rate until you cancel — there is nothing separate to opt out of."
     },
     {
-      "answer": "Your first payment for Pro is $2, available to new customers. From the second month the plan renews at $9 a month. Cancel before the renewal date and you will not be charged the full price.",
-      "question": "How does the $2 first month work?"
+      "question": "How do I cancel?",
+      "answer": "Cancel from your account at any time. Your plan stays active until the end of the period you have paid for, and you keep your monthly rewrite allowance until that date. The full terms are on the [refund and cancellation page](/refund-policy/)."
     },
     {
-      "answer": "Yes. Cancelling stops future renewals, and your plan stays active to the end of the period you paid for. Refunds follow the terms on the refund policy page.",
-      "question": "Can I cancel at any time?"
+      "question": "Can I get a refund?",
+      "answer": "Refunds follow the site's refund and cancellation policy — see [the refund page](/refund-policy/). If something went wrong with a charge, write through the form on the [contact page](/contact/) with the date of the charge and what happened."
     },
     {
-      "answer": "When a month's rewrites are gone, Studio adds more, and your free on-device check keeps working either way. Your allowance is per month. If a rewrite disappointed you, say so through the contact form - the input you used and what you expected help us fix it.",
-      "question": "What happens when I use up my rewrites?"
+      "question": "What happens when I use up my monthly rewrites?",
+      "answer": "The tool tells you plainly that this month's allowance is used and offers the next step: a larger plan, or the free on-device path for the rest of the month. The count resets at the start of each month."
+    },
+    {
+      "question": "Do unused rewrites roll over?",
+      "answer": "No. Your monthly allowance resets at the start of each billing month, and unused rewrites do not carry over to the next one. Nothing expires mid-month."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage",
-        "name": "Pricing - Grammar Checker AI",
-        "url": "https://site.example/pricing/"
+        "@type": "SoftwareApplication",
+        "name": "Grammar Checker AI",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "84",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "19",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "168",
+            "priceCurrency": "USD"
+          }
+        ]
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What do I get without paying?",
+            "name": "What does the discounted first month include?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Every correction the on-device engine can make — grammar, spelling and punctuation in all English dialects — with no account and nothing uploaded. The paid feature is the cloud sentence rewrite: a stronger model rebuilding whole sentences, within a monthly allowance. There is no free trial of the cloud rewrites."
+              "text": "The first-month price is for new customers making their first purchase, and it covers a full month of the plan. When it ends, your plan continues at its regular monthly rate until you cancel."
             }
           },
           {
             "@type": "Question",
-            "name": "How does the $2 first month work?",
+            "name": "How do I cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Your first payment for Pro is $2, available to new customers. From the second month the plan renews at $9 a month. Cancel before the renewal date and you will not be charged the full price."
+              "text": "Cancel from your account at any time. Your plan stays active until the end of the period you have paid for. The full terms are on the refund and cancellation page."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I cancel at any time?",
+            "name": "What happens when I use up my monthly rewrites?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Cancelling stops future renewals, and your plan stays active to the end of the period you paid for. Refunds follow the terms on the refund policy page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What happens when I use up my rewrites?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "When a month's rewrites are gone, Studio adds more, and your free on-device check keeps working either way. Your allowance is per month."
+              "text": "The tool tells you plainly that this month's allowance is used and offers the next step: a larger plan, or the free on-device path for the rest of the month."
             }
           }
         ]

@@ -1,49 +1,51 @@
 {
   "title": "About Grammar Checker AI",
-  "description": "Grammar Checker AI is an independent site that checks English grammar free in your browser and sells AI rewrites on a paid plan. Here is how it works and who runs it.",
+  "description": "Who runs Grammar Checker AI, how the free on-device check and the paid AI rewrites work, and what the site does not do.",
   "h1": "About Grammar Checker AI",
-  "heroText": "Grammar Checker AI is an independent site, run by its owner, for anyone who wants their English free of grammar, spelling and punctuation mistakes before they hit send. This page explains how a result is made, what the tool does not do, and how to reach the person behind it.",
+  "heroText": "Grammar Checker AI is an independent site run by its owner. It gives English writers a free grammar check that runs on their own device, plus paid AI rewrites for whole sentences. This page says who is behind it and how it works.",
   "ctas": [
     {
-      "label": "Try a free grammar check",
+      "label": "Try the free check",
       "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "who-its-for",
-      "title": "Who this site is for",
-      "body": "It is built first for non-native English writers: students, job applicants and professionals who write in English every day and want a second pair of eyes before they send anything. It also suits anyone who wants a quick check without signing up for an account. The free checker asks for one paste and one click, so it works as well for a two-line email as for a full cover letter — and the check runs in the browser on your own device, up to 3,000 characters per pass, so a report section is as easy as a short email.",
-      "items": [],
-      "steps": []
+      "id": "who-it-is-for",
+      "title": "Who it is for",
+      "body": "Students, non native english writers and professionals who want a quick, private check before they send an email, an application or a paper — without creating an account."
     },
     {
       "id": "how-a-result-is-made",
       "title": "How a result is made",
-      "body": "When you paste your text into the checker, the analysis runs on your own device, in your browser. Nothing is uploaded: your draft never leaves your computer for a free grammar check. The rule engine looks for subject–verb agreement (\"they is\"), tense slips (\"have went\"), doubled words, misspellings matched to the dialect you picked (favourite and favourite both resolve to favorite for US English), its/it's and should-of mistakes, missing apostrophes in contractions, confused words such as their/there, and missing end punctuation. Each finding comes back as a line you accept or dismiss by hand; Fix all applies the ones you kept in one go, and Copy puts the corrected text on your clipboard. The paid plans add AI rewrites: your input is sent to the site's server, rewritten, and returned with alternative phrasings. That is the only time your text is uploaded, and it is what a subscription is for.",
-      "items": [],
-      "steps": []
+      "body": "The checker reads the text you paste, matches it against a dictionary and a rule set for grammar correction, and shows each finding with a suggested fix. All of that happens in your browser, so the free check works offline once the page has loaded and never uploads your writing. Rewrites are the exception: they need a cloud model, they are paid, and they send only the sentence you selected to the server.",
+      "image": {
+        "src": "/images/private-laptop-desk.png",
+        "alt": "A laptop and notebook on a wooden desk",
+        "credit": "kaboompics via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/laptop-and-notebook-on-brown-wooden-table-8092461/"
+      }
     },
     {
-      "id": "limits",
+      "id": "what-it-does-not-do",
       "title": "What it does not do",
-      "body": "The tool is a checker and rewriter, not a writer. It will not draft content for you, check for plagiarism, or guarantee that a text reads as written by a native speaker. A correction you disagree with can be dismissed in one click — the rules are deliberate, but English has real exceptions, so the final judgement stays yours. Its free grammar correction covers everyday writing; a specialised legal or academic review still needs a human expert.",
-      "items": [],
-      "steps": []
+      "body": "It does not check for plagiarism, write text for you, or connect to Google Docs or Word. It does not learn from your writing or build a profile of you. If you need style coaching across a whole document, a human editor remains the better tool."
     },
     {
       "id": "who-runs-it",
-      "title": "Who runs it and how to reach us",
-      "body": "Grammar Checker AI is an independent site run by its owner, with no company behind it and no connection to any other grammar-checking service. If a result looks wrong or you want a feature added, write through the form on the contact page — telling us the sentence you pasted and what the tool did with it is the fastest way to get a rule fixed.",
-      "items": [],
-      "steps": []
+      "title": "Who runs it",
+      "body": "One person runs this site as an independent project; there is no company or team behind the name. Questions, corrections and problem reports go through the message form on [the contact page](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "About Grammar Checker AI",
+    "@type": "Article",
+    "headline": "About Grammar Checker AI",
+    "author": {
+      "@type": "Organization",
+      "name": "Grammar Checker AI"
+    },
     "publisher": {
       "@type": "Organization",
       "name": "Grammar Checker AI"

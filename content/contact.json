@@ -1,54 +1,53 @@
 {
   "title": "Contact Grammar Checker AI",
-  "description": "Write to Grammar Checker AI about a wrong result, a missing feature, billing or privacy. Use the message form on this page and hear back from the owner.",
+  "description": "Write to the Grammar Checker AI owner through the message form: wrong results, missing features, billing questions and privacy requests.",
   "h1": "Contact Grammar Checker AI",
-  "heroText": "The message form below goes straight to the owner of this independent site. Most messages get a reply within a few days. Tell us what you need and include enough detail for us to act on it.",
+  "heroText": "The message form below reaches the site's owner directly. Tell me what you need and what happened, and I will answer as soon as I can — usually within a few days.",
   "ctas": [
     {
-      "label": "Write us a message",
-      "href": "#form",
+      "label": "Back to the checker",
+      "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-to-write-about",
-      "title": "What you can write about",
-      "body": "Pick the kind of message below and include the details listed with it, so we can act on it without going back and forth.",
+      "id": "what-to-write",
+      "title": "What visitors write about",
+      "body": "Most messages fall into one of four kinds. Whichever yours is, include the details listed with it so it can be acted on.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Paste your text, the result the tool gave you, and the correction you expected. With those three things we can usually trace what happened."
+          "body": "Include the exact text you checked and the correction you expected. A specific example is usually enough to find and fix the rule."
         },
         {
-          "title": "A missing feature or suggestion",
-          "body": "Tell us what you tried to do and where the tool fell short. Suggestions are welcome, including how the rewrite suggestions read."
+          "title": "A missing feature or a suggestion",
+          "body": "Describe the task you were trying to finish. Feature requests are read and prioritised by how many visitors need the same job done."
         },
         {
-          "title": "A billing or plan question",
-          "body": "Name the plan you are on, roughly when you were charged, and what the charge should have been. Billing questions are answered against the refund policy."
+          "title": "A paid plan or billing question",
+          "body": "Include the email address you paid with and roughly when. Payment is handled through the checkout provider, so refunds and cancellations follow [the refund policy](/refund-policy/)."
         },
         {
           "title": "A privacy or deletion request",
-          "body": "Say what you want removed or explained, and the email address the purchase was made with if it is about paid use. Read the privacy policy first if your question is about what is stored."
+          "body": "Say what you want removed and why. What the site stores, and when, is set out in [the privacy policy](/privacy/)."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with",
-      "body": "We cannot write or complete assignments for you, give a ruling on academic-integrity questions, or fix problems with software that is not this site. If your text needs a specialised legal or academic review, a human expert is the right place to take it."
-    },
-    {
-      "id": "form",
-      "title": "Send a message",
-      "body": "The form keeps your message with the site's own backend and shows it to the owner. Include a reply address so we can answer."
+      "id": "what-cannot-be-helped",
+      "title": "What this site cannot help with",
+      "body": "I cannot proofread your document by hand, write or rewrite text for you, or give writing advice on your specific draft. The tool and its paid rewrites are the way to get that done, not the contact form."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact Grammar Checker AI",
+    "@type": "Article",
+    "headline": "Contact Grammar Checker AI",
+    "author": {
+      "@type": "Organization",
+      "name": "Grammar Checker AI"
+    },
     "publisher": {
       "@type": "Organization",
       "name": "Grammar Checker AI"

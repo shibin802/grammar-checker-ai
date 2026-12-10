@@ -196,19 +196,11 @@ export type SiteConfig = {
   brandLogo?: string | null;
   assetPlan?: AssetPlanEntry[];
   footerGroups?: { title: string; links: { label: string; href: string }[] }[];
-  /** The owner's analytics tag ids (owner-accounts.md, "Analytics"): rendered
-   * production-only by components/AnalyticsTags.tsx, each key only when the
-   * owner connected that platform. Never hard-coded into a component. */
-  analyticsTags?: {
-    ga4?: string;
-    clarity?: string;
-    gtm?: string;
-    cloudflare?: string;
-    plausible?: { src?: string; domain?: string };
-  };
   footerNote?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
+  /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
+  googleSiteVerification?: string | null;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
