@@ -19,14 +19,7 @@ function TierCard({ tier, featured }: { tier: Tier; featured?: boolean }) {
       <h3>{tier.title}</h3>
       <p className="tier-body">{renderInline(tier.body)}</p>
       {planId && (
-        <a
-          className="btn-primary tier-btn"
-          href={`/api/pay/checkout?plan=${planId}`}
-          data-shipsite-checkout
-          data-product={planId}
-        >
-          Get {tier.title.replace(" yearly", "")}
-        </a>
+        <span className="btn-primary tier-btn tier-btn-coming">Coming soon</span>
       )}
     </div>
   );
