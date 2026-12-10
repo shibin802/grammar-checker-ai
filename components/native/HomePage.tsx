@@ -95,16 +95,6 @@ export default function HomePage({ content }: NativeRouteProps) {
           </div>
         </section>
 
-        <section className="section closing" id="start-now">
-          <div className="closing-box">
-            <h2 className="section-title">{byId("start-now")?.title}</h2>
-            <p className="section-body">{renderInline(byId("start-now")?.body ?? "")}</p>
-            <a className="btn-primary closing-btn" href="#check">
-              Check your text now
-            </a>
-          </div>
-        </section>
-
         <section className="section faq-section" id="faq">
           <h2 className="section-title">Questions people ask</h2>
           {(content.faq ?? []).map((qa) => (
@@ -113,6 +103,16 @@ export default function HomePage({ content }: NativeRouteProps) {
               <p>{renderInline(qa.answer)}</p>
             </div>
           ))}
+        </section>
+
+        <section className="section closing" id="start-now">
+          <div className="closing-box">
+            <h2 className="section-title">{byId("start-now")?.title}</h2>
+            <p className="section-body">{renderInline(byId("start-now")?.body ?? "")}</p>
+            <a className="btn-primary closing-btn" href="#check">
+              Paste your text to check it
+            </a>
+          </div>
         </section>
       </main>
       <SiteFooter />
