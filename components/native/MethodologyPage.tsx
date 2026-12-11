@@ -7,9 +7,8 @@ import { checkText } from "@/lib/grammar-engine";
 import methodologyContent from "../../content/methodology.json";
 
 type Item = { title: string; body: string };
-type Step = { title: string; body: string };
 type Figure = { src: string; alt: string; credit?: string; sourceUrl?: string };
-type CopySection = { id: string; title: string; body?: string; items?: Item[]; steps?: Step[]; image?: Figure; table?: { caption?: string; columns?: string[]; rows?: { cells: string[] }[]; lastCheckedAt?: string } };
+type CopySection = { id: string; title: string; body?: string; items?: Item[]; image?: Figure; table?: { caption?: string; columns?: string[]; rows?: { cells: string[] }[]; lastCheckedAt?: string } };
 type Copy = { h1: string; heroText: string; sections?: CopySection[]; faq?: { question: string; answer: string }[] };
 
 const copy = methodologyContent as unknown as Copy;
@@ -61,7 +60,7 @@ async function WorkedSample() {
 export default function MethodologyPage() {
   const sections = copy.sections ?? [];
   const byId = (id: string) => sections.find((section) => section.id === id);
-  const mainSections = ["what-it-flags", "common-mistakes", "two-layers", "deep-check", "not-do"]
+  const mainSections = ["what-it-flags", "common-mistakes", "how-it-works", "check-process", "not-do"]
     .map(byId)
     .filter((section): section is CopySection => Boolean(section));
   const lateSections = ["your-text", "limits"].map(byId).filter((s): s is CopySection => Boolean(s));
@@ -81,16 +80,6 @@ export default function MethodologyPage() {
                 {section.body ? <p className="section-prose">{mdLinks(section.body)}</p> : null}
                 {section.id === "common-mistakes" ? <WorkedSample /> : null}
                 {section.items ? <ItemList items={section.items} /> : null}
-                {section.steps ? (
-                  <ol className="steps-list">
-                    {section.steps.map((step) => (
-                      <li key={step.title}>
-                        <h3 className="step-title">{step.title}</h3>
-                        <p className="step-body">{mdLinks(step.body)}</p>
-                      </li>
-                    ))}
-                  </ol>
-                ) : null}
                 {section.image ? (
                   <figure className="ss-figure">
                     <img src={section.image.src} alt={section.image.alt} loading="lazy" />

@@ -1,18 +1,13 @@
 {
   "title": "How Grammar Checker AI Works – Rules, On-Device AI, Deep Check",
-  "description": "How the free grammar check works on your device, what it flags, what the paid deep check adds, and where your text goes in each case.",
+  "description": "How the free grammar check works on your device, what it flags, what the deep check adds, and where your text goes in each case.",
   "h1": "How Grammar Checker AI works",
-  "heroText": "Grammar Checker AI runs a two-layer check on every text you paste: a rules pass for spelling, grammar and punctuation, then a compact AI model on your own device that catches what rigid rules miss. Nothing is uploaded when you use the free check. This page explains exactly what the checker does, what it leaves out, and where your text goes in each mode.",
+  "heroText": "Grammar Checker AI runs a three-layer check on every text you paste: a rules pass for spelling, agreement and punctuation, a compact AI model on your own device that catches what rigid rules miss, and an optional deep check for a second, deeper opinion. Nothing is uploaded when you use the free check. This page explains how each layer works, what the checker leaves out, and where your text goes in each mode.",
   "ctas": [
     {
       "label": "Run a free grammar check",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "See what the deep check costs",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [
@@ -79,69 +74,31 @@
     {
       "id": "common-mistakes",
       "title": "The mistakes it is built for",
-      "body": "Proofreading your own writing is hard because you read what you meant, not what you wrote. The checker is tuned to the common grammar mistakes that survive a careful read-aloud pass — each of the twelve is worked through with a wrong sentence and its fix on [the 12 most common grammar mistakes](/grammar-mistakes/).",
+      "body": "Proofreading your own writing is hard because you read what you meant, not what you wrote. The checker is tuned to the common grammar mistakes that survive a careful read-aloud pass — each of the twelve is worked through with a wrong sentence and its fix on [the 12 most common grammar mistakes](/grammar-mistakes/)."
+    },
+    {
+      "id": "how-it-works",
+      "title": "Three layers: rules, on-device AI, Deep Check",
+      "body": "The check runs three layers over your text, each covering what the one before it misses.",
       "items": [
         {
-          "title": "Subject verb agreement",
-          "body": "A singular subject with a plural verb, usually after a long phrase between the two, is one of the hardest errors to spot by eye."
+          "title": "Rules pass",
+          "body": "A dictionary and rule pass marks spelling, agreement and punctuation issues and prepares a candidate fix for each — fast, and exact on mechanical errors."
         },
         {
-          "title": "Verb tense",
-          "body": "A sentence that drifts from past to present mid-story gets flagged so the tense stays consistent."
+          "title": "On-device AI",
+          "body": "A compact open-source grammar-correction model runs on your own device to turn flagged passages into natural corrected sentences — it is what catches the agreement and word-choice errors that rigid rules describe badly."
         },
         {
-          "title": "Sentence structure",
-          "body": "Comma splices and run-on sentences are marked where two independent clauses are joined by nothing but a comma."
-        },
-        {
-          "title": "Writing tone",
-          "body": "The check flags outright errors, not style: it will tell you a sentence is ungrammatical, but it does not judge whether your writing tone is formal enough. That judgement stays yours."
+          "title": "Deep Check",
+          "body": "For a second, deeper opinion on the whole passage — long documents, texts you will publish or submit, passages where the free flags feel too cautious — the deep check sends your text to the site's server, where a stronger cloud model works on it. It is not part of the free on-device check."
         }
       ]
     },
     {
-      "id": "two-layers",
-      "title": "Rules first, then a model on your device",
-      "body": "The free check combines a rule engine with a compact AI grammar model that runs in your browser. The rules catch mechanical errors fast; the model catches agreement and word-choice errors that rules alone describe badly.",
-      "steps": [
-        {
-          "title": "You paste your English text",
-          "body": "The tool reads only the text you give it. There is no file to upload and no account to create."
-        },
-        {
-          "title": "The rules pass runs",
-          "body": "A dictionary and rule pass marks spelling, agreement and punctuation issues and prepares a candidate fix for each."
-        },
-        {
-          "title": "The on-device model refines the suggestions",
-          "body": "A compact open-source grammar-correction model runs on your own device to turn flagged passages into natural corrected sentences."
-        },
-        {
-          "title": "You get a corrected full text",
-          "body": "Accept or dismiss each suggestion and copy the corrected text. Your draft never leaves your browser in this mode."
-        }
-      ]
-    },
-    {
-      "id": "deep-check",
-      "title": "What the deep check adds",
-      "body": "The deep check sends your text to the site's server for a stronger cloud model, for cases where you want a second, deeper opinion on the whole passage. It is a paid feature: it costs the site money to run, so it is sold on the plans rather than given away with the free check.",
-      "items": [
-        {
-          "title": "When it is worth it",
-          "body": "Long documents, texts you will publish or submit, and passages where the free flags feel too cautious."
-        },
-        {
-          "title": "How you get it",
-          "body": "Plans and their allowances are on the [pricing page](/pricing/). The free device check stays free to use without a cap and needs no sign-up either way."
-        }
-      ],
-      "image": {
-        "src": "/images/library-study-essay.png",
-        "alt": "A person proofreading an essay on a laptop in a library",
-        "credit": "Tima Miroshnichenko via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/a-man-in-a-library-looking-at-his-laptop-6549588/"
-      }
+      "id": "check-process",
+      "title": "From paste to corrected text",
+      "body": "In practice the flow is one pass. You paste your English text into the checker — the tool reads only the text you give it; there is no file to upload and no account to create. Everything then happens on your own device: the rules pass and the on-device model process the text in your browser and return each flagged issue with a suggested replacement. You interpret the result by reading each suggestion in context, accepting the ones you agree with, dismissing the rest, and copying the corrected full text — your draft never leaves your browser in this mode."
     },
     {
       "id": "not-do",
@@ -195,17 +152,17 @@
     {
       "id": "closing",
       "title": "Try the check on your own text",
-      "body": "The fastest way to judge the method is to paste a paragraph you have been putting off proofreading."
+      "body": "To see the common errors and their fixes one by one, read [the 12 most common grammar mistakes](/grammar-mistakes/). To check your own text, paste it into the free checker on the home page."
     }
   ],
   "faq": [
     {
       "question": "Is my text uploaded when I use the free check?",
-      "answer": "No. The free grammar check runs entirely in your browser on your own device, so your text is never uploaded. Only the paid deep check sends your input to the site's server, because the stronger cloud model there needs the text to work on."
+      "answer": "No. The free grammar check runs entirely in your browser on your own device, so your text is never uploaded. Only the deep check sends your input to the site's server, because the stronger cloud model there needs the text to work on."
     },
     {
       "question": "Why does it need no sign-up?",
-      "answer": "The free check runs on your device and costs the site nothing to serve you, so there is no account, no daily count and no sign-in before your first check. Sign-in only comes with buying a paid plan."
+      "answer": "The free check runs on your device and costs the site nothing to serve you, so there is no account, no daily count and no sign-in before your first check."
     },
     {
       "question": "Can it fix subject verb agreement and verb tense mistakes?",
@@ -226,7 +183,7 @@
       {
         "@type": "WebPage",
         "name": "How Grammar Checker AI works",
-        "description": "How the free grammar check works on your device, what it flags, what the paid deep check adds, and where your text goes in each case.",
+        "description": "How the free grammar check works on your device, what it flags, what the deep check adds, and where your text goes in each case.",
         "url": "https://site.example/methodology/"
       },
       {
