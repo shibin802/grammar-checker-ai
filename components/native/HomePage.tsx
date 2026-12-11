@@ -19,7 +19,9 @@ type HomeSection = {
   steps?: SectionStep[];
   items?: SectionStep[];
   image?: SectionImage;
+  table?: SectionTable;
 };
+type SectionTable = { caption?: string; columns: string[]; rows: string[][] };
 type HomeFaq = { question: string; answer: string };
 type HomeContent = { h1: string; heroText: string; lastUpdated?: string; sections: HomeSection[]; faq?: HomeFaq[] };
 
@@ -78,13 +80,57 @@ function Figure({
   );
 }
 
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+// "11 December 2026" -> "2026-12-11", for the <time dateTime> marker.
+function isoDate(value: string): string {
+  const match = /^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/.exec(value.trim());
+  if (!match) return value;
+  const month = MONTHS.findIndex((name) => name.toLowerCase() === match[2].toLowerCase());
+  if (month === -1) return value;
+  return `${match[3]}-${String(month + 1).padStart(2, "0")}-${match[1].padStart(2, "0")}`;
+}
+
+// A code-drawn table the content asks for: a scanning anchor in a long text
+// run, using the layout kit's styled table.
+function SectionTableBlock({ table }: { table: SectionTable }) {
+  return (
+    <figure className="ss-table-figure">
+      <div className="ss-table-wrap">
+        <table className="ss-table">
+          {table.caption ? <caption>{table.caption}</caption> : null}
+          <thead>
+            <tr>
+              {table.columns.map((column) => (
+                <th key={column} scope="col">{column}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((row, index) => (
+              <tr key={index}>
+                {row.map((cell, cellIndex) => (
+                  <td key={cellIndex}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  );
+}
+
+// One shared rule for every section's figure and table: they follow the
+// section's own content in the body flow, so a short aside never strands a
+// half-empty column beside a taller block.
 function renderSection(section: HomeSection, t: UiStrings): ReactNode {
   const figure = section.image ? (
     <Figure image={section.image} creditTemplate={t.figureCredit} sourceLabel={t.figureSource} />
   ) : undefined;
   if (section.steps && section.steps.length > 0) {
     return (
-      <Section key={section.id} id={section.id} title={section.title} lead={section.body} aside={figure}>
+      <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
         <ol className="steps-list">
           {section.steps.map((step) => (
             <li key={step.title}>
@@ -93,12 +139,14 @@ function renderSection(section: HomeSection, t: UiStrings): ReactNode {
             </li>
           ))}
         </ol>
+        {section.table ? <SectionTableBlock table={section.table} /> : null}
+        {figure}
       </Section>
     );
   }
   if (section.items && section.items.length > 0) {
     return (
-      <Section key={section.id} id={section.id} title={section.title} lead={section.body} aside={figure}>
+      <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
         <div className="cards-grid">
           {section.items.map((item) => (
             <article key={item.title} className="ss-card">
@@ -107,12 +155,16 @@ function renderSection(section: HomeSection, t: UiStrings): ReactNode {
             </article>
           ))}
         </div>
+        {section.table ? <SectionTableBlock table={section.table} /> : null}
+        {figure}
       </Section>
     );
   }
   return (
-    <Section key={section.id} id={section.id} title={section.title} aside={figure}>
+    <Section key={section.id} id={section.id} title={section.title}>
       {section.body ? <p className="section-prose">{mdLinks(section.body)}</p> : null}
+      {section.table ? <SectionTableBlock table={section.table} /> : null}
+      {figure}
     </Section>
   );
 }
@@ -148,7 +200,9 @@ export default function HomePage() {
             </a>
             <ResultsProof />
             {content.lastUpdated ? (
-              <p className="closing-updated">Last updated: {content.lastUpdated}</p>
+              <p className="closing-updated">
+                <time dateTime={isoDate(content.lastUpdated)}>Last updated: {content.lastUpdated}</time>
+              </p>
             ) : null}
           </div>
         </section>

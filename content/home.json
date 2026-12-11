@@ -2,7 +2,7 @@
   "title": "Grammar Checker AI – Free Online Grammar Check, No Sign-Up",
   "description": "Free online grammar checker that flags spelling, grammar and punctuation mistakes and gives a fix for each. No sign up, nothing uploaded, copy the corrected text straight away.",
   "h1": "Free Grammar Checker AI",
-  "heroText": "Paste any English text and get every spelling, grammar and punctuation mistake flagged on the spot, with a suggested fix for each. It runs right here in your browser — no sign up, nothing you paste leaves your device, and you copy the corrected text the moment you are happy with it.",
+  "heroText": "Paste your text and see every spelling, grammar and punctuation mistake flagged on the spot, with a suggested fix for each. It runs right here in your browser — no sign up, nothing you paste leaves your device, and you copy the corrected text the moment you are happy with it.",
   "ctas": [
     {
       "label": "Check my text",
@@ -73,7 +73,7 @@
     {
       "id": "privacy",
       "title": "Your text stays yours",
-      "body": "The free check runs entirely on your own device, so the text you paste is never uploaded or stored anywhere. A paid deep check is different by nature: it sends your text to this site's server so a stronger cloud model can review whole sentences in context, and that trade-off is stated on [the pricing page](/pricing/). Bigger texts are checked there too — the free check handles 2,000 characters per paste, and [the method page](/methodology/) explains exactly what each check does with your words.",
+      "body": "The free check runs entirely on your own device, so the text you paste is never uploaded or stored anywhere. A paid deep check is different by nature: it sends your text to this site's server so a stronger cloud model can review whole sentences in context, and that trade-off is stated on [the pricing page](/pricing/). Bigger texts are checked there too, and [the method page](/methodology/) explains exactly what each check does with your words.",
       "image": {
         "src": "/images/private-laptop-desk.png",
         "alt": "Laptop and notebook on a desk where private drafts are written",
@@ -109,7 +109,16 @@
           "title": "Articles",
           "body": "A missing 'the', 'an' before a word that does not start with a vowel sound, or an article English does not want at all — each one shown in place."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The three mistakes, before and after",
+        "columns": ["Mistake", "Before", "After"],
+        "rows": [
+          ["Tense slips", "He walks in and sat down", "He walked in and sat down"],
+          ["Singular and plural", "the list of names are", "the list of names is"],
+          ["Articles", "She is teacher", "She is a teacher"]
+        ]
+      }
     },
     {
       "id": "email-flow",
@@ -118,7 +127,7 @@
       "steps": [
         {
           "title": "Paste the draft",
-          "body": "The whole message at once, up to 2,000 characters on the free check; the counter under the box shows how close you are."
+          "body": "The whole message at once on the free check; the counter under the box shows how close you are."
         },
         {
           "title": "Fix it in one pass",
@@ -133,7 +142,17 @@
     {
       "id": "direct-flags",
       "title": "Mistakes flagged in place, with a fix — no back-and-forth",
-      "body": "If you have asked ChatGPT to grammar-check a paragraph, you know the loop: word the prompt, wait for a rewritten paragraph, compare what it changed, re-ask for what it lost. A grammar checker AI built for checking works differently. You paste once and every mistake is flagged right where it sits, each with a suggested fix you accept or dismiss — nothing to prompt, no rewrite to audit, and no chance that fixing a comma quietly changes your meaning."
+      "body": "If you have asked ChatGPT to grammar-check a paragraph, you know the loop: word the prompt, wait for a rewritten paragraph, compare what it changed, re-ask for what it lost. A grammar checker AI built for checking works differently. You paste once and every mistake is flagged right where it sits, each with a suggested fix you accept or dismiss — nothing to prompt, no rewrite to audit, and no chance that fixing a comma quietly changes your meaning.",
+      "table": {
+        "caption": "The chat-prompt loop against checking here",
+        "columns": ["Step", "The chat-prompt loop", "Grammar Checker AI"],
+        "rows": [
+          ["Start", "Word a prompt, then paste the text", "Paste the text"],
+          ["Check", "Wait for a rewritten paragraph", "Every mistake flagged where it sits"],
+          ["Compare", "Audit what the rewrite changed", "Accept or dismiss each fix"],
+          ["Finish", "Re-ask for what it lost", "Copy the corrected text"]
+        ]
+      }
     },
     {
       "id": "over-2000",
@@ -175,6 +194,7 @@
       {
         "@type": "WebApplication",
         "name": "Grammar Checker AI",
+        "dateModified": "2026-12-11",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Web browser",
         "description": "Free online grammar checker that flags spelling, grammar and punctuation mistakes with suggested fixes. Free checks run in the browser with no sign-up; paid plans add an AI deep check.",
