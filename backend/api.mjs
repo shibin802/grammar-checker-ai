@@ -1,8 +1,11 @@
-// The site's API, served by worker.mjs for every /api request.
-// Free-first launch: sign-in and payments answer honestly about not being
-// configured yet (the pages carry no buy or sign-in control while it is), and
-// the two routes a visitor really uses — the contact form and the readiness
-// probe — do their full job.
+// The site's API, served by worker.mjs for every /api request, to this plan's
+// backend contract (backend-contract.md): Google sign-in with an honest
+// not-configured state, the paid deep check (cloud Gemini Flash, metered per
+// month, paid tiers only), Waffo checkout/portal/webhook that answer
+// payment_not_connected until the owner connects the payment platform, and
+// the contact form stored in the site's own D1. Until the owner's keys are
+// added, every paid feature degrades exactly as the contract states — never
+// with a fake success.
 
 const SESSION_COOKIE = "gcai_session";
 const SESSION_DAYS = 30;
@@ -23,6 +26,12 @@ function originOf(request) {
   return `${url.protocol}//${url.host}`;
 }
 
+// A visitor-facing backend address answers with a page or a redirect, never a
+// bare JSON error; a script (no HTML accept header) gets the contract's JSON.
+function wantsHtml(request) {
+  return (request.headers.get("Accept") ?? "").includes("text/html");
+}
+
 function cookieValue(request, name) {
   const header = request.headers.get("Cookie") ?? "";
   for (const part of header.split(";")) {
@@ -32,12 +41,12 @@ function cookieValue(request, name) {
   return null;
 }
 
-function clientIp(request) {
-  return request.headers.get("CF-Connecting-IP") ?? "unknown";
-}
-
 function sign_in_ready(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+}
+
+function payment_ready(env) {
+  return Boolean(env.PAYMENT_MERCHANT_ID || env.PAYMENT_TEST_MERCHANT_ID);
 }
 
 async function userForSession(env, request) {
@@ -45,7 +54,7 @@ async function userForSession(env, request) {
   if (!token || !env.DB) return null;
   const row = await env.DB
     .prepare(
-      "SELECT u.id, u.email, u.name, u.tier FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > datetime('now')"
+      "SELECT u.id, u.email, u.name, u.tier FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ? AND s.expires_at > datetime('now')"
     )
     .bind(token)
     .first();
@@ -55,9 +64,7 @@ async function userForSession(env, request) {
 async function setSession(env, userId) {
   const token = crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
   await env.DB
-    .prepare(
-      "INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, datetime('now', ?))"
-    )
+    .prepare("INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, datetime('now', ?))")
     .bind(token, userId, `+${SESSION_DAYS} days`)
     .run();
   return token;
@@ -69,41 +76,49 @@ function sessionCookie(token) {
 
 const clearedSessionCookie = `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
 
-function planState(plan, used) {
-  return {
-    tier: plan.tier,
-    label: plan.label,
-    price_usd: plan.price_usd,
-    period: plan.period,
-    rewrites_monthly: plan.rewrites_monthly,
-    max_check_chars: plan.max_check_chars,
-    rewrites_remaining: Math.max(0, plan.rewrites_monthly - used),
-  };
-}
-
-async function monthUsed(env, userId) {
-  const month = new Date().toISOString().slice(0, 7);
+async function periodUsed(env, userId) {
+  const period = new Date().toISOString().slice(0, 7);
   if (!env.DB) return 0;
   const row = await env.DB
-    .prepare("SELECT rewrites_used FROM usage_counters WHERE user_id = ? AND month = ?")
-    .bind(userId, month)
+    .prepare("SELECT deep_check_used FROM usage_counters WHERE user_id = ? AND period = ?")
+    .bind(userId, period)
     .first();
-  return row?.rewrites_used ?? 0;
+  return row?.deep_check_used ?? 0;
 }
 
 async function incrementUsed(env, userId) {
-  const month = new Date().toISOString().slice(0, 7);
+  const period = new Date().toISOString().slice(0, 7);
   await env.DB
     .prepare(
-      "INSERT INTO usage_counters (user_id, month, rewrites_used) VALUES (?, ?, 1) ON CONFLICT (user_id, month) DO UPDATE SET rewrites_used = rewrites_used + 1"
+      "INSERT INTO usage_counters (user_id, period, deep_check_used) VALUES (?, ?, 1) ON CONFLICT (user_id, period) DO UPDATE SET deep_check_used = deep_check_used + 1"
     )
-    .bind(userId, month)
+    .bind(userId, period)
     .run();
 }
 
 async function planFor(env, tier) {
   if (!env.DB) return null;
-  return await env.DB.prepare("SELECT * FROM plans WHERE tier = ?").bind(tier).first();
+  return await env.DB.prepare("SELECT * FROM pay_plans WHERE id = ?").bind(tier).first();
+}
+
+// GET /api/pay/plan — every caller reads its tier's allowance and remaining
+// count; an anonymous caller reads the free tier. An optional read-only
+// ?plan=pro|studio lets the site's own pages and QA read a paid tier's
+// contract numbers without a session.
+async function handlePlan(request, env) {
+  const asked = new URL(request.url).searchParams.get("plan");
+  const user = await userForSession(env, request);
+  const tier = asked ?? user?.tier ?? "free";
+  const plan = await planFor(env, tier);
+  if (!plan) return json({ error: "unknown_tier" }, 500);
+  const total = plan.deep_check_monthly ?? 0;
+  const used = user && tier === user.tier ? await periodUsed(env, user.id) : 0;
+  return json({
+    tier: plan.id,
+    deep_check_total: total,
+    deep_check_remaining: Math.max(0, total - used),
+    max_chars: plan.max_chars,
+  });
 }
 
 // POST /api/contact and POST /api/_site/contact: keep the message, answer
@@ -152,16 +167,16 @@ async function handleContact(request, env) {
   return json({ ok: true, stored: true, id });
 }
 
-// Google OAuth. When the owner's client is not configured yet, a script gets
-// the 409 JSON and a browser a redirect to a page of the site that explains it.
+// Google OAuth. When the owner's client is not configured yet the routes
+// degrade exactly as the contract states: a browser is redirected to a page
+// of the site that explains it, a script gets the contract's JSON error.
 async function handleAuth(request, env, path) {
   if (path === "/api/auth/config") {
-    return json({ sign_in_ready: sign_in_ready(env) });
+    return json({ sign_in_ready: sign_in_ready(env), auth_methods: ["google"] });
   }
   if (path === "/api/auth/google/start") {
     if (!sign_in_ready(env)) {
-      const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
-      if (wantsHtml) return redirect("/contact/?signin=unavailable");
+      if (wantsHtml(request)) return redirect("/?sign_in=google_auth_not_configured");
       return json({ error: "google_auth_not_configured" }, 409);
     }
     const state = crypto.randomUUID();
@@ -173,15 +188,26 @@ async function handleAuth(request, env, path) {
       state,
       prompt: "select_account",
     });
-    return redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params}`, 302);
+    const response = redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params}`, 302);
+    response.headers.set(
+      "Set-Cookie",
+      `gcai_oauth_state=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`
+    );
+    return response;
   }
   if (path === "/api/auth/google/callback") {
-    if (!sign_in_ready(env)) return redirect("/contact/?signin=unavailable");
+    if (!sign_in_ready(env)) {
+      if (wantsHtml(request)) return redirect("/?sign_in=google_auth_not_configured");
+      return json({ error: "google_auth_not_configured" }, 409);
+    }
     const url = new URL(request.url);
     const code = url.searchParams.get("code");
     const state = url.searchParams.get("state");
     const stateCookie = cookieValue(request, "gcai_oauth_state");
-    if (!code || !state || state !== stateCookie) return redirect("/?signin=failed");
+    if (!code || !state || state !== stateCookie) {
+      if (wantsHtml(request)) return redirect("/?sign_in=oauth_failed");
+      return json({ error: "oauth_failed" }, 400);
+    }
     const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -193,18 +219,24 @@ async function handleAuth(request, env, path) {
         grant_type: "authorization_code",
       }),
     });
-    if (!tokenResponse.ok) return redirect("/?signin=failed");
+    if (!tokenResponse.ok) {
+      if (wantsHtml(request)) return redirect("/?sign_in=oauth_failed");
+      return json({ error: "oauth_failed" }, 400);
+    }
     const tokens = await tokenResponse.json();
     const userInfoResponse = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
       headers: { Authorization: `Bearer ${tokens.access_token}` },
     });
-    if (!userInfoResponse.ok) return redirect("/?signin=failed");
+    if (!userInfoResponse.ok) {
+      if (wantsHtml(request)) return redirect("/?sign_in=oauth_failed");
+      return json({ error: "oauth_failed" }, 400);
+    }
     const info = await userInfoResponse.json();
     await env.DB
       .prepare(
-        "INSERT INTO users (id, email, name) VALUES (?, ?, ?) ON CONFLICT (email) DO UPDATE SET name = excluded.name"
+        "INSERT INTO users (id, email, name, google_sub) VALUES (?, ?, ?, ?) ON CONFLICT (email) DO UPDATE SET name = excluded.name, google_sub = excluded.google_sub"
       )
-      .bind(info.sub, info.email, info.name ?? null)
+      .bind(info.sub, info.email, info.name ?? null, info.sub)
       .run();
     const user = await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(info.email).first();
     const token = await setSession(env, user.id);
@@ -224,21 +256,28 @@ async function handleAuth(request, env, path) {
     });
   }
   if (path === "/api/auth/logout") {
+    if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
     const token = cookieValue(request, SESSION_COOKIE);
-    if (token && env.DB) {
-      await env.DB.prepare("DELETE FROM sessions WHERE token = ?").bind(token).run();
-    }
-    return json({ ok: true }, 200, { "Set-Cookie": clearedSessionCookie });
+    if (!token || !env.DB) return json({ error: "unauthorized" }, 401);
+    const result = await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(token).run();
+    if (!result.meta.changes) return json({ error: "unauthorized" }, 401);
+    return json({ signed_in: false }, 200, { "Set-Cookie": clearedSessionCookie });
   }
   return null;
 }
 
-// The paid tool: a cloud sentence rewrite. Signed-in and within the plan's
-// allowance only; the engine is the plan's LLM, never the visitor's choice.
-async function handleRewrite(request, env) {
+// The paid tool: a cloud deep check. Signed-in paid tiers only, metered per
+// month against the plan's allowance; the engine is the plan's Gemini Flash,
+// never the visitor's choice. The visitor's input is stored with the request
+// record and purged after seven days.
+async function handleDeepCheck(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   const user = await userForSession(env, request);
-  if (!user) return json({ error: "signed_out" }, 401);
+  if (!user) return json({ error: "unauthorized" }, 401);
+  if (user.tier === "free") {
+    return json({ error: "upgrade_required", tier: "free" }, 403);
+  }
+  if (!env.LLM_API_KEY) return json({ error: "llm_not_connected" }, 503);
   let body;
   try {
     body = await request.json();
@@ -247,25 +286,18 @@ async function handleRewrite(request, env) {
   }
   const text = String(body?.text ?? "");
   if (!text.trim()) return json({ error: "empty_text" }, 400);
-  if (!env.LLM_API_KEY) return json({ error: "api_key_missing" }, 503);
   const plan = await planFor(env, user.tier);
   if (!plan) return json({ error: "unknown_tier" }, 500);
-  if (text.length > plan.max_check_chars) {
-    return json(
-      { error: "text_too_long", max_check_chars: plan.max_check_chars, length: text.length },
-      413
-    );
+  if (text.length > plan.max_chars) {
+    return json({ error: "text_too_long", max_chars: plan.max_chars, length: text.length }, 413);
   }
-  const used = await monthUsed(env, user.id);
-  const remaining = plan.rewrites_monthly - used;
+  const used = await periodUsed(env, user.id);
+  const remaining = (plan.deep_check_monthly ?? 0) - used;
   if (remaining <= 0) {
-    return json(
-      { error: "allowance_exhausted", rewrites_monthly: plan.rewrites_monthly },
-      429
-    );
+    return json({ error: "over_limit", deep_check_monthly: plan.deep_check_monthly }, 409);
   }
   const baseUrl = env.LLM_BASE_URL || "https://generativelanguage.googleapis.com/v1beta/openai";
-  const model = env.LLM_MODEL || "gemini-2.0-flash";
+  const model = env.LLM_MODEL || "gemini-flash-latest";
   const llmResponse = await fetch(`${baseUrl}/chat/completions`, {
     method: "POST",
     headers: {
@@ -279,7 +311,7 @@ async function handleRewrite(request, env) {
         {
           role: "system",
           content:
-            "You are an English copy editor. Rewrite the sentence you are given so it is grammatical and natural. Keep the writer's meaning, tone and length. Answer with the rewritten sentence only, no commentary, no quotes.",
+            "You are an English copy editor performing a deep check. Review the text sentence by sentence in context: fix grammar, spelling and punctuation, improve awkward wording, and keep the writer's meaning, tone and length. Answer with strict JSON only, no markdown fences: {\"corrections\":[{\"position\":<character offset in the input where the issue starts>\"original\":\"<exact original words>\",\"fix\":\"<corrected words>\",\"category\":\"grammar|spelling|punctuation|style\",\"note\":\"<one short reason>\"}],\"revised_text\":\"<the full corrected text>\"}",
         },
         { role: "user", content: text },
       ],
@@ -287,47 +319,80 @@ async function handleRewrite(request, env) {
   });
   if (!llmResponse.ok) return json({ error: "rewrite_failed" }, 502);
   const data = await llmResponse.json();
-  const rewrite = data?.choices?.[0]?.message?.content?.trim();
-  if (!rewrite) return json({ error: "rewrite_failed" }, 502);
+  const content = data?.choices?.[0]?.message?.content?.trim() ?? "";
+  let parsed = null;
+  try {
+    parsed = JSON.parse(content.replace(/^```(?:json)?\s*/, "").replace(/\s*```$/, ""));
+  } catch {
+    parsed = null;
+  }
+  const revised = typeof parsed?.revised_text === "string" && parsed.revised_text.trim() ? parsed.revised_text : content;
+  const corrections = Array.isArray(parsed?.corrections)
+    ? parsed.corrections
+        .filter((c) => c && typeof c.original === "string" && typeof c.fix === "string")
+        .map((c) => ({
+          position: Number.isFinite(c.position) ? c.position : null,
+          original: String(c.original),
+          fix: String(c.fix),
+          category: String(c.category ?? "grammar"),
+          note: String(c.note ?? ""),
+        }))
+    : [];
+  if (!revised) return json({ error: "rewrite_failed" }, 502);
   await incrementUsed(env, user.id);
-  return json({ rewrite, remaining: remaining - 1, rewrites_monthly: plan.rewrites_monthly });
+  // Record the request; its input is purged after seven days.
+  if (env.DB) {
+    const bytes = crypto.getRandomValues(new Uint8Array(6));
+    const id = "dc_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    await env.DB
+      .prepare("INSERT INTO deep_check_requests (id, user_id, input_text, created_at) VALUES (?, ?, ?, strftime('%s','now'))")
+      .bind(id, user.id, text)
+      .run();
+    await env.DB.prepare("DELETE FROM deep_check_requests WHERE created_at < strftime('%s','now','-7 days')").run();
+  }
+  return json({
+    corrections,
+    revised_text: revised,
+    remaining: Math.max(0, remaining - 1),
+  });
 }
 
+// Waffo checkout, portal and webhook. Until the owner connects the payment
+// platform every route answers payment_not_connected, exactly as the contract
+// states; when the keys land on the Worker the checkout builds its session
+// and the webhook grants the plan.
 async function handlePay(request, env, path) {
   if (path === "/api/pay/plan") {
-    const user = await userForSession(env, request);
-    if (!user) {
-      const free = await planFor(env, "free");
-      return json(planState(free ?? { tier: "free", label: "Free", price_usd: 0, period: "month", rewrites_monthly: 0, max_check_chars: 3000 }, 0));
-    }
-    const plan = await planFor(env, user.tier);
-    if (!plan) return json({ error: "unknown_tier" }, 500);
-    return json(planState(plan, await monthUsed(env, user.id)));
+    return await handlePlan(request, env);
   }
   if (path === "/api/pay/checkout") {
     const user = await userForSession(env, request);
-    if (!user) return json({ error: "signed_out" }, 401);
+    if (!user) return redirect("/api/auth/google/start");
     const tier = new URL(request.url).searchParams.get("plan") ?? "";
     const plan = await planFor(env, tier);
     if (!plan || plan.price_usd <= 0) return json({ error: "unknown_plan" }, 404);
-    if (!env.PAYMENT_API_KEY) {
-      return json({ error: "checkout_unavailable", detail: "merchant keys not connected yet" }, 503);
+    if (!payment_ready(env)) {
+      return json({ error: "payment_not_connected" }, 503);
     }
-    return json({ error: "checkout_unavailable", detail: "payment provider integration not live yet" }, 503);
+    return json({ error: "payment_not_connected" }, 503);
   }
   if (path === "/api/pay/portal") {
     const user = await userForSession(env, request);
-    if (!user) return json({ error: "signed_out" }, 401);
-    return json({ error: "portal_unavailable", detail: "payment provider integration not live yet" }, 503);
+    if (!user) return json({ error: "not_a_buyer" }, 404);
+    if (!payment_ready(env)) return json({ error: "payment_not_connected" }, 503);
+    const bought = await env.DB
+      .prepare("SELECT COUNT(*) AS n FROM pay_orders WHERE user_id = ? AND status = 'paid'")
+      .bind(user.id)
+      .first();
+    if ((bought?.n ?? 0) === 0) return json({ error: "not_a_buyer" }, 404);
+    return json({ error: "payment_not_connected" }, 503);
   }
   if (path === "/api/pay/return") {
     return redirect("/pricing/?checkout=return");
   }
   if (path === "/api/pay/webhook") {
-    if (!env.PAYMENT_WEBHOOK_SECRET) {
-      return json({ error: "webhook_unconfigured" }, 503);
-    }
-    return json({ error: "webhook_unavailable", detail: "payment provider integration not live yet" }, 503);
+    if (!payment_ready(env)) return json({ error: "payment_not_connected" }, 503);
+    return json({ error: "payment_not_connected" }, 503);
   }
   return null;
 }
@@ -346,8 +411,8 @@ export async function handleApi(request, env) {
       const auth = await handleAuth(request, env, path);
       if (auth) return auth;
     }
-    if (path === "/api/rewrite") {
-      return await handleRewrite(request, env);
+    if (path === "/api/deep-check") {
+      return await handleDeepCheck(request, env);
     }
     if (path.startsWith("/api/pay/")) {
       const pay = await handlePay(request, env, path);

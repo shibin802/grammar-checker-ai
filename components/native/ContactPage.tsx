@@ -1,47 +1,63 @@
-import Link from "next/link";
-import { renderInline } from "../site/Sections";
+import type { ReactNode } from "react";
+import { Section } from "@/components/Layout";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import ContactForm from "./ContactForm";
+import { mdLinks } from "@/lib/md-inline";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { siteConfig } from "@/lib/site-config";
+import contactContent from "../../content/contact.json";
 
-import ContactForm from "@/components/ContactForm";
-import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import type { NativeRouteProps } from "./registry";
+type Item = { title: string; body: string };
+type CopySection = { id: string; title: string; body: string; items?: Item[] };
+type ContactCopy = { h1: string; heroText: string; sections?: CopySection[] };
 
-// The contact page's job: a real, working way to reach the site. The form sits
-// where the eye lands; the page's own copy explains what to send.
-export default function ContactPage({ content }: NativeRouteProps) {
-  const ctas = (content.ctas ?? []) as { label: string; href: string; primary?: boolean }[];
+const copy = contactContent as unknown as ContactCopy;
+const t = uiStringsFor(siteConfig.language);
 
+export default function ContactPage() {
+  const sections = new Map((copy.sections ?? []).map((section) => [section.id, section]));
+  const whatToWrite = sections.get("what-to-write");
+  const cannotHelp = sections.get("cannot-help");
   return (
     <>
-      <SiteHeader />
-      <main id="main" className="contact-page">
-        <div className="container contact-grid">
-          <div className="contact-copy">
-            <h1>{content.h1}</h1>
-            <p className="lede">{renderInline(content.heroText)}</p>
-            {(content.sections ?? []).map((section) => (
-              <section key={section.id} id={section.id}>
-                <h2>{section.title}</h2>
-                <p>{renderInline(section.body)}</p>
-                {"items" in section && section.items?.length ? (
-                  <div className="card-grid">
-                    {section.items.map((item: { title: string; body: string }) => (
-                      <div className="card" key={item.title}>
+      <SiteHeader config={siteConfig} />
+      <main id="ss-main">
+        <div className="ss-container page-hero">
+          <h1>{copy.h1}</h1>
+          <p className="page-lede">{copy.heroText}</p>
+        </div>
+
+        {/* The way to reach the site comes first: the form is the page. */}
+        <div className="ss-container contact-form-row">
+          <ContactForm t={t} />
+        </div>
+
+        <div className="ss-container split-row split-even">
+          <div className="split-main">
+            {whatToWrite ? (
+              <Section id={whatToWrite.id} title={whatToWrite.title}>
+                <div className="section-prose">
+                  <p>{mdLinks(whatToWrite.body)}</p>
+                  <ul className="page-list">
+                    {(whatToWrite.items ?? []).map((item) => (
+                      <li key={item.title}>
                         <h3>{item.title}</h3>
-                        <p>{renderInline(item.body)}</p>
-                      </div>
+                        <p>{mdLinks(item.body)}</p>
+                      </li>
                     ))}
-                  </div>
-                ) : null}
-              </section>
-            ))}
-            {ctas.map((cta) => (
-              <p key={cta.href} className="quiet-action">
-                <Link href={cta.href}>{cta.label}</Link>
-              </p>
-            ))}
+                  </ul>
+                </div>
+              </Section>
+            ) : null}
           </div>
-          <div className="contact-panel">
-            <ContactForm />
+          <div className="split-main">
+            {cannotHelp ? (
+              <Section id={cannotHelp.id} title={cannotHelp.title}>
+                <div className="section-prose">
+                  <p>{mdLinks(cannotHelp.body)}</p>
+                </div>
+              </Section>
+            ) : null}
           </div>
         </div>
       </main>

@@ -1,57 +1,47 @@
 {
   "title": "Contact Grammar Checker AI",
-  "description": "Write to the Grammar Checker AI owner through the message form: wrong results, missing features, billing questions and privacy requests.",
+  "description": "Write to Grammar Checker AI about a wrong result, a missing feature, a billing question or your data. What to include and when to expect a reply.",
   "h1": "Contact Grammar Checker AI",
-  "heroText": "The message form below reaches the site's owner directly. Tell me what you need and what happened, and I will answer as soon as I can — usually within a few days.",
-  "ctas": [
-    {
-      "label": "Back to the checker",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "Use the message form below to reach the site's owner. Every message is read by a person; you will normally get a reply within a few days.",
+  "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What visitors write about",
-      "body": "Most messages fall into one of four kinds. Whichever yours is, include the details listed with it so it can be acted on.",
+      "title": "What to write about",
+      "body": "Whatever the message is about, include what happened and what you expected, so it can be acted on without a round of questions.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Include the exact text you checked and the correction you expected. A specific example is usually enough to find and fix the rule."
+          "body": "Paste the text you checked, the suggestion you got, and the correction you expected instead."
         },
         {
-          "title": "A missing feature or a suggestion",
-          "body": "Describe the task you were trying to finish. Feature requests are read and prioritised by how many visitors need the same job done."
+          "title": "A missing feature",
+          "body": "Describe the job you were trying to finish, not just the control you wanted; it decides whether the feature belongs in the tool."
         },
         {
           "title": "A paid plan or billing question",
-          "body": "Include the email address you paid with and roughly when. Payment is handled through the checkout provider, so refunds and cancellations follow [the refund policy](/refund-policy/)."
+          "body": "Say which plan you are on and what happened: a charge you did not expect, a cancelled renewal, an allowance question. Refund requests are covered on the [refund policy page](/refund-policy/)."
         },
         {
-          "title": "A privacy or deletion request",
-          "body": "Say what you want removed and why. What the site stores, and when, is set out in [the privacy policy](/privacy/)."
+          "title": "Privacy or deletion",
+          "body": "State what you want deleted and what it relates to. What the tool stores and sends is explained in the [privacy policy](/privacy/)."
         }
       ]
     },
     {
-      "id": "what-cannot-be-helped",
-      "title": "What this site cannot help with",
-      "body": "I cannot proofread your document by hand, write or rewrite text for you, or give writing advice on your specific draft. The tool and its paid rewrites are the way to get that done, not the contact form."
+      "id": "cannot-help",
+      "title": "What the site cannot help with",
+      "body": "Grammar Checker AI is a checking tool, not a writing service. It cannot proofread or rewrite your document for you by email, and it cannot help with disputes about other companies' products or accounts. For those, use the tool itself or the company in question."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Contact Grammar Checker AI",
-    "author": {
-      "@type": "Organization",
-      "name": "Grammar Checker AI"
-    },
+    "@type": "ContactPage",
+    "name": "Contact Grammar Checker AI",
+    "url": "https://site.example/contact/",
     "publisher": {
       "@type": "Organization",
       "name": "Grammar Checker AI"
-    },
-    "url": "https://site.example/contact/"
+    }
   }
 }

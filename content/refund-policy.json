@@ -1,35 +1,31 @@
 {
-  "title": "Refund and Cancellation Policy — Grammar Checker AI",
-  "description": "How to cancel a Grammar Checker AI plan, what cancelling does to your allowance, and when a refund is given.",
-  "h1": "Refund and Cancellation Policy",
-  "heroText": "",
+  "title": "Refund Policy – Grammar Checker AI",
+  "description": "How cancellations and refund requests work for paid Grammar Checker AI plans.",
+  "h1": "Refund policy",
+  "heroText": "You can cancel a paid plan at any time, and refund requests are handled personally through the contact form.",
   "ctas": [],
   "sections": [
     {
-      "id": "plans",
-      "title": "Plans this covers",
-      "body": "The paid plans are Pro at $9 a month or $84 a year (200 rewrites a month), and Studio at $19 a month or $168 a year (900 rewrites a month). New customers are offered $2 for their first month of Pro. Free use is not billed: the free grammar check runs on your own device with no sign-in and no count, so nothing on it can be charged."
-    },
-    {
       "id": "cancelling",
-      "title": "How to cancel",
-      "body": "Cancelling stops the next renewal; your plan and its rewrites stay active to the end of the period you paid for, then the plan ends and the site returns to the free check. Request cancellation through the form on the [contact page](/contact/), naming the email you paid with. If you cancel during a discounted first month, the month still runs to its end; no further charge follows."
+      "title": "Cancelling",
+      "body": "You can cancel a subscription whenever you like. Cancelling stops the next renewal; you keep access to your plan's allowance until the end of the period you have already paid for."
     },
     {
       "id": "refunds",
-      "title": "When a refund applies",
-      "body": "Ask for a refund within 14 days of a charge if the paid features did not work for you, through the [contact page](/contact/), including what you paid and what went wrong. Renewal charges after a working first period are reviewed case by case; a plan whose allowance was heavily used may be refunded in part. If the result looks wrong, send the input you used and what you expected, and we will fix the cause or refund."
+      "title": "Refund requests",
+      "body": "If a payment went wrong, a plan does not work as expected, or an allowance was not delivered, write through the [contact page](/contact/) with the plan, the date of the charge and what happened. Each request is reviewed individually on its facts, and you get a clear answer either way."
     },
     {
-      "id": "billing-questions",
-      "title": "Billing questions",
-      "body": "Prices, allowances and what each plan includes are listed on the [pricing page](/pricing/). For a charge you do not recognise, a failed payment or a plan that did not activate, write through the contact page with the date and amount of the charge."
+      "id": "not-covered",
+      "title": "What refunds do not cover",
+      "body": "A used monthly allowance is not refundable after the fact, and a change of mind long after the billing date cannot be undone. Asking early makes every difference."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Refund and Cancellation Policy",
+    "@type": "WebPage",
+    "name": "Refund policy",
+    "url": "https://site.example/refund-policy/",
     "publisher": {
       "@type": "Organization",
       "name": "Grammar Checker AI"

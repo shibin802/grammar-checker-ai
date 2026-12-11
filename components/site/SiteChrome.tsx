@@ -1,116 +1,77 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import type { SiteConfig } from "@/lib/site-config";
-import { siteConfig } from "@/lib/site-config";
-import { reportEvent, pageViewProps } from "@/lib/analytics";
+import { Footer, Header } from "@/components/Layout";
+import { siteConfig, type SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
-// The site's shared chrome. Every page renders SiteHeader and SiteFooter;
-// the platform paints nothing, so the look here is the site's look.
-// SiteHeader reads the current path itself (usePathname) so aria-current
-// never depends on the page passing it; the optional `route` prop, when a
-// page passes one, wins over the pathname.
-
+// The site's chrome. Every page renders SiteHeader and SiteFooter, so the
+// skip link and the events runtime come with them. The header row is the
+// config's nav (the kit drops the home link — the brand is the way home)
+// with About beside it, as the design drew it; the footer carries every
+// top-level page in the config's groups. The header takes the site's
+// config as a prop (defaulting to the site's own) and marks the current
+// page from the router, not from each page passing its path.
 export function SiteHeader({
   config = siteConfig,
   currentPath,
 }: {
-  config?: SiteConfig;
+  config: SiteConfig;
   currentPath?: string;
 }) {
-  const s = uiStringsFor(config.language);
   const pathname = usePathname();
-  const nav = config.nav ?? [];
-  const current = currentPath ?? pathname ?? "";
-  const isActive = (href: string) =>
-    current === href || (href !== "/" && current.startsWith(href));
-  const [open, setOpen] = useState(false);
-
-  // One page_view per rendered page (owner-accounts.md, "Events"): the first
-  // view of a tab or an external referrer counts as an entrance.
-  const lastViewed = useRef<string | null>(null);
-  useEffect(() => {
-    if (lastViewed.current === current) return;
-    lastViewed.current = current;
-    reportEvent("page_view", pageViewProps());
-  }, [current]);
-
-  const navLinks = (className?: string) =>
-    nav.map((item: { label: string; href: string }) => (
-      <Link
-        key={item.href}
-        href={item.href}
-        className={className}
-        aria-current={isActive(item.href) ? "page" : undefined}
-        onClick={() => setOpen(false)}
-      >
-        {item.label}
-      </Link>
-    ));
-
+  const path = currentPath ?? pathname ?? "/";
+  const t = uiStringsFor(config.language);
+  const nav = [...config.nav];
+  const about = config.routes.find((route) => route.path === "/about/");
+  if (about && !nav.some((item) => item.href === about.path)) {
+    nav.push({ label: about.navLabel, href: about.path });
+  }
   return (
-    <header className="site-header">
-      <div className="container header-row">
-        <Link href="/" className="brand" aria-label={s.homeLabel}>
-          {config.brandLogo != null && (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img src={config.brandLogo} alt="" width={28} height={28} />
-          )}
-          <span className="brand-name">Grammar Checker AI</span>
-        </Link>
-        <nav className="header-nav" aria-label="Main">
-          {navLinks()}
-        </nav>
-        <div className="header-end">
-          <a className="nav-cta" href="/#check">Check my text</a>
-          <button
-            type="button"
-            className="header-menu-btn"
-            aria-expanded={open}
-            aria-label={open ? s.menuClose : s.menuOpen}
-            onClick={() => setOpen((v) => !v)}
+    <>
+      <a className="ss-skip" href="#ss-main">{t.skipToContent}</a>
+      <Header
+        brand={
+          <a className="ss-brand" href="/">
+            {config.brandLogo ? (
+              <img src={config.brandLogo} alt="" className="brand-logo" width={34} height={34} />
+            ) : null}
+            <span>{config.brandName}</span>
+          </a>
+        }
+        links={nav.map((item) => (
+          <a
+            key={item.href}
+            href={item.href}
+            className="ss-header-link"
+            aria-current={path === item.href ? "page" : undefined}
           >
-            <span aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-      {open && (
-        <nav className="header-drawer" aria-label="Menu">
-          {navLinks()}
-          <a href="/#check" onClick={() => setOpen(false)}>Check my text</a>
-        </nav>
-      )}
-    </header>
+            {item.label}
+          </a>
+        ))}
+        menuLabel={t.menu}
+      />
+    </>
   );
 }
 
 export function SiteFooter({ config = siteConfig }: { config?: SiteConfig }) {
-  const s = uiStringsFor(config.language);
   return (
-    <footer className="site-footer">
-      <div className="container footer-grid">
-        {(config.footerGroups ?? []).map((group) => (
-          <div key={group.title} className="footer-group">
-            <h2>{group.title}</h2>
-            <ul>
-              {group.links.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href}>{link.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        <div className="footer-note">
-          <p>
-            {config.footerNote}{" "}
-            <a href="https://shipsite.ai" rel="noopener">{s.footerMadeWith}</a>
-          </p>
-        </div>
-      </div>
-    </footer>
+    <Footer smallprint={config.footerNote}>
+      {/* Footer already lays its children out in the kit's ss-footer-columns
+          grid — the groups are its direct children, not wrapped again. */}
+      {(config.footerGroups ?? []).map((group) => (
+        <nav key={group.title} className="ss-footer-group" aria-label={group.title}>
+          <p className="ss-footer-title">{group.title}</p>
+          <ul className="ss-footer-list">
+            {group.links.map((link) => (
+              <li key={link.href}>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </Footer>
   );
 }

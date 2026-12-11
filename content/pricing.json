@@ -1,50 +1,115 @@
 {
-  "title": "Pricing — Grammar Checker AI",
-  "description": "Plans for Grammar Checker AI: a free in-browser grammar check, and subscriptions that add cloud AI sentence rewrites. Compare the limits, pick a plan, cancel anytime.",
-  "h1": "Pricing",
-  "heroText": "These plans are for writers who check their English before they send it. The free check on the home page runs in your browser; the subscriptions add whole-sentence rewrites on a stronger cloud model, with more room for long texts. Choose monthly or yearly — every paid plan starts working as soon as checkout is done.",
+  "title": "Grammar Checker AI Pricing – Free Checker, Paid Deep Check",
+  "description": "Free browser grammar checks with no sign-up, plus paid plans with an AI deep check from $2 for your first month. Pro at $9.95/mo, Studio for long documents. Cancel anytime.",
+  "h1": "Simple pricing for Grammar Checker AI",
+  "heroText": "Everyone gets the browser check free, with no sign-up and no daily count. The plans are for writers who submit English often — students, job seekers and professionals — and buy the AI deep check: a stronger cloud pass that reviews whole sentences in context, explains each fix and handles much longer texts.",
   "ctas": [
     {
-      "label": "Start with the free check",
-      "href": "/",
-      "primary": false
+      "label": "Start with Pro",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "link"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "A free tier and two paid tiers, each paid tier with a monthly and a yearly price.",
+      "body": "The browser check stays free, the deep check is paid. Pick by how long your texts are and how many deep checks a month you need.",
       "items": [
         {
-          "title": "Free",
-          "body": "$0. The check on this site: instant spelling and grammar fixes in your browser, no rewrites — the rewrite step is the paid, cloud-only AI pass, no account and no daily count. For trying the tool and for everyday email."
+          "title": "Free — $0",
+          "body": "The full browser check: spelling, grammar and punctuation fixes, no sign-up, no daily count, your text never leaves your device. Copy the corrected text free."
         },
         {
-          "title": "Pro",
-          "body": "The plan most weekly writers take. First month $2 ~~$9~~ — then $9/month. Rewrites whole sentences on a stronger cloud model, so they read the way a fluent colleague would write them. Everything in Free stays on-device and instant."
+          "title": "Pro — $2 first month, then $9.95/mo",
+          "body": "The AI deep check rewrites whole sentences in context and explains the fix. Texts up to 30,000 characters, 100 deep checks a month, your deep check runs first. Annual: $99 a year, about $8.25 a month — save 17%."
         },
         {
-          "title": "Pro yearly",
-          "body": "$7/month, billed $84 yearly — save 22%. Same 200 rewrites a month as monthly Pro, for writers who check every week all year."
-        },
-        {
-          "title": "Studio",
-          "body": "$19/month. For deadline weeks and long documents: a much larger monthly rewrite allowance, whole essays in a single check, and priority in the cloud queue when it matters."
-        },
-        {
-          "title": "Studio yearly",
-          "body": "$14/month, billed $168 yearly — save 26%. Same allowance and limits as monthly Studio, for thesis seasons and book drafts."
+          "title": "Studio — $24.95/mo",
+          "body": "Everything in Pro, for long documents: texts up to 150,000 characters and 400 deep checks a month. Annual: $249 a year, about $20.75 a month — save 17%."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Plan cards — prices and allowances",
+        "columns": [
+          "Plan",
+          "For",
+          "Price",
+          "Deep checks / month",
+          "Max text length"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "Try the check, no sign-up",
+              "$0",
+              "None — paid only",
+              "2,000 characters"
+            ],
+            "status": "working",
+            "recordKey": "tier-free",
+            "observedAt": "2026-12-11"
+          },
+          {
+            "cells": [
+              "Pro — first month",
+              "New customers",
+              "$2 then $9.95/mo",
+              "100",
+              "30,000 characters"
+            ],
+            "status": "working",
+            "recordKey": "tier-pro-intro",
+            "observedAt": "2026-12-11"
+          },
+          {
+            "cells": [
+              "Pro",
+              "Weekly essays, applications, work emails",
+              "$9.95/mo or $99/yr (about $8.25/mo, save 17%)",
+              "100",
+              "30,000 characters"
+            ],
+            "status": "working",
+            "recordKey": "tier-pro",
+            "observedAt": "2026-12-11"
+          },
+          {
+            "cells": [
+              "Studio",
+              "Theses, dissertations, long reports",
+              "$24.95/mo or $249/yr (about $20.75/mo, save 17%)",
+              "400",
+              "150,000 characters"
+            ],
+            "status": "working",
+            "recordKey": "tier-studio",
+            "observedAt": "2026-12-11"
+          }
+        ],
+        "lastCheckedAt": "2026-12-11"
+      }
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "Prices in USD, secure checkout, cancel anytime.",
+      "body": "The rows below are the only differences between the tiers.",
+      "items": [
+        {
+          "title": "Subscribe to Pro",
+          "body": "Checkout opens on the $2 first-month offer for new customers."
+        },
+        {
+          "title": "Subscribe to Studio",
+          "body": "Checkout opens on the monthly Studio plan."
+        }
+      ],
       "table": {
-        "caption": "Plan limits side by side",
+        "caption": "Differences between the free check and the paid plans",
         "columns": [
+          "What you get",
           "Free",
           "Pro",
           "Studio"
@@ -52,150 +117,67 @@
         "rows": [
           {
             "cells": [
-              "Cloud AI rewrites per month",
-              "None",
-              "200",
-              "900"
+              "Browser check, no sign-up",
+              "No stated cap",
+              "No stated cap",
+              "No stated cap"
             ],
             "status": "working",
-            "recordKey": "pricing-rewrites",
-            "observedAt": "2026-12-06"
+            "recordKey": "cmp-browser",
+            "observedAt": "2026-12-11"
           },
           {
             "cells": [
-              "Max characters per check",
-              "3,000",
-              "10,000",
-              "50,000"
+              "AI deep checks per month",
+              "None — paid only",
+              "100",
+              "400"
             ],
             "status": "working",
-            "recordKey": "pricing-chars",
-            "observedAt": "2026-12-06"
+            "recordKey": "cmp-deep",
+            "observedAt": "2026-12-11"
           },
           {
             "cells": [
-              "Where rewrites run",
-              "On your device",
-              "Cloud",
-              "Stronger cloud model"
+              "Max text length",
+              "2,000 characters",
+              "30,000 characters",
+              "150,000 characters"
             ],
             "status": "working",
-            "recordKey": "pricing-runtime",
-            "observedAt": "2026-12-06"
+            "recordKey": "cmp-length",
+            "observedAt": "2026-12-11"
           },
           {
             "cells": [
-              "Where rewrites run — priority",
-              "No",
+              "Deep check runs first",
+              "—",
               "Yes",
               "Yes"
             ],
             "status": "working",
-            "recordKey": "pricing-queue",
-            "observedAt": "2026-12-06"
+            "recordKey": "cmp-priority",
+            "observedAt": "2026-12-11"
+          },
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$9.95/mo ($99/yr)",
+              "$24.95/mo ($249/yr)"
+            ],
+            "status": "working",
+            "recordKey": "cmp-price",
+            "observedAt": "2026-12-11"
           }
         ],
-        "lastCheckedAt": "2026-12-06"
+        "lastCheckedAt": "2026-12-11"
       }
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Short answers to what buyers ask before checkout. Refund terms live on their own page, linked below."
+      "body": "Pricing and cancellation, answered briefly. The refund terms live on their own page."
     }
-  ],
-  "faq": [
-    {
-      "question": "What does the discounted first month include?",
-      "answer": "The first-month price is for new customers making their first purchase, and it covers a full month of the plan. When it ends, your plan continues at its regular monthly rate until you cancel — there is nothing separate to opt out of."
-    },
-    {
-      "question": "How do I cancel?",
-      "answer": "Cancel from your account at any time. Your plan stays active until the end of the period you have paid for, and you keep your monthly rewrite allowance until that date. The full terms are on the [refund and cancellation page](/refund-policy/)."
-    },
-    {
-      "question": "Can I get a refund?",
-      "answer": "Refunds follow the site's refund and cancellation policy — see [the refund page](/refund-policy/). If something went wrong with a charge, write through the form on the [contact page](/contact/) with the date of the charge and what happened."
-    },
-    {
-      "question": "What happens when I use up my monthly rewrites?",
-      "answer": "The tool tells you plainly that this month's allowance is used and offers the next step: a larger plan, or the free on-device path for the rest of the month. The count resets at the start of each month."
-    },
-    {
-      "question": "Do unused rewrites roll over?",
-      "answer": "No. Your monthly allowance resets at the start of each billing month, and unused rewrites do not carry over to the next one. Nothing expires mid-month."
-    }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Grammar Checker AI",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Web",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "9",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro yearly",
-            "price": "84",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio",
-            "price": "19",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio yearly",
-            "price": "168",
-            "priceCurrency": "USD"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What does the discounted first month include?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The first-month price is for new customers making their first purchase, and it covers a full month of the plan. When it ends, your plan continues at its regular monthly rate until you cancel."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I cancel?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Cancel from your account at any time. Your plan stays active until the end of the period you have paid for. The full terms are on the refund and cancellation page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What happens when I use up my monthly rewrites?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The tool tells you plainly that this month's allowance is used and offers the next step: a larger plan, or the free on-device path for the rest of the month."
-            }
-          }
-        ]
-      }
-    ]
-  }
+  ]
 }
