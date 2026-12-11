@@ -295,6 +295,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/grammar-mistakes/",
+      "contentKey": "grammar-mistakes",
+      "role": "guide",
+      "title": "12 Common Grammar Mistakes and How to Fix Them",
+      "description": "See the 12 most common grammar mistakes with wrong and corrected examples you can paste straight into our free checker — no sign-up, text stays on your device.",
+      "index": true,
+      "navLabel": "Common Mistakes",
+      "lastModified": "2026-12-11",
+      "canonical": "/grammar-mistakes/"
     }
   ],
   "nav": [
@@ -309,6 +320,10 @@
     {
       "label": "How It Works",
       "href": "/methodology/"
+    },
+    {
+      "label": "Common Mistakes",
+      "href": "/grammar-mistakes/"
     }
   ],
   "navGroups": [],
