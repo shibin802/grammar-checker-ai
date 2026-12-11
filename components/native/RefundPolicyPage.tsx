@@ -23,7 +23,7 @@ export default function RefundPolicyPage() {
   const sections = copy.sections ?? [];
   return (
     <>
-      <SiteHeader path="/refund-policy/" />
+      <SiteHeader config={siteConfig} />
       <main id="ss-main">
         <div className="ss-container page-hero">
           <h1>{copy.h1}</h1>

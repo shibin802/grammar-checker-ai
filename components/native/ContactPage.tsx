@@ -20,7 +20,7 @@ export default function ContactPage() {
   const cannotHelp = sections.get("cannot-help");
   return (
     <>
-      <SiteHeader path="/contact/" />
+      <SiteHeader config={siteConfig} />
       <main id="ss-main">
         <div className="ss-container page-hero">
           <h1>{copy.h1}</h1>

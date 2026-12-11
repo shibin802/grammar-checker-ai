@@ -120,7 +120,7 @@ export default function HomePage() {
   const t = uiStringsFor(siteConfig.language);
   return (
     <>
-      <SiteHeader path="/" />
+      <SiteHeader config={siteConfig} />
       <main id="ss-main">
         <HeroTool id="check" className="hero-band" title={content.h1} lead={content.heroText}>
           <GrammarCheckTool strings={t} />

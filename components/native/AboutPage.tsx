@@ -34,7 +34,7 @@ export default function AboutPage() {
   const workspace = sections.get("who-runs-it");
   return (
     <>
-      <SiteHeader path="/about/" />
+      <SiteHeader config={siteConfig} />
       <main id="ss-main">
         <div className="ss-container page-hero">
           <h1>{copy.h1}</h1>

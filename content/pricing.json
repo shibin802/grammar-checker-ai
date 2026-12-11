@@ -8,9 +8,7 @@
       "label": "Start with Pro",
       "href": "/pricing/",
       "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "action": "link"
     }
   ],
   "sections": [

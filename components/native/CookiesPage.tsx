@@ -22,7 +22,7 @@ export default function CookiesPage() {
   const sections = copy.sections ?? [];
   return (
     <>
-      <SiteHeader path="/cookies/" />
+      <SiteHeader config={siteConfig} />
       <main id="ss-main">
         <div className="ss-container page-hero">
           <h1>{copy.h1}</h1>

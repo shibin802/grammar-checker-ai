@@ -95,7 +95,7 @@ export default function PricingPage() {
   const faq = byId("faq");
   return (
     <>
-      <SiteHeader path="/pricing/" />
+      <SiteHeader config={siteConfig} />
       <main id="ss-main">
         <div className="ss-container page-hero">
           <h1>{copy.h1}</h1>

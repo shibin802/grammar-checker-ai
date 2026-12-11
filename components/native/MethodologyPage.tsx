@@ -68,7 +68,7 @@ export default function MethodologyPage() {
   const closing = byId("closing");
   return (
     <>
-      <SiteHeader path="/methodology/" />
+      <SiteHeader config={siteConfig} />
       <main id="ss-main">
         <div className="ss-container page-hero">
           <h1>{copy.h1}</h1>
