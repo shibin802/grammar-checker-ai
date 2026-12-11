@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { HeroTool, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import GrammarCheckTool from "@/components/native/GrammarCheckTool";
+import ResultsProof from "@/components/native/ResultsProof";
 import { siteConfig } from "@/lib/site-config";
 import { formatMessage, uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import homeContent from "@/content/home.json";
@@ -20,7 +21,7 @@ type HomeSection = {
   image?: SectionImage;
 };
 type HomeFaq = { question: string; answer: string };
-type HomeContent = { h1: string; heroText: string; sections: HomeSection[]; faq?: HomeFaq[] };
+type HomeContent = { h1: string; heroText: string; lastUpdated?: string; sections: HomeSection[]; faq?: HomeFaq[] };
 
 const content = homeContent as unknown as HomeContent;
 
@@ -145,6 +146,10 @@ export default function HomePage() {
             <a className="ss-primary closing-action" href="#check">
               {t.closingAction}
             </a>
+            <ResultsProof />
+            {content.lastUpdated ? (
+              <p className="closing-updated">Last updated: {content.lastUpdated}</p>
+            ) : null}
           </div>
         </section>
       </main>

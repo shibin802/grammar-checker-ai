@@ -207,5 +207,11 @@ a:hover{text-decoration-color:var(--accent)}
 .tier-btn-soon{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:var(--radius);font-weight:600;background:var(--surface);color:var(--text-muted);cursor:default}
 .tier-btn-soon.tier-btn{border:0}
 .table-note{font-size:.85rem;color:var(--text-muted);margin:8px 0 0}
+.offer-notes{margin:18px 0 0;display:grid;gap:6px}
+.offer-refund,.results-proof{margin:0;font-size:.92rem;color:var(--text-muted);max-width:68ch}
+.offer-refund a{color:var(--accent-ink);font-weight:700}
+.results-proof[data-results]{font-weight:600}
+.closing-updated{margin:12px 0 0;font-size:.85rem;color:#9FB0A4}
+.closing-inner .results-proof{color:#CFD6D0}
 .method-sample-source,.markup-row{white-space:pre-wrap}
 `;
