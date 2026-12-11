@@ -30,7 +30,9 @@ const STAGE_KEYS: Record<string, UiStringKey> = {
 };
 
 export default function GrammarCheckTool({ strings: t }: { strings: UiStrings }) {
-  const [text, setText] = useState(t.toolSample);
+  // The first screen asks for the visitor's own text: the box starts empty and
+  // the sample sits behind a quiet link, not pre-filled as a decision to undo.
+  const [text, setText] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
   const [issues, setIssues] = useState<GrammarIssue[]>([]);
   const [dismissed, setDismissed] = useState<ReadonlySet<number>>(new Set());
@@ -198,6 +200,18 @@ export default function GrammarCheckTool({ strings: t }: { strings: UiStrings })
               <span className="counter" data-over={over || undefined}>
                 {formatMessage(t.toolCounter, { count: text.length.toLocaleString("en-US") })}
               </span>
+              {!hasText && phase !== "working" && phase !== "result" ? (
+                <button
+                  type="button"
+                  className="link-quiet"
+                  onClick={() => {
+                    setText(t.toolSample);
+                    inputRef.current?.focus();
+                  }}
+                >
+                  {t.toolTrySample}
+                </button>
+              ) : null}
             </p>
             {over && (
               <p className="limit-note">
@@ -230,7 +244,9 @@ export default function GrammarCheckTool({ strings: t }: { strings: UiStrings })
               >
                 {phase === "working" ? t.toolWorking : hasText ? t.toolReady : t.toolNotReady}
               </button>
-              <button type="button" className="ss-secondary" onClick={clear}>{t.toolClear}</button>
+              {hasText ? (
+                <button type="button" className="ss-secondary" onClick={clear}>{t.toolClear}</button>
+              ) : null}
             </div>
             <p className="privacy-note">{t.toolPrivacyNote}</p>
           </div>

@@ -73,6 +73,7 @@ a:hover{text-decoration-color:var(--accent)}
 .tool-paste{display:block;width:100%;min-height:200px;padding:14px 16px;font-size:1.0625rem;line-height:1.6;resize:vertical}
 .tool-paste::placeholder{color:var(--text-muted)}
 .counter-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 0;font-size:.94rem;color:var(--text-muted)}
+.link-quiet{background:none;border:0;padding:0;font:inherit;font-size:.94rem;color:var(--secondary);text-decoration:underline;cursor:pointer}
 .counter[data-over]{color:var(--bad-ink);font-weight:700}
 .limit-note{margin:8px 0 0;font-size:.95rem;font-weight:600;color:var(--bad-ink)}
 .limit-note a{color:var(--accent-ink);font-weight:700}

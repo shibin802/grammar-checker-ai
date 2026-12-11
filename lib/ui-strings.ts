@@ -26,13 +26,14 @@ const primary = {
   toolWorking: "Checking…",
   toolNotReady: "Paste some text first",
   toolClear: "Clear",
+  toolTrySample: "Try a sample text",
   toolStageReading: "Reading your text…",
   toolStageSpelling: "Checking spelling…",
   toolStageGrammar: "Checking grammar…",
   toolStagePunctuation: "Checking punctuation…",
   toolStageBuilding: "Building the corrected text…",
   toolPrivacyNote:
-    "The check runs entirely in your browser — a dictionary and rule set loaded with the page do the work, no network request carries your text, and nothing is stored.",
+    "Runs entirely in your browser — nothing you paste leaves your device.",
   toolCounter: "{count} / 2,000 characters",
   toolLimitNote:
     "This paste is {count} characters — past the free plan's 2,000-character coverage. Pro raises the ceiling to 30,000.",
@@ -41,7 +42,7 @@ const primary = {
   toolErrorEngine: "The check could not finish this time — try again. Nothing about your text caused it.",
   correctionsTitle: "Corrections",
   correctionsEmpty:
-    "Every mistake shows here as a proofreading mark: the struck text, the fix in red serif, and the reason below it.",
+    "Corrections appear here as proofreading marks.",
   correctionsFound: "{count} corrections found.",
   correctionFound: "1 correction found.",
   noMistakes: "No mistakes found in this text.",
