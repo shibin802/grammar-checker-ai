@@ -91,8 +91,62 @@
         "credit": "Sami Abdullah via Pexels",
         "sourceUrl": "https://images.pexels.com/photos/26546534/pexels-photo-26546534.jpeg"
       }
+    },
+    {
+      "id": "student-mistakes",
+      "title": "The three mistakes students run into most: tense, singular and plural, articles",
+      "body": "Markers circle the same three errors in student writing, and a grammar checker for students should catch them first. Paste the essay and each one is flagged where it happens, with a fix you accept in a click — no account, and the text never leaves your device.",
+      "items": [
+        {
+          "title": "Tense slips",
+          "body": "Narration drifting between past and present ('He walks in and sat down'), or a conditional with the wrong verb form — flagged with the tense the sentence needs."
+        },
+        {
+          "title": "Singular and plural",
+          "body": "Subject–verb agreement ('the list of names are') and countable nouns ('three essay', 'advices') — corrected to the form English expects."
+        },
+        {
+          "title": "Articles",
+          "body": "A missing 'the', 'an' before a word that does not start with a vowel sound, or an article English does not want at all — each one shown in place."
+        }
+      ]
+    },
+    {
+      "id": "email-flow",
+      "title": "Email: fix sentence by sentence, then copy and send",
+      "body": "A grammar checker for email has one job: a message reads clean before it goes out. Paste the whole draft — greeting, body, sign-off — and work the flags from top to bottom, then copy the corrected text straight back into your mail window.",
+      "steps": [
+        {
+          "title": "Paste the draft",
+          "body": "The whole message at once, up to 2,000 characters on the free check; the counter under the box shows how close you are."
+        },
+        {
+          "title": "Fix it in one pass",
+          "body": "Each flag sits at the words it marks with the suggested fix beside it, so you correct the message top to bottom instead of hunting for errors."
+        },
+        {
+          "title": "Copy and send",
+          "body": "One click copies the full corrected text — paste it into your mail window and send. Nothing was uploaded and nothing is kept."
+        }
+      ]
+    },
+    {
+      "id": "direct-flags",
+      "title": "Mistakes flagged in place, with a fix — no back-and-forth",
+      "body": "If you have asked ChatGPT to grammar-check a paragraph, you know the loop: word the prompt, wait for a rewritten paragraph, compare what it changed, re-ask for what it lost. A grammar checker AI built for checking works differently. You paste once and every mistake is flagged right where it sits, each with a suggested fix you accept or dismiss — nothing to prompt, no rewrite to audit, and no chance that fixing a comma quietly changes your meaning."
+    },
+    {
+      "id": "over-2000",
+      "title": "What if your essay is over 2,000 characters?",
+      "body": "The free check takes up to 2,000 characters per paste, and the counter warns you before you go past it. For a longer essay, split it into parts — introduction, then each body section, then the conclusion — and paste them one at a time; each part comes back flagged straight away. If you would rather check the whole document in one pass, the paid plans' deep check takes longer texts; [the pricing page](/pricing/) sets out where the free tier stops and the deep check begins."
+    },
+    {
+      "id": "signup-storage",
+      "title": "Do you need to sign up, and is your text stored?",
+      "body": "Neither. The free check runs with no account — no email, no password, no daily count — and it runs entirely in your browser, so your text is never uploaded and nothing is kept after you close the page. An account only comes into it if you ever take a paid plan, and the free check keeps working exactly the same either way. [The privacy page](/privacy/) gives the full picture."
     }
   ],
+  "lastUpdated": "11 December 2026",
   "faq": [
     {
       "question": "What languages does it check?",

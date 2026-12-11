@@ -4,6 +4,7 @@ import { mdLinks } from "@/lib/md-inline";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
 import pricingContent from "../../content/pricing.json";
+import ResultsProof from "@/components/native/ResultsProof";
 
 type TierItem = { title: string; body: string };
 type CopyTable = {
@@ -12,7 +13,7 @@ type CopyTable = {
   rows?: { cells: string[] }[];
   lastCheckedAt?: string;
 };
-type CopySection = { id: string; title: string; body?: string; items?: TierItem[]; table?: CopyTable };
+type CopySection = { id: string; title: string; body?: string; refundNote?: string; items?: TierItem[]; table?: CopyTable };
 type Copy = {
   h1: string;
   heroText: string;
@@ -114,6 +115,10 @@ export default function PricingPage() {
           <Section id="plans" title={plans.title}>
             <p className="section-prose">{mdLinks(plans.body ?? "")}</p>
             <TierCards section={plans} />
+            <div className="offer-notes">
+              {plans.refundNote ? <p className="offer-refund">{mdLinks(plans.refundNote)}</p> : null}
+              <ResultsProof />
+            </div>
             {plans.table ? <PriceTable table={plans.table} /> : null}
           </Section>
         ) : null}
