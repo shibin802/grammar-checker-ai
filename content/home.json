@@ -1,203 +1,172 @@
 {
-  "title": "Grammar Checker AI — Free Online Grammar Check",
-  "description": "Free grammar checker AI in your browser: paste your text, get instant spelling, punctuation and clarity fixes, and copy the corrected draft. No sign-up.",
-  "h1": "Fix your English with Grammar Checker AI",
-  "heroText": "Paste your text below and get instant corrections for spelling, punctuation and wordy or unclear sentences. The free grammar check runs entirely in your browser, so nothing is uploaded and the result is ready in seconds. Accept each fix with one tap, then copy the final draft straight into your email, application or assignment. If a sentence still does not read the way you want, whole-sentence rewrites on a stronger cloud model come with the paid plans.",
+  "title": "Grammar Checker AI – Free Online Grammar Check, No Sign-Up",
+  "description": "Free online grammar checker that flags spelling, grammar and punctuation mistakes and gives a fix for each. No sign up, nothing uploaded, copy the corrected text straight away.",
+  "h1": "Free AI Grammar Checker",
+  "heroText": "Paste any English text and get every spelling, grammar and punctuation mistake flagged on the spot, with a suggested fix for each. It runs right here in your browser — no sign up, nothing you paste leaves your device, and you copy the corrected text the moment you are happy with it.",
   "ctas": [
     {
-      "label": "Check my text now",
+      "label": "Check my text",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See what the paid plans add",
+      "label": "See plans",
       "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-you-get",
-      "title": "What you get back",
-      "body": "The check returns a list of corrections you can accept one by one, plus a final draft ready to copy. Everything runs while the page is open, so there is no upload and no waiting.",
-      "items": [
-        {
-          "title": "One-tap corrections",
-          "body": "Each fix comes with a short explanation, so you see why the original was wrong and learn from it instead of guessing."
-        },
-        {
-          "title": "A copy-ready final draft",
-          "body": "Copy corrected text in one click once you have accepted the fixes. No retyping, and the formatting you pasted in stays intact."
-        },
-        {
-          "title": "Suggestions for flat sentences",
-          "body": "Where a sentence is grammatically fine but reads stiff, the tool offers sentence rewrite options from an on-device model, clearly marked as suggestions."
-        },
-        {
-          "title": "Nothing to install",
-          "body": "No plug-in, no download, no account. Open the page, paste your text and read the corrections in place."
-        }
-      ]
-    },
-    {
-      "id": "who-its-for",
-      "title": "Who this is for",
-      "body": "Grammar Checker AI is built for non-native English writers who need a clean draft before a deadline: students handing in essays, applicants polishing cover letters, and professionals writing email in a second language.",
-      "items": [
-        {
-          "title": "Students",
-          "body": "Check an essay before submission and catch the small errors that cost marks — a missing article, a tense slip, a word spelled the wrong way."
-        },
-        {
-          "title": "Job applicants",
-          "body": "A resume or cover letter with a visible mistake is filtered out before anyone reads your skills. Ten seconds of checking removes that risk."
-        },
-        {
-          "title": "Busy professionals",
-          "body": "Send email in confident English without asking a colleague to look over every message first."
-        }
-      ]
-    },
-    {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "Three steps and no set-up. The whole check runs in your browser on your own device.",
+      "title": "How the check works",
+      "body": "Three moves from draft to finished text, with no account anywhere in between.",
       "steps": [
         {
           "title": "Paste your text",
-          "body": "Paste your draft into the editor on this page, up to the free length limit. The check starts as soon as the text is in, and you can edit and re-check as often as you like."
+          "body": "Essays, applications, reports or emails — up to 2,000 characters at a time on the free check. The character counter shows how close you are as you paste."
         },
         {
-          "title": "Review the corrections",
-          "body": "Spelling, punctuation and wordy or unclear phrasing are marked in place. Accept each fix with a tap, or keep your original wording where you prefer it."
+          "title": "See every mistake by type",
+          "body": "Spelling, grammar and punctuation problems come back flagged by category and position, each with a suggested replacement you can judge in context."
         },
         {
-          "title": "Copy corrected text",
-          "body": "Copy the final draft with one click and send it. If a sentence still does not read the way you want, the paid plans rewrite whole sentences on a stronger cloud model."
+          "title": "Fix, then copy",
+          "body": "Accept or dismiss each suggestion, then copy the full corrected text in one click. Nothing is held back, watermarked or delayed."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/library-study-essay.png",
+        "alt": "Student reviewing an essay draft next to a laptop in a library",
+        "credit": "Tima Miroshnichenko via Pexels",
+        "sourceUrl": "https://images.pexels.com/photos/6549588/pexels-photo-6549588.jpeg"
+      }
     },
     {
-      "id": "limitations",
-      "title": "What it does not do",
-      "body": "The free check is deliberately small, and its honest limits are part of the deal:",
+      "id": "what-it-checks",
+      "title": "What the checker finds",
+      "body": "The three error families that decide whether a piece of writing reads as careful work.",
       "items": [
         {
-          "title": "English only",
-          "body": "The checker works on English text. It does not translate, and it does not check other languages."
+          "title": "Spelling",
+          "body": "Misspellings, doubled words and words swapped for near-neighbours (their/there, its/it's) flagged with the right spelling offered."
         },
         {
-          "title": "On-device rewrite quality",
-          "body": "Rephrase suggestions come from a small model running in your browser. They are a starting point, not a final polish — that quality jump is exactly what the paid plans sell."
+          "title": "Grammar",
+          "body": "Subject–verb agreement, tense slips, articles and sentence fragments — the errors that change meaning, not just style."
         },
         {
-          "title": "No plug-ins or office integration",
-          "body": "This is a web page, not a browser extension. Copy text in, fix it, copy it out."
+          "title": "Punctuation rules",
+          "body": "Missing commas, stray apostrophes, run-on sentences and misused semicolons, so the reader never has to re-read a line."
         },
         {
-          "title": "Corrections are suggestions",
-          "body": "No checker is infallible. If a correction looks wrong, tell us through the form on the [contact page](/contact/) and we will look at it."
+          "title": "Proofreading before you send",
+          "body": "One pass before submission catches what a tired eye skims over. For workplace writing, email proofreading is the most common use: a message that reads clean gets answered faster."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/writer-desk-notes.png",
+        "alt": "Handwritten notes next to a laptop during a proofreading session",
+        "credit": "cottonbro studio via Pexels",
+        "sourceUrl": "https://images.pexels.com/photos/5185091/pexels-photo-5185091.jpeg"
+      }
     },
     {
-      "id": "start-now",
-      "title": "Check your text now",
-      "body": "Paste your draft above and see every correction in seconds — free, no sign-up."
+      "id": "privacy",
+      "title": "Your text stays yours",
+      "body": "The free check runs entirely on your own device, so the text you paste is never uploaded or stored anywhere. A paid deep check is different by nature: it sends your text to this site's server so a stronger cloud model can review whole sentences in context, and that trade-off is stated on [the pricing page](/pricing/). Bigger texts are checked there too — the free check handles 2,000 characters per paste, and [the method page](/methodology/) explains exactly what each check does with your words.",
+      "image": {
+        "src": "/images/private-laptop-desk.png",
+        "alt": "Laptop and notebook on a desk where private drafts are written",
+        "credit": "kaboompics via Pexels",
+        "sourceUrl": "https://images.pexels.com/photos/8092461/pexels-photo-8092461.jpeg"
+      }
+    },
+    {
+      "id": "why-free",
+      "title": "Why there is no sign-up",
+      "body": "The common free grammar checkers hold their full experience behind an account: Grammarly's complete feedback needs one before you start, [its plans page confirms](https://www.grammarly.com/plans). This site puts the working checker on the first screen instead, because the job — a text about to be submitted — does not wait for a registration form. If a suggestion ever looks wrong, [tell us through the contact page](/contact/) and it goes into the fix list.",
+      "image": {
+        "src": "/images/about-local-device.png",
+        "alt": "A quiet desk where anyone can check their writing without signing up",
+        "credit": "Sami Abdullah via Pexels",
+        "sourceUrl": "https://images.pexels.com/photos/26546534/pexels-photo-26546534.jpeg"
+      }
     }
   ],
   "faq": [
     {
-      "question": "Is the grammar check really free?",
-      "answer": "Yes. The basic check runs in your browser and needs no account or payment, and there is no daily count to watch. The paid plans exist for one thing: rewriting whole sentences on a stronger cloud model than your browser can run. See [what each plan includes](/pricing/)."
+      "question": "What languages does it check?",
+      "answer": "English only, in this version. The checker is tuned for the mistakes that matter in submitted English — essays, applications, résumés and work emails. Text you paste in other languages will not produce reliable suggestions."
     },
     {
-      "question": "What happens to the text I paste?",
-      "answer": "For the free check, nothing leaves your device: the analysis runs in your browser and the text is not sent to any server. A paid cloud rewrite works differently — it sends the passage you selected to our server to be rewritten, and the [methodology page](/methodology/) explains that in full."
+      "question": "Is my text stored anywhere?",
+      "answer": "On the free check, no. The whole check runs in your browser and nothing is sent to a server or kept after the page closes. Only the paid deep check sends text to the site's server, because it runs a cloud model there."
     },
     {
-      "question": "How much text can I check at once?",
-      "answer": "A single free check covers up to 3,000 characters — roughly 500 words, most of an email or a short essay. The paid plans raise that to 10,000 and 50,000 characters, so a whole term paper fits in one pass."
+      "question": "What exactly is a deep check?",
+      "answer": "A second, stronger pass done by a cloud AI model. It looks at whole sentences in context, can rewrite awkward ones, and explains each fix. It is sold on the paid plans; the free browser check never sends your text anywhere."
     },
     {
-      "question": "What is the difference between a correction and an AI rewrite?",
-      "answer": "A correction fixes something definite: a misspelled word, a missing comma, a wordy phrase. An AI rewrite replaces a whole sentence with a new one that says the same thing more naturally. Corrections and on-device suggestions are free; cloud rewrites are part of the paid plans."
+      "question": "Why does the free check stop at 2,000 characters?",
+      "answer": "The on-device engine checks a fixed-size window of text well; longer drafts are better served by a whole-document pass, which is what the paid plans' larger limit is for. The counter warns you before you paste past the limit."
     },
     {
-      "question": "Who is behind this site?",
-      "answer": "Grammar Checker AI is an independent site run by its owner. It is not affiliated with any other grammar tool or writing platform. What the site does and does not collect is described on the [about page](/about/)."
+      "question": "Do I need an account to use the free check?",
+      "answer": "No. There is no sign-up, no email, and no daily count on the free check — paste, check, copy. An account only enters the picture when you buy a paid plan."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
+        "@type": "WebApplication",
         "name": "Grammar Checker AI",
         "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Web",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "9",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio",
-            "price": "19",
-            "priceCurrency": "USD"
-          }
-        ]
+        "operatingSystem": "Web browser",
+        "description": "Free online grammar checker that flags spelling, grammar and punctuation mistakes with suggested fixes. Free checks run in the browser with no sign-up; paid plans add an AI deep check.",
+        "offers": {
+          "@type": "Offer",
+          "price": "9.95",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Grammar Checker AI"
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is the grammar check really free?",
+            "name": "Is my text stored anywhere?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The basic check runs in your browser and needs no account or payment, and there is no daily count to watch. The paid plans exist for one thing: rewriting whole sentences on a stronger cloud model than your browser can run."
+              "text": "On the free check, no. The whole check runs in your browser and nothing is sent to a server or kept after the page closes."
             }
           },
           {
             "@type": "Question",
-            "name": "What happens to the text I paste?",
+            "name": "What exactly is a deep check?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "For the free check, nothing leaves your device: the analysis runs in your browser and the text is not sent to any server. A paid cloud rewrite sends the passage you selected to our server to be rewritten."
+              "text": "A second, stronger pass done by a cloud AI model that reviews whole sentences in context and explains each fix. It is sold on the paid plans."
             }
           },
           {
             "@type": "Question",
-            "name": "How much text can I check at once?",
+            "name": "Why does the free check stop at 2,000 characters?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A single free check covers up to 3,000 characters — roughly 500 words. The paid plans raise that to 10,000 and 50,000 characters."
+              "text": "The on-device engine checks a fixed-size window of text well; longer drafts are better served by a whole-document pass, which is what the paid plans' larger limit is for."
             }
           },
           {
             "@type": "Question",
-            "name": "What is the difference between a correction and an AI rewrite?",
+            "name": "Do I need an account to use the free check?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A correction fixes something definite: a misspelled word, a missing comma, a wordy phrase. An AI rewrite replaces a whole sentence with a new one that says the same thing more naturally."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Who is behind this site?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Grammar Checker AI is an independent site run by its owner. It is not affiliated with any other grammar tool or writing platform."
+              "text": "No. There is no sign-up, no email, and no daily count on the free check — paste, check, copy."
             }
           }
         ]

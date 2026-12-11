@@ -65,12 +65,6 @@ export type PageSection = {
   steps?: { title: string; body: string; image?: PageImage }[];
 };
 
-// Named aliases the native pages cast sections to, so `byId("plans") as
-// ItemSection | undefined` reads the shape it actually holds.
-export type ItemSection = PageSection & { items: NonNullable<PageSection["items"]> };
-export type StepSection = PageSection & { steps: NonNullable<PageSection["steps"]> };
-export type TableSection = PageSection & { table: NonNullable<PageSection["table"]> };
-
 export type PageContent = {
   title?: string;
   description?: string;

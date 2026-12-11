@@ -1,0 +1,96 @@
+{
+  "title": "Refunds & Cancellations – Grammar Checker AI",
+  "description": "How to request a refund for a Grammar Checker AI plan, cancel your subscription, and what happens to your monthly deep check allowance.",
+  "h1": "Refunds and Cancellations",
+  "heroText": "Paid plans can be refunded and cancelled, and this page says exactly how. The free grammar check always stays free on your device: a refund or cancellation never affects it.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Send your request through [the message form on the contact page](/contact/), and it is answered by email once the form is read. So the request can be acted on, include three things:",
+      "items": [
+        {
+          "title": "The receipt",
+          "body": "The email address you paid with, or the receipt number from your payment confirmation."
+        },
+        {
+          "title": "What you bought",
+          "body": "The plan name and the date of the charge, for example Pro monthly on 3 December."
+        },
+        {
+          "title": "Why you are asking",
+          "body": "One sentence is enough. It is not a test; it tells the owner what to fix."
+        },
+        {
+          "title": "If a result looked wrong",
+          "body": "Name the text you checked and the correction you expected, so a deep check case can be reviewed line by line."
+        }
+      ]
+    },
+    {
+      "id": "what-a-refund-covers",
+      "title": "What a refund covers",
+      "body": "Any charge can be refunded in full within 14 days of the payment, no questions asked. After 14 days, a charge for a month in which none of that month's deep checks were used can also be refunded in full.",
+      "items": [
+        {
+          "title": "Where the money goes",
+          "body": "Back to the original payment method through the payment provider, usually within 5 to 10 business days."
+        },
+        {
+          "title": "What happens to the plan",
+          "body": "A refund ends the plan the charge belongs to at once. Deep checks left in that month's allowance are cleared with it and do not carry over."
+        },
+        {
+          "title": "Your results stay yours",
+          "body": "Whether a deep check flagged a verb tense slip, spelling errors or a subject that disagreed with its verb, the corrected text stays yours to copy even after the plan ends."
+        }
+      ]
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "A monthly plan can be cancelled at any time, and cancelling stops all future charges. Cancelling is not a refund: it stops the next charge instead of returning one already made.",
+      "items": [
+        {
+          "title": "What you keep",
+          "body": "The plan stays active until the end of the period you have already paid for, and the remaining deep checks of that period stay usable."
+        },
+        {
+          "title": "Intro offers",
+          "body": "With \"$2 for your first month, then $9.95/mo\", cancelling before the first full-price month starts means nothing more is charged."
+        },
+        {
+          "title": "Unexpected charges",
+          "body": "A charge you did not expect is exactly what the 14-day refund above covers."
+        }
+      ]
+    },
+    {
+      "id": "where-to-go-next",
+      "title": "Before you go",
+      "body": "If the tool missed something or a plan no longer fits, that is worth a message too. If you mainly use the tool for essay proofreading and want to switch or end a plan, [the pricing page](/pricing/) shows what each plan includes before you decide."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I get a refund after using deep checks?",
+      "answer": "Yes, within 14 days of the payment. After 14 days, a month can still be refunded in full if none of that month's deep checks were used. The free grammar check never needs a refund because it costs nothing."
+    },
+    {
+      "question": "Does cancelling cost anything?",
+      "answer": "No. Cancelling stops all future charges, and the plan stays active until the end of the period already paid for. It is not a refund: money already charged is returned only through a refund request."
+    }
+  ]
+}

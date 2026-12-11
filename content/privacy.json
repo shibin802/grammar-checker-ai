@@ -1,59 +1,44 @@
 {
-  "title": "Privacy Policy — Grammar Checker AI",
-  "description": "What Grammar Checker AI collects, what never leaves your device, what a paid rewrite sends, and how to request deletion.",
-  "h1": "Privacy Policy",
-  "heroText": "This policy explains what happens to the text you check and the information the site holds. The short version: the free check never uploads your writing; only a paid rewrite sends text anywhere.",
-  "ctas": [
-    {
-      "label": "Ask a privacy question",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "Privacy Policy – Grammar Checker AI",
+  "description": "How Grammar Checker AI handles your text: the free check stays on your device, the paid deep check sends your input to the server, and no account is needed for the free check.",
+  "h1": "Privacy policy",
+  "heroText": "This policy states what the tool collects, where your text goes, and what you can ask for. The short version: the free check runs on your device and uploads nothing.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-we-collect",
-      "title": "What the site collects",
-      "body": "When you buy a plan, the checkout provider processes your payment and the site records the account needed to give you your plan: the email address you paid with and your allowance usage. The site does not collect a name, address or phone number, and there is no advertising tracker on the site."
+      "id": "free-check",
+      "title": "The free check",
+      "body": "The free grammar check runs entirely in your browser on your own device. The text you paste is processed locally and never uploaded, and closing the tab leaves nothing on any server."
     },
     {
-      "id": "free-check-local",
-      "title": "The free check stays on your device",
-      "body": "Spelling and grammar correction in the free check run entirely in your browser. The text you paste is not sent to any server, is not logged, and disappears when you close the page."
+      "id": "deep-check",
+      "title": "The deep check",
+      "body": "A deep check cannot run on your device: your text is sent to the site's server, where the cloud model produces the result. It is used to produce your result and is not sold or shared with third parties for advertising."
     },
     {
-      "id": "cloud-rewrites",
-      "title": "What a paid rewrite sends",
-      "body": "An AI rewrite sends the sentence you selected to the site's server so a cloud model can rework it, and returns the suggestion. Only that selected sentence is sent, not your whole document. Rewrites of your text are not used to train models."
+      "id": "accounts",
+      "title": "Accounts and payments",
+      "body": "The free check needs no account, so no account data exists unless you buy a plan. If you do, the payment processor handles your payment details; the site does not store card numbers."
     },
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "The site uses only the cookies it needs to keep a signed-in session working after you buy a plan. The free check works with no cookies at all. Details live in the cookie policy."
+      "id": "your-requests",
+      "title": "Your choices and requests",
+      "body": "To ask about or have data removed, write through the [contact page](/contact/) with what the request relates to. Browser storage the tool uses for preferences can also be cleared from your browser at any time; details are on the [cookie policy page](/cookies/)."
     },
     {
-      "id": "your-choices",
-      "title": "Your choices and deletion",
-      "body": "You can cancel a plan at any time through the checkout provider, which stops future charges. To have the account record tied to your email deleted, send a request through the contact page and it will be removed."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If the way text is handled changes, this page is updated before the change takes effect."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Privacy Policy",
-    "author": {
-      "@type": "Organization",
-      "name": "Grammar Checker AI"
-    },
+    "@type": "WebPage",
+    "name": "Privacy policy",
+    "url": "https://site.example/privacy/",
     "publisher": {
       "@type": "Organization",
       "name": "Grammar Checker AI"
-    },
-    "url": "https://site.example/privacy/"
+    }
   }
 }

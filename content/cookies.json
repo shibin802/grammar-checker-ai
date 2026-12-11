@@ -1,39 +1,31 @@
 {
-  "title": "Cookie Policy — Grammar Checker AI",
-  "description": "How Grammar Checker AI uses cookies and local browser storage: what is kept on your device, what expires and how to control it.",
-  "h1": "Cookie Policy",
-  "heroText": "",
+  "title": "Cookie Policy – Grammar Checker AI",
+  "description": "What browser storage and cookies Grammar Checker AI uses, and how to clear them.",
+  "h1": "Cookie policy",
+  "heroText": "This site keeps its use of cookies and browser storage to what the tool needs to work.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-store",
-      "title": "What is kept on your device",
-      "body": "The free grammar check runs entirely in your browser, so it needs no sign-in and sets no login cookie. The site keeps only small items of browser storage that make the page work: your preference for monthly or yearly billing, and a record of your session when you buy a plan, so payment completes correctly.",
-      "items": [
-        {
-          "title": "Preferences",
-          "body": "Billing-toggle choices are stored locally so the page remembers them."
-        },
-        {
-          "title": "Checkout",
-          "body": "A short-lived session storage item links your payment to the plan you chose. It expires with the session."
-        },
-        {
-          "title": "No tracking cookies",
-          "body": "No advertising or cross-site tracking cookies are set."
-        }
-      ]
+      "id": "what-is-stored",
+      "title": "What is stored",
+      "body": "The tool uses minimal browser storage on your device, such as remembering preferences between visits. It sets no advertising or tracking cookies of its own."
     },
     {
-      "id": "control",
-      "title": "How to control it",
-      "body": "Your browser's settings let you clear or block storage for this site at any time; the tool still works afterwards, since the free check needs nothing stored. After a purchase, clearing storage only affects convenience, not your plan. Privacy questions and deletion requests go through the [contact page](/contact/), and the [privacy policy](/privacy/) covers what happens to anything you send us."
+      "id": "third-party",
+      "title": "Third-party cookies",
+      "body": "If you buy a paid plan, the payment processor may set its own cookies during checkout to process the payment securely. Those cookies are governed by the processor's own policy, not this one."
+    },
+    {
+      "id": "clearing",
+      "title": "Clearing storage",
+      "body": "You can clear cookies and site data for this site from your browser at any time; the tool will simply work from its defaults afterwards. See the [privacy policy](/privacy/) for how text is handled, and the [terms](/terms/) for the rules of use."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookie Policy",
+    "@type": "WebPage",
+    "name": "Cookie policy",
+    "url": "https://site.example/cookies/",
     "publisher": {
       "@type": "Organization",
       "name": "Grammar Checker AI"

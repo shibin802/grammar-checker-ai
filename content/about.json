@@ -1,55 +1,50 @@
 {
   "title": "About Grammar Checker AI",
-  "description": "Who runs Grammar Checker AI, how the free on-device check and the paid AI rewrites work, and what the site does not do.",
+  "description": "What Grammar Checker AI is, how a check runs, what it deliberately does not do, and who runs it.",
   "h1": "About Grammar Checker AI",
-  "heroText": "Grammar Checker AI is an independent site run by its owner. It gives English writers a free grammar check that runs on their own device, plus paid AI rewrites for whole sentences. This page says who is behind it and how it works.",
+  "heroText": "Grammar Checker AI is a free online grammar check for people who want their English text corrected quickly, without signing up for anything. Paste your text, review the suggestions, copy the corrected version.",
   "ctas": [
     {
-      "label": "Try the free check",
+      "label": "Check my text now",
       "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "who-it-is-for",
-      "title": "Who it is for",
-      "body": "Students, non native english writers and professionals who want a quick, private check before they send an email, an application or a paper — without creating an account."
+      "id": "what-this-is",
+      "title": "What this site is for",
+      "body": "It exists for one job: correcting spelling, grammar and punctuation in English text you paste into the page. Students, professionals and anyone writing in a second language use it for a fast proofreading pass before they send, submit or publish."
     },
     {
-      "id": "how-a-result-is-made",
+      "id": "how-a-check-works",
       "title": "How a result is made",
-      "body": "The checker reads the text you paste, matches it against a dictionary and a rule set for grammar correction, and shows each finding with a suggested fix. All of that happens in your browser, so the free check works offline once the page has loaded and never uploads your writing. Rewrites are the exception: they need a cloud model, they are paid, and they send only the sentence you selected to the server.",
-      "image": {
-        "src": "/images/private-laptop-desk.png",
-        "alt": "A laptop and notebook on a wooden desk",
-        "credit": "kaboompics via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/laptop-and-notebook-on-brown-wooden-table-8092461/"
-      }
+      "body": "You paste English text and the checker returns every issue it finds with its category, position and a suggested fix, plus the corrected full text. The free check runs entirely in your browser on your own device; the paid deep check instead runs a stronger cloud model on the site's server, which means that text is sent there."
     },
     {
-      "id": "what-it-does-not-do",
-      "title": "What it does not do",
-      "body": "It does not check for plagiarism, write text for you, or connect to Google Docs or Word. It does not learn from your writing or build a profile of you. If you need style coaching across a whole document, a human editor remains the better tool."
+      "id": "limits-that-follow",
+      "title": "What follows from where it runs",
+      "body": "Because the free check runs on your device, it works only on text you paste in and only in English; there is no file upload and no checking of other languages. A modern browser is all it needs, and closing the tab leaves nothing behind."
+    },
+    {
+      "id": "not-do",
+      "title": "What it deliberately does not do",
+      "body": "It does not paraphrase or rewrite your sentences, does not check for plagiarism, and does not judge whether text was written by a person or a machine. Correcting errors is the whole job; the rest is your call."
     },
     {
       "id": "who-runs-it",
       "title": "Who runs it",
-      "body": "One person runs this site as an independent project; there is no company or team behind the name. Questions, corrections and problem reports go through the message form on [the contact page](/contact/)."
+      "body": "Grammar Checker AI is an independent site run by its owner, with no company behind it and no affiliation with the grammar tools it is measured against. Questions about a result, a feature or your data go through the [contact page](/contact/). If you want the method explained before you trust it, the [how-it-works page](/methodology/) walks through it step by step."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "About Grammar Checker AI",
-    "author": {
-      "@type": "Organization",
-      "name": "Grammar Checker AI"
-    },
+    "@type": "AboutPage",
+    "name": "About Grammar Checker AI",
+    "url": "https://site.example/about/",
     "publisher": {
       "@type": "Organization",
       "name": "Grammar Checker AI"
-    },
-    "url": "https://site.example/about/"
+    }
   }
 }
