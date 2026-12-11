@@ -10,15 +10,105 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // — chrome —
+  skipToContent: "Skip to content",
+  menu: "Menu",
+
+  // — the grammar check tool —
+  toolAria: "Grammar Checker",
+  toolLabel: "Paste English text",
+  toolPlaceholder: "Paste your essay, email or application…",
+  toolSample: "Their going too the store later, and its  closed.",
+  toolReady: "Check my text",
+  toolWorking: "Checking…",
+  toolNotReady: "Paste some text first",
+  toolClear: "Clear",
+  toolStageReading: "Reading your text…",
+  toolStageSpelling: "Checking spelling…",
+  toolStageGrammar: "Checking grammar…",
+  toolStagePunctuation: "Checking punctuation…",
+  toolStageBuilding: "Building the corrected text…",
+  toolPrivacyNote:
+    "The check runs entirely in your browser — a dictionary and rule set loaded with the page do the work, no network request carries your text, and nothing is stored.",
+  toolCounter: "{count} / 2,000 characters",
+  toolLimitNote:
+    "This paste is {count} characters — past the free plan's 2,000-character coverage. Pro raises the ceiling to 30,000.",
+  toolLimitLink: "See plans",
+  toolErrorEmpty: "Paste some text to check first.",
+  toolErrorEngine: "The check could not finish this time — try again. Nothing about your text caused it.",
+  correctionsTitle: "Corrections",
+  correctionsEmpty:
+    "Every mistake shows here as a proofreading mark: the struck text, the fix in red serif, and the reason below it.",
+  correctionsFound: "{count} corrections found.",
+  correctionFound: "1 correction found.",
+  noMistakes: "No mistakes found in this text.",
+  correctedTitle: "Corrected text",
+  copyCorrected: "Copy corrected text",
+  copied: "Copied ✓",
+  copyFailed: "Copy failed — select the text and copy it by hand.",
+  acceptFix: "Accept fix",
+  dismissFix: "Dismiss fix",
+  fixApplied: "Fix applied",
+  fixDismissed: "Dismissed",
+  categorySpelling: "Spelling",
+  categoryGrammar: "Grammar",
+  categoryPunctuation: "Punctuation",
+  outputCounts: "Spelling {spelling}, Grammar {grammar}, Punctuation {punctuation}",
+
+  // — the engine's why-lines, keyed by rule —
+  ruleMisspelling: "Misspelled word — the standard spelling is “{fix}”.",
+  ruleConfused: "Confused words: {pair}.",
+  ruleDoubled: "The same word twice in a row.",
+  ruleApostrophe: "Missing apostrophe.",
+  ruleAgreement: "Subject–verb agreement — “{subject}” takes “{fix}”.",
+  ruleWouldOf: "“{was}” should be “{fix}”.",
+  ruleCommaSpace: "No space before the punctuation mark, one space after it.",
+  ruleSpaceAfter: "One space after the punctuation mark.",
+  ruleSpaceBefore: "Remove the space before the punctuation mark.",
+  ruleDoubleSpace: "Extra spaces between words.",
+  rulePeriodSpace: "One space after the sentence ends.",
+  ruleSentenceCase: "A sentence starts with a capital letter.",
+  rulePronounI: "The pronoun “I” is always capitalized.",
+  ruleArticle: "Use “{fix}” before “{word}”.",
+
+  // — home page scaffold words —
+  faqTitle: "Frequently asked questions",
+  closingTitle: "Check your text before you send it",
+  closingLine:
+    "Paste the draft, read the marks, accept or dismiss each fix, copy the result — the whole check finishes on this page.",
+  closingAction: "Check my text free",
+  figureCredit: "{credit} via {source}",
+  figureSource: "Pexels",
+
+  // — contact form —
+  contactTitle: "Send a message",
+  contactEmailLabel: "Email for the reply",
+  contactEmailHint: "Used only to answer this message.",
+  contactMessageLabel: "Your message",
+  contactMessagePlaceholder: "What happened, what you expected, and what it relates to…",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactStatusOk: "Your message was stored. A person reads every message and normally replies within a few days.",
+  contactStatusError: "The message could not be stored just now — try again in a moment.",
+  contactStatusInvalid: "Add your email and a message before sending.",
+
+  // — pricing page —
+  pricingFreeCta: "Use the checker free",
+  pricingPaidSoon: "Coming soon",
+
+  // — methodology page —
+  methodIndexTitle: "On this page",
+  methodSampleTitle: "A real check, marked up",
+  methodSampleCaption: "The checker's own output on one sentence: the struck text, the fix in red serif, the reason under it.",
+  methodSampleAria: "Correction markup sample",
+  methodHandOff: "Check your text",
+
+  // — document pages (legal, pricing tables) —
+  legalUpdated: "Last updated {date}",
+  tableChecked: "Checked {date}",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -28,8 +118,7 @@ export type UiStrings = Record<UiStringKey, string>;
  * for that market, not translated word for word: its examples, units and
  * genres are the ones its visitors know. A key left out shows the primary
  * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {

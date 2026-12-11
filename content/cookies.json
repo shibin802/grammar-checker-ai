@@ -1,34 +1,25 @@
 {
-  "title": "Cookie Policy – Grammar Checker AI",
-  "description": "What browser storage and cookies Grammar Checker AI uses, and how to clear them.",
-  "h1": "Cookie policy",
-  "heroText": "This site keeps its use of cookies and browser storage to what the tool needs to work.",
+  "title": "Cookie Policy — Grammar Checker AI",
+  "description": "Cookie Policy for Grammar Checker AI: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Grammar Checker AI. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-is-stored",
-      "title": "What is stored",
-      "body": "The tool uses minimal browser storage on your device, such as remembering preferences between visits. It sets no advertising or tracking cookies of its own."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "third-party",
-      "title": "Third-party cookies",
-      "body": "If you buy a paid plan, the payment processor may set its own cookies during checkout to process the payment securely. Those cookies are governed by the processor's own policy, not this one."
-    },
-    {
-      "id": "clearing",
-      "title": "Clearing storage",
-      "body": "You can clear cookies and site data for this site from your browser at any time; the tool will simply work from its defaults afterwards. See the [privacy policy](/privacy/) for how text is handled, and the [terms](/terms/) for the rules of use."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie policy",
-    "url": "https://site.example/cookies/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Grammar Checker AI"
-    }
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-11"
   }
 }
