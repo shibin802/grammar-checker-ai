@@ -79,7 +79,7 @@
     {
       "id": "common-mistakes",
       "title": "The mistakes it is built for",
-      "body": "Proofreading your own writing is hard because you read what you meant, not what you wrote. The checker is tuned to the common grammar mistakes that survive a careful read-aloud pass.",
+      "body": "Proofreading your own writing is hard because you read what you meant, not what you wrote. The checker is tuned to the common grammar mistakes that survive a careful read-aloud pass — each of the twelve is worked through with a wrong sentence and its fix on [the 12 most common grammar mistakes](/grammar-mistakes/).",
       "items": [
         {
           "title": "Subject verb agreement",
