@@ -415,10 +415,17 @@ async function handleSiteEvent(request, env) {
   const sid = String(body?.sid ?? "").slice(0, 64);
   const props = body?.props && typeof body.props === "object" ? body.props : {};
   const probe = props.probe || body?.probe ? 1 : 0;
-  await env.DB
-    .prepare("INSERT INTO ship_events (name, path, sid, props, probe) VALUES (?, ?, ?, ?, ?)")
-    .bind(name, eventPath, sid, JSON.stringify(props), probe)
-    .run();
+  try {
+    await env.DB
+      .prepare("INSERT INTO ship_events (name, path, sid, props, probe) VALUES (?, ?, ?, ?, ?)")
+      .bind(name, eventPath, sid, JSON.stringify(props), probe)
+      .run();
+  } catch (error) {
+    // Analytics must never break the tool page: a storage problem (a missing
+    // migration, a transient D1 error) is reported honestly, not thrown.
+    console.error(`api-error:/api/_site/events: ${error?.message ?? error}`);
+    return json({ ok: true, stored: false });
+  }
   return json({ ok: true, stored: true });
 }
 
@@ -427,12 +434,19 @@ async function handleSiteEvent(request, env) {
 // No number is ever invented: a quiet week answers 0.
 async function handleResultsCount(env) {
   if (!env.DB) return json({ results7d: 0 });
-  const row = await env.DB
-    .prepare(
-      "SELECT COUNT(*) AS n FROM ship_events WHERE name = 'task_complete' AND probe = 0 AND created_at > datetime('now', '-7 days')"
-    )
-    .first();
-  return json({ results7d: row?.n ?? 0 });
+  try {
+    const row = await env.DB
+      .prepare(
+        "SELECT COUNT(*) AS n FROM ship_events WHERE name = 'task_complete' AND probe = 0 AND created_at > datetime('now', '-7 days')"
+      )
+      .first();
+    return json({ results7d: row?.n ?? 0 });
+  } catch (error) {
+    // A missing or unreadable event table is not a page error: the count is
+    // honestly 0 until the migration is applied, never an invented number.
+    console.error(`api-error:/api/stats/results: ${error?.message ?? error}`);
+    return json({ results7d: 0 });
+  }
 }
 
 export async function handleApi(request, env) {
