@@ -417,7 +417,7 @@ async function handleSiteEvent(request, env) {
   const probe = props.probe || body?.probe ? 1 : 0;
   try {
     await env.DB
-      .prepare("INSERT INTO ship_events (name, path, sid, props, probe) VALUES (?, ?, ?, ?, ?)")
+      .prepare("INSERT INTO shipsite_events (name, path, sid, props, probe, occurred_at) VALUES (?, ?, ?, ?, ?, datetime('now'))")
       .bind(name, eventPath, sid, JSON.stringify(props), probe)
       .run();
   } catch (error) {
@@ -437,7 +437,7 @@ async function handleResultsCount(env) {
   try {
     const row = await env.DB
       .prepare(
-        "SELECT COUNT(*) AS n FROM ship_events WHERE name = 'task_complete' AND probe = 0 AND created_at > datetime('now', '-7 days')"
+        "SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND probe = 0 AND occurred_at > datetime('now', '-7 days')"
       )
       .first();
     return json({ results7d: row?.n ?? 0 });
