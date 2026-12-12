@@ -35,6 +35,7 @@
 // data-experiment and data-variant (lib/experiments.ts applyExperimentAttributes shows the assigned one).
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
+import { OfferTrust } from "@/components/OfferTrust";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
@@ -205,6 +206,7 @@ function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: Payw
     <>
       <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
+      <OfferTrust />
     </>
   );
 }

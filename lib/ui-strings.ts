@@ -99,6 +99,12 @@ const primary = {
   // — pricing page —
   pricingFreeCta: "Use the checker free",
   pricingPaidSoon: "Coming soon",
+  pricingCancelAnytime: "Cancel anytime.",
+  pricingPayMarks: "We accept",
+  payMarkVisa: "Visa",
+  payMarkMastercard: "Mastercard",
+  payMarkApplePay: "Apple Pay",
+  payMarkGooglePay: "Google Pay",
 
   // — methodology page —
   methodIndexTitle: "On this page",
