@@ -306,6 +306,17 @@
       "navLabel": "Common Mistakes",
       "lastModified": "2026-12-11",
       "canonical": "/grammar-mistakes/"
+    },
+    {
+      "path": "/grammar-mistakes/examples-and-fixes/",
+      "contentKey": "grammar-mistakes-examples-and-fixes",
+      "role": "guide",
+      "title": "Grammar Mistake Examples and Fixes – Before & After",
+      "description": "Real grammar mistake examples with the wrong and corrected sentence side by side, grouped by spelling, grammar and punctuation, with the rule behind each fix.",
+      "index": true,
+      "navLabel": "Examples & Fixes",
+      "lastModified": "2026-12-12",
+      "canonical": "/grammar-mistakes/examples-and-fixes/"
     }
   ],
   "nav": [
@@ -324,6 +335,10 @@
     {
       "label": "Common Mistakes",
       "href": "/grammar-mistakes/"
+    },
+    {
+      "label": "Examples & Fixes",
+      "href": "/grammar-mistakes/examples-and-fixes/"
     }
   ],
   "navGroups": [],

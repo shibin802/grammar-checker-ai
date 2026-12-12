@@ -1,0 +1,117 @@
+{
+  "title": "Grammar Mistake Examples and Fixes – Before & After",
+  "description": "Real grammar mistake examples with the wrong and corrected sentence side by side, grouped by spelling, grammar and punctuation, with the rule behind each fix.",
+  "h1": "Grammar Mistake Examples and How to Fix Each One",
+  "heroText": "This page shows real sentences with a mistake in them, each one laid out as the wrong version and the corrected version side by side, with the rule behind the fix named in a single line. The examples are grouped the way the checker groups them — spelling first, then grammar, then punctuation — so you can spot the same error families in your own draft and fix them before anyone else reads them.",
+  "ctas": [
+    {
+      "label": "Check your own text free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-read",
+      "title": "How to read each example",
+      "body": "Every example below follows the same shape: the wrong sentence as a writer actually wrote it, the corrected sentence, and the rule in one line you can carry into your own writing. Each pair is a reproducible demonstration input — the corrected version is the same fix the checker returns, so you can paste any of them into the free checker and see the flag appear. What counts as a verified example is set out on [the methodology page](/methodology/)."
+    },
+    {
+      "id": "spelling-examples",
+      "title": "Spelling mistakes: before and after",
+      "body": "Spelling errors are the most mechanical of the three families — the word is simply not the word the writer meant. These are three of the highest-frequency misspellings in submitted English.",
+      "items": [
+        {
+          "title": "\"i before e\" after c",
+          "body": "Wrong: \"You will recieve a confirmation email shortly.\" — Corrected: \"You will receive a confirmation email shortly.\" — The rule: after the letter c, the sequence is \"ei\", not \"ie\"."
+        },
+        {
+          "title": "Definitely, not definately",
+          "body": "Wrong: \"I will definately be at the interview on time.\" — Corrected: \"I will definitely be at the interview on time.\" — The rule: \"definitely\" ends in \"-ite\", with no \"a\" anywhere in the word."
+        },
+        {
+          "title": "Separate, not seperate",
+          "body": "Wrong: \"Please seperate the two sections with a heading.\" — Corrected: \"Please separate the two sections with a heading.\" — The rule: remember \"there is a rat in separate\" — the middle vowel is \"a\"."
+        }
+      ]
+    },
+    {
+      "id": "grammar-examples",
+      "title": "Grammar mistakes: before and after",
+      "body": "Grammar errors are cases where every word is spelled correctly but the sentence structure breaks a rule. The three that survive most often into submitted writing are subject–verb agreement, verb tense and articles.",
+      "items": [
+        {
+          "title": "Subject–verb agreement: the verb agrees with the head noun",
+          "body": "Wrong: \"The list of items are on the desk.\" — Corrected: \"The list of items is on the desk.\" — The rule: the verb agrees with \"list\", the subject's head noun, not with the nearer word \"items\"."
+        },
+        {
+          "title": "Subject–verb agreement: there is / there are",
+          "body": "Wrong: \"There is several reasons to apply early.\" — Corrected: \"There are several reasons to apply early.\" — The rule: after \"there\", the verb agrees with the real subject that follows it — \"reasons\" is plural, so \"are\"."
+        },
+        {
+          "title": "Verb tense: a finished time takes the simple past",
+          "body": "Wrong: \"She has submitted the report yesterday.\" — Corrected: \"She submitted the report yesterday.\" — The rule: the present perfect cannot sit next to a finished time expression like \"yesterday\"; use the simple past."
+        },
+        {
+          "title": "Verb tense: match the time marker",
+          "body": "Wrong: \"Yesterday he go to the library to study.\" — Corrected: \"Yesterday he went to the library to study.\" — The rule: a past-time marker such as \"yesterday\" requires the past tense of the verb, here \"went\"."
+        },
+        {
+          "title": "Articles: \"a\" before consonant sounds, \"an\" before vowel sounds",
+          "body": "Wrong: \"She is a honest candidate with strong references.\" — Corrected: \"She is an honest candidate with strong references.\" — The rule: the choice follows the sound, not the letter — \"honest\" starts with a vowel sound, so \"an\"."
+        },
+        {
+          "title": "Articles: singular countable nouns need one",
+          "body": "Wrong: \"I watched movie last night about the ocean.\" — Corrected: \"I watched a movie last night about the ocean.\" — The rule: a singular countable noun such as \"movie\" cannot stand alone; it needs \"a\", \"an\" or \"the\"."
+        }
+      ]
+    },
+    {
+      "id": "punctuation-examples",
+      "title": "Punctuation mistakes: before and after",
+      "body": "Punctuation errors change how a sentence reads without changing a single word. These four are the ones proofreaders meet most often.",
+      "items": [
+        {
+          "title": "Comma after an introductory phrase",
+          "body": "Wrong: \"After the meeting ended we went out for coffee.\" — Corrected: \"After the meeting ended, we went out for coffee.\" — The rule: an introductory phrase at the front of a sentence is closed with a comma before the main clause begins."
+        },
+        {
+          "title": "Comma splice: two full sentences need a joiner",
+          "body": "Wrong: \"The deadline was tight, we finished it anyway.\" — Corrected: \"The deadline was tight, so we finished it anyway.\" — The rule: a comma alone cannot join two complete sentences — add a conjunction like \"so\", or use a semicolon."
+        },
+        {
+          "title": "It's vs its: the apostrophe means \"it is\"",
+          "body": "Wrong: \"The company lost it's licence last spring.\" — Corrected: \"The company lost its licence last spring.\" — The rule: \"it's\" only ever stands for \"it is\" or \"it has\"; the possessive form is \"its\" with no apostrophe."
+        },
+        {
+          "title": "Possessive apostrophe on a plural noun",
+          "body": "Wrong: \"The students books were left behind in the hall.\" — Corrected: \"The students' books were left behind in the hall.\" — The rule: books belonging to several students take the plural possessive \"students'\" — apostrophe after the s."
+        }
+      ]
+    },
+    {
+      "id": "full-catalogue",
+      "title": "Where the complete catalogue lives",
+      "body": "This page keeps each family to a handful of the highest-frequency examples so you can read it in one sitting. It is deliberately not the full list: the complete catalogue of errors, with longer explanations of why each one is wrong, is in [the common grammar mistakes guide](/grammar-mistakes/), and this page's parent section there covers the same three families in depth."
+    },
+    {
+      "id": "fix-your-own",
+      "title": "Fix these in your own draft",
+      "body": "Reading examples trains your eye; running the checker cleans your draft. Paste your text into the free checker on the home page — no sign-up, and in the free check your text stays on your own device — and every flag it raises comes back grouped by the same three families you have just read, each with a suggested replacement you can accept or dismiss. When the corrected text reads clean, copy it and submit."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I verify these before-and-after pairs myself?",
+      "answer": "Yes. Every wrong sentence on this page is a working demonstration input: paste it into the free checker and it comes back flagged with the corrected version shown. The standard these examples are held to, and how to reproduce each one, is described on [the methodology page](/methodology/)."
+    },
+    {
+      "question": "Why does this page show only a few examples per family?",
+      "answer": "It is a worked-examples page, not the full catalogue — each family shows only the most common, highest-frequency mistakes. For every error the checker covers, with fuller explanations, go to [the common grammar mistakes guide](/grammar-mistakes/)."
+    },
+    {
+      "question": "Will the checker catch mistakes that are not on this page?",
+      "answer": "It flags spelling, grammar and punctuation issues across the full set of rules in the catalogue, not only the handful worked through here. Running your own draft through the free check on the home page is the fastest way to see what it finds in your writing."
+    }
+  ]
+}
