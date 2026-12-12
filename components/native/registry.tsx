@@ -8,6 +8,7 @@ import HomePage from "./HomePage";
 import AboutPage from "./AboutPage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
+import GrammarMistakesExamplesPage from "./GrammarMistakesExamplesPage";
 import GrammarMistakesPage from "./GrammarMistakesPage";
 import MethodologyPage from "./MethodologyPage";
 import PricingPage from "./PricingPage";
@@ -32,6 +33,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/grammar-mistakes/": GrammarMistakesPage,
+  "/grammar-mistakes/examples-and-fixes/": GrammarMistakesExamplesPage,
   "/methodology/": MethodologyPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
