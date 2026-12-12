@@ -1,4 +1,5 @@
 import { Section } from "@/components/Layout";
+import { OfferTrust } from "@/components/OfferTrust";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { mdLinks } from "@/lib/md-inline";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
@@ -81,6 +82,7 @@ function TierCards({ section }: { section: CopySection }) {
             ) : (
               <span className="tier-btn tier-btn-soon">{t.pricingPaidSoon}</span>
             )}
+            {recommended ? <OfferTrust /> : null}
           </div>
         );
       })}
