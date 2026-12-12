@@ -93,12 +93,35 @@
           "title": "Deep Check",
           "body": "For a second, deeper opinion on the whole passage — long documents, texts you will publish or submit, passages where the free flags feel too cautious — the deep check sends your text to the site's server, where a stronger cloud model works on it. It is not part of the free on-device check."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The three layers at a glance",
+        "columns": ["Layer", "Where it runs", "What it covers"],
+        "rows": [
+          { "cells": ["Rules pass", "In your browser", "Spelling, agreement and punctuation — fast, and exact on mechanical errors"] },
+          { "cells": ["On-device AI", "On your own device", "The agreement and word-choice errors that rigid rules describe badly"] },
+          { "cells": ["Deep Check", "This site's server, on a stronger cloud model", "Whole sentences in context — long documents, texts you will publish or submit (paid plans)"] }
+        ]
+      }
     },
     {
       "id": "check-process",
       "title": "From paste to corrected text",
-      "body": "In practice the flow is one pass. You paste your English text into the checker — the tool reads only the text you give it; there is no file to upload and no account to create. Everything then happens on your own device: the rules pass and the on-device model process the text in your browser and return each flagged issue with a suggested replacement. You interpret the result by reading each suggestion in context, accepting the ones you agree with, dismissing the rest, and copying the corrected full text — your draft never leaves your browser in this mode."
+      "body": "In practice the flow is one pass.",
+      "items": [
+        {
+          "title": "Paste your text",
+          "body": "You paste your English text into the checker — the tool reads only the text you give it; there is no file to upload and no account to create."
+        },
+        {
+          "title": "Everything happens on your own device",
+          "body": "The rules pass and the on-device model process the text in your browser and return each flagged issue with a suggested replacement."
+        },
+        {
+          "title": "Interpret the result",
+          "body": "Read each suggestion in context, accepting the ones you agree with and dismissing the rest, then copy the corrected full text — your draft never leaves your browser in this mode."
+        }
+      ]
     },
     {
       "id": "not-do",

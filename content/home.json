@@ -157,12 +157,32 @@
     {
       "id": "over-2000",
       "title": "What if your essay is over 2,000 characters?",
-      "body": "The free check takes up to 2,000 characters per paste, and the counter warns you before you go past it. For a longer essay, split it into parts — introduction, then each body section, then the conclusion — and paste them one at a time; each part comes back flagged straight away. If you would rather check the whole document in one pass, the paid plans' deep check takes longer texts; [the pricing page](/pricing/) sets out where the free tier stops and the deep check begins."
+      "body": "The free check takes up to 2,000 characters per paste, and the counter warns you before you go past it. For a longer essay, split it into parts — introduction, then each body section, then the conclusion — and paste them one at a time; each part comes back flagged straight away. If you would rather check the whole document in one pass, the paid plans' deep check takes longer texts; [the pricing page](/pricing/) sets out where the free tier stops and the deep check begins.",
+      "table": {
+        "caption": "Long essay: split it for the free check, or take the deep check",
+        "columns": ["", "Free check", "Deep check (paid plans)"],
+        "rows": [
+          ["Text length", "Up to 2,000 characters per paste", "Longer texts, up to the paid plan's limit"],
+          ["A long essay", "Split it into parts — introduction, each body section, conclusion — and paste one at a time", "The whole document in one pass"],
+          ["Where it runs", "In your browser, on your own device", "On this site's server, with a cloud model"],
+          ["Result speed", "Each part flagged straight away", "A second, deeper opinion on the whole passage"]
+        ]
+      }
     },
     {
       "id": "signup-storage",
       "title": "Do you need to sign up, and is your text stored?",
-      "body": "Neither. The free check runs with no account — no email, no password, no daily count — and it runs entirely in your browser, so your text is never uploaded and nothing is kept after you close the page. An account only comes into it if you ever take a paid plan, and the free check keeps working exactly the same either way. [The privacy page](/privacy/) gives the full picture."
+      "body": "Neither. The free check runs with no account — no email, no password, no daily count — and it runs entirely in your browser, so your text is never uploaded and nothing is kept after you close the page. An account only comes into it if you ever take a paid plan, and the free check keeps working exactly the same either way. [The privacy page](/privacy/) gives the full picture.",
+      "table": {
+        "caption": "Account and storage on the free check",
+        "columns": ["Question", "The free check"],
+        "rows": [
+          ["Account", "None — no email, no password, no daily count"],
+          ["Where the check runs", "Entirely in your browser, on your own device"],
+          ["What is kept", "Nothing — your text is never uploaded, and nothing is kept after you close the page"],
+          ["A paid plan", "Optional — the free check keeps working exactly the same either way"]
+        ]
+      }
     }
   ],
   "lastUpdated": "11 December 2026",

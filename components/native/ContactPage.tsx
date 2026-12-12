@@ -38,7 +38,7 @@ export default function ContactPage() {
               <Section id={whatToWrite.id} title={whatToWrite.title}>
                 <div className="section-prose">
                   <p>{mdLinks(whatToWrite.body)}</p>
-                  <ul className="page-list">
+                  <ul className="contact-list">
                     {(whatToWrite.items ?? []).map((item) => (
                       <li key={item.title}>
                         <h3>{item.title}</h3>

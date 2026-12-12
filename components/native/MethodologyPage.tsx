@@ -92,7 +92,7 @@ export default function MethodologyPage() {
                     </figcaption>
                   </figure>
                 ) : null}
-                {section.id === "what-it-flags" && section.table ? (
+                {section.table ? (
                   <figure className="ss-table-figure">
                     <div className="ss-table-wrap">
                       <table className="ss-table">
