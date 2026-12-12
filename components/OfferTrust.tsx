@@ -17,11 +17,9 @@ const marksRow: CSSProperties = {
   display: "flex",
   flexWrap: "wrap",
   alignItems: "center",
-  justifyContent: "center",
   gap: "6px",
   fontSize: "0.8125rem",
   color: "var(--text-muted, inherit)",
-  textAlign: "center",
 };
 
 const mark: CSSProperties = {
@@ -41,17 +39,22 @@ const cancel: CSSProperties = {
   margin: 0,
   fontSize: "0.875rem",
   color: "var(--text-muted, inherit)",
-  textAlign: "center",
 };
 
 const marks = [t.payMarkVisa, t.payMarkMastercard, t.payMarkApplePay, t.payMarkGooglePay];
 
-/** The cancel line (when the subscription terms allow it) and the payment marks, under an offer's button and terms. */
-export function OfferTrust({ cancelLine = t.pricingCancelAnytime }: { cancelLine?: string | null }) {
+/**
+ * The cancel line (when the subscription terms allow it) and the payment marks,
+ * under an offer's button and terms. Alignment follows the card it sits in:
+ * "start" beside left-set copy (the pricing tier cards), "center" under a
+ * full-width centred button and centred terms (the paywall card).
+ */
+export function OfferTrust({ cancelLine = t.pricingCancelAnytime, align = "start" }: { cancelLine?: string | null; align?: "start" | "center" }) {
+  const centered = align === "center";
   return (
-    <div style={{ display: "grid", gap: "6px", justifyItems: "center", marginTop: "0.5rem" }}>
-      {cancelLine?.trim() ? <p style={cancel}>{cancelLine}</p> : null}
-      <p style={marksRow}>
+    <div style={{ display: "grid", gap: "6px", justifyItems: centered ? "center" : "start", marginTop: "0.5rem" }}>
+      {cancelLine?.trim() ? <p style={{ ...cancel, textAlign: centered ? "center" : "left" }}>{cancelLine}</p> : null}
+      <p style={{ ...marksRow, justifyContent: centered ? "center" : "flex-start", textAlign: centered ? "center" : "left" }}>
         <span>{t.pricingPayMarks}</span>
         {marks.map((name) => (
           <span key={name} style={mark}>{name}</span>

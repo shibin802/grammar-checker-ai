@@ -206,7 +206,7 @@ function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: Payw
     <>
       <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
-      <OfferTrust />
+      <OfferTrust align="center" />
     </>
   );
 }

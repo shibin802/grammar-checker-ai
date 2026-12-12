@@ -162,11 +162,13 @@ a:hover{text-decoration-color:var(--accent)}
 .method-sample-source{margin:10px 0 0;font-size:1.05rem;white-space:pre-wrap;overflow-wrap:break-word}
 .method-sample-fixes{margin:12px 0 0;display:grid;gap:10px}
 .method-sample-caption{font-size:.88rem;color:var(--text-muted);margin-top:12px}
-.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;align-items:stretch;margin-top:18px}
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(48ch,100%),1fr));gap:16px;align-items:stretch;margin-top:18px}
 .tier-card{background:var(--surface-alt);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:10px}
 .tier-card[data-recommended="true"]{background:var(--secondary-soft)}
+/* An odd card left over by the two-up grid spans the row, so no half-empty row. */
+.tier-card:last-child:nth-child(odd){grid-column:1/-1}
 .tier-card h3{margin:0;font-size:1.15rem}
-.tier-body{margin:0;color:var(--text-muted);flex:1}
+.tier-body{margin:0;color:var(--text-muted);flex:1;max-width:68ch}
 .tier-note{margin:0;font-size:.9rem;font-weight:700;color:var(--text-muted)}
 .tier-cta{align-self:flex-start}
 .ss-table-figure{margin:22px 0 0}
