@@ -12,11 +12,6 @@
   ],
   "sections": [
     {
-      "id": "how-to-read",
-      "title": "How to read each example",
-      "body": "Every example below follows the same shape: the wrong sentence as a writer actually wrote it, the corrected sentence, and the rule in one line you can carry into your own writing. Each pair is a reproducible demonstration input — the corrected version is the same fix the checker returns, so you can paste any of them into the free checker and see the flag appear. What counts as a verified example is set out on [the methodology page](/methodology/)."
-    },
-    {
       "id": "spelling-examples",
       "title": "Spelling mistakes: before and after",
       "body": "Spelling errors are the most mechanical of the three families — the word is simply not the word the writer meant. These are three of the highest-frequency misspellings in submitted English.",
@@ -38,12 +33,8 @@
     {
       "id": "grammar-examples",
       "title": "Grammar mistakes: before and after",
-      "body": "Grammar errors are cases where every word is spelled correctly but the sentence structure breaks a rule. The three that survive most often into submitted writing are subject–verb agreement, verb tense and articles.",
+      "body": "Grammar errors are cases where every word is spelled correctly but the sentence structure breaks a rule. The head-noun agreement and past-tense basics are worked through on [the 12 common grammar mistakes page](/grammar-mistakes/); here are the grammar slips that page does not cover — agreement after \"there\", the present perfect next to a finished time, and articles.",
       "items": [
-        {
-          "title": "Subject–verb agreement: the verb agrees with the head noun",
-          "body": "Wrong: \"The list of items are on the desk.\" — Corrected: \"The list of items is on the desk.\" — The rule: the verb agrees with \"list\", the subject's head noun, not with the nearer word \"items\"."
-        },
         {
           "title": "Subject–verb agreement: there is / there are",
           "body": "Wrong: \"There is several reasons to apply early.\" — Corrected: \"There are several reasons to apply early.\" — The rule: after \"there\", the verb agrees with the real subject that follows it — \"reasons\" is plural, so \"are\"."
@@ -51,10 +42,6 @@
         {
           "title": "Verb tense: a finished time takes the simple past",
           "body": "Wrong: \"She has submitted the report yesterday.\" — Corrected: \"She submitted the report yesterday.\" — The rule: the present perfect cannot sit next to a finished time expression like \"yesterday\"; use the simple past."
-        },
-        {
-          "title": "Verb tense: match the time marker",
-          "body": "Wrong: \"Yesterday he go to the library to study.\" — Corrected: \"Yesterday he went to the library to study.\" — The rule: a past-time marker such as \"yesterday\" requires the past tense of the verb, here \"went\"."
         },
         {
           "title": "Articles: \"a\" before consonant sounds, \"an\" before vowel sounds",
@@ -69,19 +56,11 @@
     {
       "id": "punctuation-examples",
       "title": "Punctuation mistakes: before and after",
-      "body": "Punctuation errors change how a sentence reads without changing a single word. These four are the ones proofreaders meet most often.",
+      "body": "Punctuation errors change how a sentence reads without changing a single word in it. Comma splices and it's vs. its are worked in full on [the 12 common grammar mistakes page](/grammar-mistakes/); these are the punctuation fixes that page does not cover.",
       "items": [
         {
           "title": "Comma after an introductory phrase",
           "body": "Wrong: \"After the meeting ended we went out for coffee.\" — Corrected: \"After the meeting ended, we went out for coffee.\" — The rule: an introductory phrase at the front of a sentence is closed with a comma before the main clause begins."
-        },
-        {
-          "title": "Comma splice: two full sentences need a joiner",
-          "body": "Wrong: \"The deadline was tight, we finished it anyway.\" — Corrected: \"The deadline was tight, so we finished it anyway.\" — The rule: a comma alone cannot join two complete sentences — add a conjunction like \"so\", or use a semicolon."
-        },
-        {
-          "title": "It's vs its: the apostrophe means \"it is\"",
-          "body": "Wrong: \"The company lost it's licence last spring.\" — Corrected: \"The company lost its licence last spring.\" — The rule: \"it's\" only ever stands for \"it is\" or \"it has\"; the possessive form is \"its\" with no apostrophe."
         },
         {
           "title": "Possessive apostrophe on a plural noun",
