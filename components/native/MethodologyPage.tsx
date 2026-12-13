@@ -136,26 +136,21 @@ export default function MethodologyPage() {
             </ul>
           </aside>
         </div>
-        <div className="ss-container split-row">
-          <div className="split-main">
-            {lateSections.map((section) => (
-              <Section key={section.id} id={section.id} title={section.title}>
-                {section.body ? <p className="section-prose">{mdLinks(section.body)}</p> : null}
-                {section.items ? <ItemList items={section.items} /> : null}
-              </Section>
-            ))}
-          </div>
-          {closing ? (
-            <div className="split-aside">
-              <Section id={closing.id} title={closing.title}>
-                {closing.body ? <p className="section-prose">{mdLinks(closing.body)}</p> : null}
-                <p className="closing-action">
-                  <a className="ss-primary" href="/#check">{t.methodHandOff}</a>
-                </p>
-              </Section>
+        {lateSections.map((section) => (
+          <Section key={section.id} id={section.id} title={section.title}>
+            {section.body ? <p className="section-prose">{mdLinks(section.body)}</p> : null}
+            {section.items ? <ItemList items={section.items} /> : null}
+          </Section>
+        ))}
+        {closing ? (
+          <section className="closing-band" id={closing.id} aria-labelledby={`${closing.id}-title`}>
+            <div className="closing-inner">
+              <h2 id={`${closing.id}-title`}>{closing.title}</h2>
+              {closing.body ? <p>{mdLinks(closing.body)}</p> : null}
+              <a className="ss-primary closing-action" href="/#check">{t.methodHandOff}</a>
             </div>
-          ) : null}
-        </div>
+          </section>
+        ) : null}
         {copy.faq && copy.faq.length ? (
           <div className="ss-container">
             <Section id="faq" title={t.faqTitle}>
