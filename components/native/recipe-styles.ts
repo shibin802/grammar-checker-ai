@@ -146,6 +146,7 @@ a:hover{text-decoration-color:var(--accent)}
 .closing-inner{max-width:640px;margin:0 auto;text-align:center}
 .closing-inner h2{margin:0 0 10px;color:var(--ink-band-text)}
 .closing-inner p{margin:0;color:#CFD6D0}
+	.closing-inner p a{color:#CFD6D0}
 .closing-action{margin-top:22px}
 
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
