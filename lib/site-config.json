@@ -42,7 +42,7 @@
       "copyContractRef": "copy:4ae59d75e3f3021af0750db46c360ccc4a1a080b4087675a4dea15ae8c28a166",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-13"
     },
     {
       "path": "/pricing/",
@@ -1655,6 +1655,7 @@
     }
   ],
   "footerNote": "Grammar Checker AI is an independent site run by its owner, with no affiliation with Grammarly, LanguageTool or QuillBot. The free check runs in your browser; nothing you paste is uploaded. Paid plans are sold with a plain-language refund policy.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1665,5 +1666,6 @@
   },
   "analyticsTags": {
     "ga4": "G-DBKNKZJ7MS"
-  }
+  },
+  "googleSiteVerification": "gefNG81E9xdCxnbSBVr97_FgMHnFjnmfYHd_FKqq7uA"
 }

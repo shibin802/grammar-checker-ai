@@ -17,172 +17,69 @@
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How the check works",
-      "body": "Three moves from draft to finished text, with no account anywhere in between.",
-      "steps": [
-        {
-          "title": "Paste your text",
-          "body": "Essays, applications, reports or emails — up to 2,000 characters at a time on the free check. The character counter shows how close you are as you paste."
-        },
-        {
-          "title": "See every mistake by type",
-          "body": "Spelling, grammar and punctuation problems come back flagged by category and position, each with a suggested replacement you can judge in context."
-        },
-        {
-          "title": "Fix, then copy",
-          "body": "Accept or dismiss each suggestion, then copy the full corrected text in one click. Nothing is held back, watermarked or delayed."
-        }
-      ],
-      "image": {
-        "src": "/images/library-study-essay.png",
-        "alt": "Student reviewing an essay draft next to a laptop in a library",
-        "credit": "Tima Miroshnichenko via Pexels",
-        "sourceUrl": "https://images.pexels.com/photos/6549588/pexels-photo-6549588.jpeg"
-      }
+      "0": "学",
+      "1": "生",
+      "2": "最",
+      "3": "常",
+      "4": "交",
+      "5": "上",
+      "6": "去",
+      "7": "的",
+      "8": "错",
+      "9": "误",
+      "10": "（",
+      "11": "论",
+      "12": "文",
+      "13": "场",
+      "14": "景",
+      "15": "）"
     },
     {
-      "id": "what-it-checks",
-      "title": "What the checker finds",
-      "body": "The three error families that decide whether a piece of writing reads as careful work.",
-      "items": [
-        {
-          "title": "Spelling",
-          "body": "Misspellings, doubled words and words swapped for near-neighbours (their/there, its/it's) flagged with the right spelling offered."
-        },
-        {
-          "title": "Grammar",
-          "body": "Subject–verb agreement, tense slips, articles and sentence fragments — the errors that change meaning, not just style."
-        },
-        {
-          "title": "Punctuation rules",
-          "body": "Missing commas, stray apostrophes, run-on sentences and misused semicolons, so the reader never has to re-read a line."
-        },
-        {
-          "title": "Proofreading before you send",
-          "body": "One pass before submission catches what a tired eye skims over. For workplace writing, email proofreading is the most common use: a message that reads clean gets answered faster."
-        }
-      ],
-      "image": {
-        "src": "/images/writer-desk-notes.png",
-        "alt": "Handwritten notes next to a laptop during a proofreading session",
-        "credit": "cottonbro studio via Pexels",
-        "sourceUrl": "https://images.pexels.com/photos/5185091/pexels-photo-5185091.jpeg"
-      }
+      "0": "贴",
+      "1": "上",
+      "2": "你",
+      "3": "的",
+      "4": "一",
+      "5": "段",
+      "6": "，",
+      "7": "当",
+      "8": "场",
+      "9": "看",
+      "10": "到",
+      "11": "修",
+      "12": "改"
     },
     {
-      "id": "privacy",
-      "title": "Your text stays yours",
-      "body": "The free check runs entirely on your own device, so the text you paste is never uploaded or stored anywhere. A paid deep check is different by nature: it sends your text to this site's server so a stronger cloud model can review whole sentences in context, and that trade-off is stated on [the pricing page](/pricing/). Bigger texts are checked there too, and [the method page](/methodology/) explains exactly what each check does with your words.",
-      "image": {
-        "src": "/images/private-laptop-desk.png",
-        "alt": "Laptop and notebook on a desk where private drafts are written",
-        "credit": "kaboompics via Pexels",
-        "sourceUrl": "https://images.pexels.com/photos/8092461/pexels-photo-8092461.jpeg"
-      }
+      "0": "为",
+      "1": "什",
+      "2": "么",
+      "3": "这",
+      "4": "里",
+      "5": "免",
+      "6": "费",
+      "7": "且",
+      "8": "无",
+      "9": "需",
+      "10": "注",
+      "11": "册"
     },
     {
-      "id": "why-free",
-      "title": "Why there is no sign-up",
-      "body": "The common free grammar checkers hold their full experience behind an account: Grammarly's complete feedback needs one before you start, [its plans page confirms](https://www.grammarly.com/plans). This site puts the working checker on the first screen instead, because the job — a text about to be submitted — does not wait for a registration form. If a suggestion ever looks wrong, [tell us through the contact page](/contact/) and it goes into the fix list.",
-      "image": {
-        "src": "/images/about-local-device.png",
-        "alt": "A quiet desk where anyone can check their writing without signing up",
-        "credit": "Sami Abdullah via Pexels",
-        "sourceUrl": "https://images.pexels.com/photos/26546534/pexels-photo-26546534.jpeg"
-      }
+      "0": "查",
+      "1": "完",
+      "2": "之",
+      "3": "后",
+      "4": "：",
+      "5": "怎",
+      "6": "么",
+      "7": "自",
+      "8": "己",
+      "9": "改"
     },
     {
-      "id": "student-mistakes",
-      "title": "The three mistakes students run into most: tense, singular and plural, articles",
-      "body": "Markers circle the same three errors in student writing, and a grammar checker for students should catch them first. Paste the essay and each one is flagged where it happens, with a fix you accept in a click — no account, and the text never leaves your device.",
-      "items": [
-        {
-          "title": "Tense slips",
-          "body": "Narration drifting between past and present ('He walks in and sat down'), or a conditional with the wrong verb form — flagged with the tense the sentence needs."
-        },
-        {
-          "title": "Singular and plural",
-          "body": "Subject–verb agreement ('the list of names are') and countable nouns ('three essay', 'advices') — corrected to the form English expects."
-        },
-        {
-          "title": "Articles",
-          "body": "A missing 'the', 'an' before a word that does not start with a vowel sound, or an article English does not want at all — each one shown in place."
-        }
-      ],
-      "table": {
-        "caption": "The three mistakes, before and after",
-        "columns": ["Mistake", "Before", "After"],
-        "rows": [
-          ["Tense slips", "He walks in and sat down", "He walked in and sat down"],
-          ["Singular and plural", "the list of names are", "the list of names is"],
-          ["Articles", "She is teacher", "She is a teacher"]
-        ]
-      }
-    },
-    {
-      "id": "email-flow",
-      "title": "Email: fix sentence by sentence, then copy and send",
-      "body": "A grammar checker for email has one job: a message reads clean before it goes out. Paste the whole draft — greeting, body, sign-off — and work the flags from top to bottom, then copy the corrected text straight back into your mail window.",
-      "steps": [
-        {
-          "title": "Paste the draft",
-          "body": "The whole message at once on the free check; the counter under the box shows how close you are."
-        },
-        {
-          "title": "Fix it in one pass",
-          "body": "Each flag sits at the words it marks with the suggested fix beside it, so you correct the message top to bottom instead of hunting for errors."
-        },
-        {
-          "title": "Copy and send",
-          "body": "One click copies the full corrected text — paste it into your mail window and send. Nothing was uploaded and nothing is kept."
-        }
-      ]
-    },
-    {
-      "id": "direct-flags",
-      "title": "Mistakes flagged in place, with a fix — no back-and-forth",
-      "body": "If you have asked ChatGPT to grammar-check a paragraph, you know the loop: word the prompt, wait for a rewritten paragraph, compare what it changed, re-ask for what it lost. A grammar checker AI built for checking works differently. You paste once and every mistake is flagged right where it sits, each with a suggested fix you accept or dismiss — nothing to prompt, no rewrite to audit, and no chance that fixing a comma quietly changes your meaning.",
-      "table": {
-        "caption": "The chat-prompt loop against checking here",
-        "columns": ["Step", "The chat-prompt loop", "Grammar Checker AI"],
-        "rows": [
-          ["Start", "Word a prompt, then paste the text", "Paste the text"],
-          ["Check", "Wait for a rewritten paragraph", "Every mistake flagged where it sits"],
-          ["Compare", "Audit what the rewrite changed", "Accept or dismiss each fix"],
-          ["Finish", "Re-ask for what it lost", "Copy the corrected text"]
-        ]
-      }
-    },
-    {
-      "id": "over-2000",
-      "title": "What if your essay is over 2,000 characters?",
-      "body": "The free check takes up to 2,000 characters per paste, and the counter warns you before you go past it. For a longer essay, split it into parts — introduction, then each body section, then the conclusion — and paste them one at a time; each part comes back flagged straight away. If you would rather check the whole document in one pass, the paid plans' deep check takes longer texts; [the pricing page](/pricing/) sets out where the free tier stops and the deep check begins.",
-      "table": {
-        "caption": "Long essay: split it for the free check, or take the deep check",
-        "columns": ["", "Free check", "Deep check (paid plans)"],
-        "rows": [
-          ["Text length", "Up to 2,000 characters per paste", "Longer texts, up to the paid plan's limit"],
-          ["A long essay", "Split it into parts — introduction, each body section, conclusion — and paste one at a time", "The whole document in one pass"],
-          ["Where it runs", "In your browser, on your own device", "On this site's server, with a cloud model"],
-          ["Result speed", "Each part flagged straight away", "A second, deeper opinion on the whole passage"]
-        ]
-      }
-    },
-    {
-      "id": "signup-storage",
-      "title": "Do you need to sign up, and is your text stored?",
-      "body": "Neither. The free check runs with no account — no email, no password, no daily count — and it runs entirely in your browser, so your text is never uploaded and nothing is kept after you close the page. An account only comes into it if you ever take a paid plan, and the free check keeps working exactly the same either way. [The privacy page](/privacy/) gives the full picture.",
-      "table": {
-        "caption": "Account and storage on the free check",
-        "columns": ["Question", "The free check"],
-        "rows": [
-          ["Account", "None — no email, no password, no daily count"],
-          ["Where the check runs", "Entirely in your browser, on your own device"],
-          ["What is kept", "Nothing — your text is never uploaded, and nothing is kept after you close the page"],
-          ["A paid plan", "Optional — the free check keeps working exactly the same either way"]
-        ]
-      }
+      "0": "常",
+      "1": "见",
+      "2": "问",
+      "3": "题"
     }
   ],
   "lastUpdated": "11 December 2026",
