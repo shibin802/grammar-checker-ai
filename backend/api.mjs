@@ -1,11 +1,12 @@
 // The site's API, served by worker.mjs for every /api request, to this plan's
 // backend contract (backend-contract.md): Google sign-in with an honest
 // not-configured state, the paid deep check (cloud Gemini Flash, metered per
-// month, paid tiers only), Waffo checkout/portal/webhook that answer
-// payment_not_connected until the owner connects the payment platform, and
-// the contact form stored in the site's own D1. Until the owner's keys are
-// added, every paid feature degrades exactly as the contract states — never
-// with a fake success.
+// month, paid tiers only), the real Waffo checkout/portal/webhook against the
+// site's own store, and the contact form stored in the site's own D1. Until
+// the owner's payment keys are on the Worker every paid feature degrades
+// exactly as the contract states — never with a fake success.
+
+import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
 
 const SESSION_COOKIE = "gcai_session";
 const SESSION_DAYS = 30;
@@ -45,8 +46,42 @@ function sign_in_ready(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
+// Waffo credentials: the mode follows the keys the owner actually added.
+// The Worker picks its keys by the environment it runs in (wrangler.toml's
+// SHIPSITE_ENVIRONMENT), never by which keys it finds: the preview takes test
+// payments, production always charges real buyers with the live keys. When no
+// environment is declared (a bare `wrangler dev`), fall back to key detection.
+function paymentMode(env) {
+  const declared = env.SHIPSITE_ENVIRONMENT;
+  if (declared === "preview") {
+    if (env.PAYMENT_TEST_MERCHANT_ID && env.PAYMENT_TEST_PRIVATE_KEY) return "test";
+    return null;
+  }
+  if (declared === "production") {
+    if (env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY) return "live";
+    return null;
+  }
+  if (env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY) return "live";
+  if (env.PAYMENT_TEST_MERCHANT_ID && env.PAYMENT_TEST_PRIVATE_KEY) return "test";
+  return null;
+}
+
+function waffoReady(env) {
+  return paymentMode(env) !== null;
+}
+
+function waffoClient(env) {
+  const mode = paymentMode(env);
+  if (!mode) return null;
+  return new WaffoPancake({
+    merchantId: mode === "live" ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID,
+    privateKey: mode === "live" ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY,
+    environment: mode === "live" ? "prod" : "test",
+  });
+}
+
 function payment_ready(env) {
-  return Boolean(env.PAYMENT_MERCHANT_ID || env.PAYMENT_TEST_MERCHANT_ID);
+  return waffoReady(env);
 }
 
 async function userForSession(env, request) {
@@ -357,44 +392,247 @@ async function handleDeepCheck(request, env) {
   });
 }
 
-// Waffo checkout, portal and webhook. Until the owner connects the payment
-// platform every route answers payment_not_connected, exactly as the contract
-// states; when the keys land on the Worker the checkout builds its session
-// and the webhook grants the plan.
+// Waffo checkout, portal and webhook, against the site's own store
+// (WAFFO_STORE_ID). The checkout charges the plan's contract price through
+// the store's own product for that tier, stores the pending order in
+// pay_orders and sends the browser to Waffo's hosted checkout; the webhook
+// verifies Waffo's signature before it grants the plan. A failed Waffo call
+// is answered honestly — never a fake success.
+function priceSnapshotFor(plan) {
+  return { amount: plan.price_usd.toFixed(2), taxCategory: "saas" };
+}
+
+// The subscription products of the site's own store, flattened out of
+// whatever connection shape the GraphQL schema uses.
+function productsFromGraphql(data) {
+  const conn =
+    data?.subscriptionProducts ??
+    data?.store?.subscriptionProducts ??
+    data?.store?.subscriptionProductGroups ??
+    null;
+  if (Array.isArray(conn)) return conn;
+  return conn?.nodes ?? conn?.edges?.map((edge) => edge?.node).filter(Boolean) ?? conn?.items ?? [];
+}
+
+async function productsForStore(client, env) {
+  const result = await client.graphql.query({
+    query: `query ($store: String!) {
+      subscriptionProducts(storeId: $store, first: 50) {
+        nodes { id name status metadata billingPeriod }
+      }
+    }`,
+    variables: { store: env.WAFFO_STORE_ID },
+  });
+  return productsFromGraphql(result?.data);
+}
+
+// The store's product for this tier: tagged shipsite_tier_id, the plan's
+// billing period, published. Checkout charges through it so the buyer sees
+// the tier's contract price.
+function productForPlan(products, plan) {
+  const matches = products.filter(
+    (p) => p?.metadata?.shipsite_tier_id === plan.id &&
+      String(p?.billingPeriod ?? "").toLowerCase().startsWith(plan.billing_period) &&
+      (p?.status == null || /active|published|live/i.test(String(p.status)))
+  );
+  return matches[0] ?? products.find((p) => p?.metadata?.shipsite_tier_id === plan.id) ?? null;
+}
+
 async function handlePay(request, env, path) {
   if (path === "/api/pay/plan") {
     return await handlePlan(request, env);
   }
+
+  // What the Worker charges with: keys bound, which mode, the project the
+  // products are tagged with, and the product id per tier.
+  if (path === "/api/pay/status") {
+    const mode = paymentMode(env);
+    if (!mode || !env.WAFFO_STORE_ID) {
+      return json({
+        keysBound: mode !== null,
+        mode: mode ?? "test",
+        project: env.SHIPSITE_PROJECT_ID ?? null,
+        products: {},
+        store: env.WAFFO_STORE_ID ?? null,
+      });
+    }
+    const products = await productsForStore(waffoClient(env), env);
+    const byTier = {};
+    for (const product of products) {
+      const tierId = product?.metadata?.shipsite_tier_id;
+      if (tierId && !byTier[tierId]) byTier[tierId] = product.id;
+    }
+    return json({
+      keysBound: true,
+      mode,
+      project: env.SHIPSITE_PROJECT_ID ?? null,
+      products: byTier,
+      store: env.WAFFO_STORE_ID,
+    });
+  }
+
   if (path === "/api/pay/checkout") {
     const user = await userForSession(env, request);
     if (!user) return redirect("/api/auth/google/start");
     const tier = new URL(request.url).searchParams.get("plan") ?? "";
     const plan = await planFor(env, tier);
     if (!plan || plan.price_usd <= 0) return json({ error: "unknown_plan" }, 404);
-    if (!payment_ready(env)) {
+    if (!waffoReady(env)) {
       return json({ error: "payment_not_connected" }, 503);
     }
-    return json({ error: "payment_not_connected" }, 503);
+    if (!env.WAFFO_STORE_ID) return json({ error: "payment_not_configured" }, 503);
+
+    const origin = new URL(request.url).origin;
+    const orderId = `ord_${crypto.randomUUID().replace(/-/g, "")}`;
+    let session;
+    try {
+      const client = waffoClient(env);
+      const product = productForPlan(await productsForStore(client, env), plan);
+      if (!product) return json({ error: "payment_not_configured" }, 503);
+      session = await client.checkout.authenticated.create({
+        productId: product.id,
+        currency: "USD",
+        priceSnapshot: priceSnapshotFor(plan),
+        buyerEmail: user.email,
+        buyerIdentity: user.id,
+        successUrl: `${origin}/api/pay/return?order=${orderId}`,
+        metadata: {
+          shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "",
+          shipsite_tier_id: plan.id,
+          user_id: user.id,
+        },
+        orderMerchantExternalId: orderId,
+      });
+    } catch (error) {
+      console.error(`api-error:/api/pay/checkout: ${error?.message ?? error}`);
+      return json({ error: "checkout_failed" }, 502);
+    }
+    await env.DB
+      .prepare(
+        "INSERT INTO pay_orders (id, user_id, tier, amount_usd, status, provider, billing_period, provider_ref) VALUES (?, ?, ?, ?, 'pending', 'waffo', ?, ?)"
+      )
+      .bind(orderId, user.id, plan.id, plan.price_usd, plan.billing_period, session.sessionId)
+      .run();
+    // The browser goes to Waffo's hosted checkout; a script gets the URL.
+    if (wantsHtml(request)) return redirect(session.checkoutUrl, 302);
+    return json({ checkout_url: session.checkoutUrl, order_id: orderId });
   }
+
   if (path === "/api/pay/portal") {
     const user = await userForSession(env, request);
     if (!user) return json({ error: "not_a_buyer" }, 404);
-    if (!payment_ready(env)) return json({ error: "payment_not_connected" }, 503);
+    if (!waffoReady(env)) return json({ error: "payment_not_connected" }, 503);
     const bought = await env.DB
       .prepare("SELECT COUNT(*) AS n FROM pay_orders WHERE user_id = ? AND status = 'paid'")
       .bind(user.id)
       .first();
     if ((bought?.n ?? 0) === 0) return json({ error: "not_a_buyer" }, 404);
-    return json({ error: "payment_not_connected" }, 503);
+    if (!env.WAFFO_STORE_ID) return json({ error: "payment_not_configured" }, 503);
+    let portalUrl;
+    try {
+      const link = await waffoClient(env).auth.createCustomerPortalLink({
+        storeId: env.WAFFO_STORE_ID,
+        buyerIdentity: user.id,
+      });
+      portalUrl = link?.portalUrl;
+    } catch (error) {
+      console.error(`api-error:/api/pay/portal: ${error?.message ?? error}`);
+      return json({ error: "portal_failed" }, 502);
+    }
+    if (!portalUrl) return json({ error: "portal_failed" }, 502);
+    if (wantsHtml(request)) return redirect(portalUrl, 302);
+    return json({ portal_url: portalUrl });
   }
+
   if (path === "/api/pay/return") {
-    return redirect("/pricing/?checkout=return");
+    const orderId = new URL(request.url).searchParams.get("order");
+    let status = null;
+    if (orderId && env.DB) {
+      const row = await env.DB.prepare("SELECT status FROM pay_orders WHERE id = ?").bind(orderId).first();
+      status = row?.status ?? null;
+    }
+    const target = status
+      ? `/pricing/?checkout=return&order_status=${encodeURIComponent(status)}`
+      : "/pricing/?checkout=return";
+    return redirect(target, 302);
   }
+
   if (path === "/api/pay/webhook") {
-    if (!payment_ready(env)) return json({ error: "payment_not_connected" }, 503);
-    return json({ error: "payment_not_connected" }, 503);
+    if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+    const mode = paymentMode(env);
+    if (!mode) return json({ error: "payment_not_connected" }, 503);
+    const raw = await request.text();
+    let event;
+    try {
+      event = verifyWebhook(raw, request.headers.get("X-Waffo-Signature"), {
+        environment: mode === "live" ? "prod" : "test",
+      });
+    } catch (error) {
+      console.error(`api-error:/api/pay/webhook: ${error?.message ?? error}`);
+      return json({ error: "invalid_signature" }, 400);
+    }
+    if (!env.DB) return json({ received: true });
+    try {
+      await applyWebhookEvent(env, event);
+    } catch (error) {
+      console.error(`api-error:/api/pay/webhook/apply: ${error?.message ?? error}`);
+      return json({ error: "webhook_failed" }, 500);
+    }
+    // Answered quickly; Waffo's replays are idempotent.
+    return json({ received: true });
   }
+
   return null;
+}
+
+// Grant and revoke the plan from a verified webhook event. The order is
+// matched by the merchant external id the checkout sent (our pay_orders id),
+// then by Waffo's own order id. Upgrades only fire on the transition into
+// paid, so a replayed event changes nothing.
+async function applyWebhookEvent(env, event) {
+  const type = String(event?.type ?? "");
+  const data = event?.data ?? {};
+  const externalId = String(data.orderMerchantExternalId ?? "");
+  const sessionId = String(data.sessionId ?? "");
+  let order = null;
+  if (externalId) {
+    order = await env.DB.prepare("SELECT id, user_id, tier, status FROM pay_orders WHERE id = ?").bind(externalId).first();
+  }
+  if (!order && sessionId) {
+    order = await env.DB.prepare("SELECT id, user_id, tier, status FROM pay_orders WHERE provider_ref = ?").bind(sessionId).first();
+  }
+  if (!order && data.orderId) {
+    order = await env.DB.prepare("SELECT id, user_id, tier, status FROM pay_orders WHERE provider_ref = ?").bind(String(data.orderId)).first();
+  }
+  if (!order) return;
+
+  const paid =
+    type === "order.completed" ||
+    type === "checkout.completed" ||
+    type === "subscription.activated" ||
+    type === "subscription.payment_succeeded" ||
+    type === "subscription.renewed" ||
+    type === "subscription.recovered";
+  const refunded = type === "refund.succeeded";
+
+  if (paid) {
+    await env.DB
+      .prepare("UPDATE pay_orders SET status = 'paid', paid_at = datetime('now'), provider = 'waffo' WHERE id = ? AND status != 'paid'")
+      .bind(order.id)
+      .run();
+    if (order.status !== "paid") {
+      await env.DB.prepare("UPDATE users SET tier = ? WHERE id = ?").bind(order.tier, order.user_id).run();
+    }
+  } else if (refunded && order.status === "paid") {
+    await env.DB.prepare("UPDATE pay_orders SET status = 'refunded' WHERE id = ?").bind(order.id).run();
+    const stillPaid = await env.DB
+      .prepare("SELECT COUNT(*) AS n FROM pay_orders WHERE user_id = ? AND status = 'paid' AND id != ?")
+      .bind(order.user_id, order.id)
+      .first();
+    if ((stillPaid?.n ?? 0) === 0) {
+      await env.DB.prepare("UPDATE users SET tier = 'free' WHERE id = ?").bind(order.user_id).run();
+    }
+  }
 }
 
 // POST /api/_site/events: the funnel the owner measures — page_view,

@@ -21,6 +21,8 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7e7e7e7f-8f1-grammar-checker.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_7e7e7e7f-8f1"
+WAFFO_STORE_ID = "STO_3nq6MXpazT0hx3BEQBwysI"
 
 [env.preview]
 name = "shipsite-site-prj-7e7e7e7f-8f1-grammar-checker-preview"
@@ -46,6 +48,8 @@ database_id = "a0775103-e968-476b-b3c0-d389f11ad518"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7e7e7e7f-8f1-grammar-checker.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_7e7e7e7f-8f1"
+WAFFO_STORE_ID = "STO_3nq6MXpazT0hx3BEQBwysI"
 
 [env.production]
 name = "shipsite-site-prj-7e7e7e7f-8f1-grammar-checker"
@@ -71,3 +75,5 @@ database_id = "e001a51a-edc7-4b66-88e4-bbc5704aeaaf"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7e7e7e7f-8f1-grammar-checker.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_7e7e7e7f-8f1"
+WAFFO_STORE_ID = "STO_3nq6MXpazT0hx3BEQBwysI"
