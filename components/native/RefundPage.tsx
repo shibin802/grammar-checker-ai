@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/site-config";
 import refundContent from "../../content/refund.json";
 
 type Item = { title: string; body: string };
-type CopySection = { id: string; title: string; body?: string; items?: Item[] };
+type CopySection = { id: string; title: string; body?: string; items?: Item[]; table?: { caption?: string; columns?: string[]; rows?: { cells: string[] }[] } };
 type Copy = {
   h1: string;
   heroText: string;
@@ -40,6 +40,31 @@ export default function RefundPage() {
             {sections.map((section) => (
               <Section key={section.id} id={section.id} title={section.title}>
                 {section.body ? <p className="section-prose">{mdLinks(section.body)}</p> : null}
+                {section.table ? (
+                  <figure className="ss-table-figure">
+                    <div className="ss-scroll">
+                      <table className="ss-table">
+                        {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                        <thead>
+                          <tr>
+                            {section.table.columns?.map((column) => (
+                              <th key={column} scope="col">{column}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {section.table.rows?.map((row, index) => (
+                            <tr key={index}>
+                              {row.cells.map((cell, cellIndex) => (
+                                <td key={cellIndex}>{cell}</td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </figure>
+                ) : null}
                 {section.items?.length ? (
                   <ul className="item-list">
                     {section.items.map((item) => (

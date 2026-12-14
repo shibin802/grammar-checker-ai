@@ -2,7 +2,7 @@
   "title": "How Grammar Checker AI Works – Rules, On-Device AI, Deep Check",
   "description": "How the free grammar check works on your device, what it flags, what the deep check adds, and where your text goes in each case.",
   "h1": "How Grammar Checker AI works",
-  "heroText": "Grammar Checker AI runs a three-layer check on every text you paste: a rules pass for spelling, agreement and punctuation, a compact AI model on your own device that catches what rigid rules miss, and an optional deep check for a second, deeper opinion. Nothing is uploaded when you use the free check. This page explains how each layer works, what the checker leaves out, and where your text goes in each mode.",
+  "heroText": "Grammar Checker AI checks every text you paste right in your browser. Nothing is uploaded when you use the free check. This page explains how the check works, what it flags, what it leaves out, and where your text goes in each mode.",
   "ctas": [
     {
       "label": "Run a free grammar check",
@@ -79,7 +79,7 @@
     {
       "id": "how-it-works",
       "title": "Three layers: rules, on-device AI, Deep Check",
-      "body": "The check runs three layers over your text, each covering what the one before it misses.",
+      "body": "Each layer covers what the one before it misses.",
       "items": [
         {
           "title": "Rules pass",

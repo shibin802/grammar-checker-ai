@@ -153,6 +153,7 @@ export default function MethodologyPage() {
         ) : null}
         {copy.faq && copy.faq.length ? (
           <div className="ss-container">
+            <div className="doc-column">
             <Section id="faq" title={t.faqTitle}>
               <dl className="faq-dl">
                 {copy.faq.map((entry) => (
@@ -163,6 +164,7 @@ export default function MethodologyPage() {
                 ))}
               </dl>
             </Section>
+            </div>
           </div>
         ) : null}
       </main>
