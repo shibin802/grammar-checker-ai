@@ -158,6 +158,9 @@ a:hover{text-decoration-color:var(--accent)}
 .hero-cta{margin:22px 0 0}
 .hero-cta .ss-primary{padding:13px 26px;font-size:1.06rem}
 .split-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px;align-items:start}
+/* Contact page's two reading columns: .split-even asks for equal columns — the
+   5fr fallback column ran its prose at ~38 characters a line (QA A20). */
+.split-even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .split-aside{min-width:0}
 .aside-figure{position:sticky;top:24px}
 .method-index{position:sticky;top:24px;background:var(--surface-alt);border-radius:var(--radius);padding:18px 20px;font-size:.95rem}
@@ -186,11 +189,18 @@ a:hover{text-decoration-color:var(--accent)}
 .ss-table td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
 .ss-table-wrap{overflow-x:auto}
 .table-date{font-size:.85rem;color:var(--text-muted);margin:8px 0 0}
-.item-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+/* Reading measure (QA A20): 260px tracks gave 4 columns of ~26 characters a line
+   at 1440px. A 460px minimum keeps the grid to two ~556px cards on the full
+   container (~65 characters a line), one card inside a split main or a
+   .doc-column, and one card in the kit's ~800px long-read main column, where a
+   420px minimum still made two ~392px columns on /methodology ("Honest limits");
+   the 68ch cap on the body keeps a wide single-column card's lines inside the
+   45–90 measure. */
+.item-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
 .item-list li{background:var(--surface-alt);border-radius:var(--radius);padding:20px}
 .item-list li:last-child:nth-child(odd){grid-column:1/-1}
 .item-list h3{font-size:1.05rem;margin:0}
-.item-list p{margin:4px 0 0;color:var(--text-muted)}
+.item-list p{margin:4px 0 0;color:var(--text-muted);max-width:68ch}
 .faq-dl{margin:14px 0 0;display:grid;gap:14px}
 .faq-dl dt{font-family:var(--font-serif);font-weight:600;font-size:1.05rem}
 .faq-dl dd{margin:6px 0 0;color:var(--text-muted);max-width:68ch}
