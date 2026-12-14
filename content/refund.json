@@ -43,6 +43,15 @@
       "id": "what-a-refund-covers",
       "title": "What a refund covers",
       "body": "Any charge can be refunded in full within 14 days of the payment, no questions asked. After 14 days, a charge for a month in which none of that month's deep checks were used can also be refunded in full.",
+      "table": {
+        "caption": "Refunds and cancellations at a glance",
+        "columns": ["Situation", "What happens"],
+        "rows": [
+          { "cells": ["Any charge, within 14 days of the payment", "Refunded in full, no questions asked"] },
+          { "cells": ["After 14 days, a month with none of its deep checks used", "Refunded in full"] },
+          { "cells": ["Cancelling a monthly plan", "Stops all future charges; the plan stays active until the end of the period already paid for"] }
+        ]
+      },
       "items": [
         {
           "title": "Where the money goes",

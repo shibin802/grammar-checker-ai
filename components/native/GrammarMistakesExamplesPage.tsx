@@ -74,6 +74,7 @@ export default function GrammarMistakesExamplesPage() {
         </div>
         {copy.faq && copy.faq.length ? (
           <div className="ss-container">
+            <div className="doc-column">
             <Section id="faq" title={t.faqTitle}>
               <dl className="faq-dl">
                 {copy.faq.map((entry) => (
@@ -84,6 +85,7 @@ export default function GrammarMistakesExamplesPage() {
                 ))}
               </dl>
             </Section>
+            </div>
           </div>
         ) : null}
       </main>
