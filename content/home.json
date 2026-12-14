@@ -94,7 +94,7 @@
     },
     {
       "question": "What exactly is a deep check?",
-      "answer": "A second, stronger pass done by a cloud AI model. It looks at whole sentences in context, can rewrite awkward ones, and explains each fix. It is sold on the paid plans; the free browser check never sends your text anywhere."
+      "answer": "A second, stronger pass done by a cloud AI model. It looks at whole sentences in context, can rewrite awkward ones, and explains each fix. It is sold on the paid plans; the free browser check never sends your text anywhere. See [how grammar checker ai works](/methodology/) for the full pipeline."
     },
     {
       "question": "Why does the free check stop at 2,000 characters?",
