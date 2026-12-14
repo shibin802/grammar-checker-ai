@@ -116,7 +116,7 @@ a:hover{text-decoration-color:var(--accent)}
 .output-counts{margin:10px 0 0;font-size:.9rem;color:var(--text-muted)}
 
 /* — sections below the tool — */
-.section-prose{max-width:var(--ss-measure);margin:0}
+.section-prose{max-width:68ch;margin:0}
 .steps-list{list-style:none;counter-reset:ss-step;margin:18px 0 0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .steps-list li{counter-increment:ss-step;background:var(--surface-alt);border-radius:var(--radius);padding:20px}
 .steps-list li::before{content:counter(ss-step) ".";font-weight:700;color:var(--text)}
@@ -137,6 +137,8 @@ a:hover{text-decoration-color:var(--accent)}
 /* — the two ink bands: the tool's stage and the closing — */
 .hero-band{background:var(--ink-band);color:var(--ink-band-text)}
 .hero-band .ss-hero-lead{color:#CFD6D0}
+/* reading measure: 80ch of the lead's larger type runs past 90 characters a line, so cap the prose in the hero intro and the hero lead at the same smaller measure (QA A1) */
+.ss-hero-intro > p{max-inline-size:68ch}
 .closing-band{background:var(--ink-band);color:var(--ink-band-text);border-radius:var(--radius);padding:clamp(30px,4.5vw,48px) clamp(20px,4vw,40px)}
 .closing-inner{max-width:640px;margin:0 auto;text-align:center}
 .closing-inner h2{margin:0 0 10px;color:var(--ink-band-text)}
@@ -147,7 +149,10 @@ a:hover{text-decoration-color:var(--accent)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
 /* — inner pages: about, contact, pricing, methodology — */
-.page-hero{padding:56px 0 var(--ss-section)}
+.page-hero{padding:56px 0 0}
+/* one vertical rhythm (QA A7): the block before a section — the page hero's or the previous section's
+   padding-block-end, a band — already provides one token of room, so every later section opens with none */
+:where(.ss-section):not(.ss-band):not(:first-child){padding-block-start:0}
 .page-hero h1{font-size:clamp(2.1rem,4.2vw,3rem);max-width:24ch}
 .page-lede{margin:16px 0 0;font-size:1.15rem;color:var(--text-muted);max-width:56ch}
 .hero-cta{margin:22px 0 0}
