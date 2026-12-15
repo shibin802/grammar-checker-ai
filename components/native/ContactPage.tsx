@@ -38,7 +38,10 @@ export default function ContactPage() {
         {whatToWrite ? (
           <Section id={whatToWrite.id} title={whatToWrite.title}>
             <p>{mdLinks(whatToWrite.body)}</p>
-            <ul className="contact-list">
+            {/* Same card grid as every long item list (QA A21): the reading
+                measure is one column here, but each item is its own card with
+                a bold lead and a muted body, not a wall of bold-lead lines. */}
+            <ul className="item-list">
               {(whatToWrite.items ?? []).map((item) => (
                 <li key={item.title}>
                   <h3>{item.title}</h3>
