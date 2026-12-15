@@ -7,6 +7,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { applyFixes, checkText, type GrammarIssue } from "@/lib/grammar-engine";
 import { formatMessage, type UiStringKey, type UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 const FREE_LIMIT = 2000;
 
@@ -113,6 +114,8 @@ export default function GrammarCheckTool({ strings: t }: { strings: UiStrings })
     setDismissed((prev) => {
       const next = new Set(prev);
       if (next.has(id)) {
+        // The flag was off (the correction not applied); this press accepts it.
+        track("suggestion_accept", { issue_id: id });
         next.delete(id);
       } else {
         next.add(id);
@@ -294,7 +297,7 @@ export default function GrammarCheckTool({ strings: t }: { strings: UiStrings })
           <div className="result">
             <div className="result-head">
               <h2 className="tool-heading">{t.correctedTitle}</h2>
-              <button type="button" className="ss-secondary result-copy" onClick={() => void copy()}>
+              <button type="button" className="ss-secondary result-copy" data-shipsite-export="corrected-text" onClick={() => void copy()}>
                 {copyNote === "copied" ? t.copied : copyNote === "failed" ? t.copyFailed : t.copyCorrected}
               </button>
             </div>

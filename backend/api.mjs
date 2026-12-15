@@ -267,6 +267,7 @@ async function handleAuth(request, env, path) {
       return json({ error: "oauth_failed" }, 400);
     }
     const info = await userInfoResponse.json();
+    const existing = await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(info.email).first();
     await env.DB
       .prepare(
         "INSERT INTO users (id, email, name, google_sub) VALUES (?, ?, ?, ?) ON CONFLICT (email) DO UPDATE SET name = excluded.name, google_sub = excluded.google_sub"
@@ -274,6 +275,14 @@ async function handleAuth(request, env, path) {
       .bind(info.sub, info.email, info.name ?? null, info.sub)
       .run();
     const user = await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(info.email).first();
+    // A first sign-in creates the account; a returning one does not. Analytics
+    // must never break the redirect, so a storage problem is swallowed inside
+    // recordEvent.
+    if (!existing) {
+      await recordEvent(env, "account_created", "/api/auth/google/callback", {
+        source: authSource(request),
+      });
+    }
     const token = await setSession(env, user.id);
     const response = redirect("/", 302);
     response.headers.set("Set-Cookie", sessionCookie(token));
@@ -307,6 +316,7 @@ async function handleAuth(request, env, path) {
 // record and purged after seven days.
 async function handleDeepCheck(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const startedAt = Date.now();
   const user = await userForSession(env, request);
   if (!user) return json({ error: "unauthorized" }, 401);
   if (user.tier === "free") {
@@ -385,6 +395,12 @@ async function handleDeepCheck(request, env) {
       .run();
     await env.DB.prepare("DELETE FROM deep_check_requests WHERE created_at < strftime('%s','now','-7 days')").run();
   }
+  // The deep check happened: the Worker records it at the moment it finished.
+  await recordEvent(env, "deep_check", requestPath(request), {
+    char_count: text.length,
+    duration_ms: Date.now() - startedAt,
+    plan_id: plan.id,
+  });
   return json({
     corrections,
     revised_text: revised,
@@ -476,7 +492,10 @@ async function handlePay(request, env, path) {
     if (!user) return redirect("/api/auth/google/start");
     const tier = new URL(request.url).searchParams.get("plan") ?? "";
     const plan = await planFor(env, tier);
-    if (!plan || plan.price_usd <= 0) return json({ error: "unknown_plan" }, 404);
+    if (!plan || plan.price_usd <= 0) {
+      recordEvent(env, "checkout_error", requestPath(request), { reason: "invalid_plan" });
+      return json({ error: "unknown_plan" }, 404);
+    }
     if (!waffoReady(env)) {
       return json({ error: "payment_not_connected" }, 503);
     }
@@ -488,7 +507,10 @@ async function handlePay(request, env, path) {
     try {
       const client = waffoClient(env);
       const product = productForPlan(await productsForStore(client, env), plan);
-      if (!product) return json({ error: "payment_not_configured" }, 503);
+      if (!product) {
+        recordEvent(env, "checkout_error", requestPath(request), { reason: "other" });
+        return json({ error: "payment_not_configured" }, 503);
+      }
       session = await client.checkout.authenticated.create({
         productId: product.id,
         currency: "USD",
@@ -505,6 +527,7 @@ async function handlePay(request, env, path) {
       });
     } catch (error) {
       console.error(`api-error:/api/pay/checkout: ${error?.message ?? error}`);
+      recordEvent(env, "checkout_error", requestPath(request), { reason: "timeout_or_network" });
       return json({ error: "checkout_failed" }, 502);
     }
     await env.DB
@@ -513,6 +536,13 @@ async function handlePay(request, env, path) {
       )
       .bind(orderId, user.id, plan.id, plan.price_usd, plan.billing_period, session.sessionId)
       .run();
+    recordEvent(env, "checkout_started", requestPath(request), {
+      plan_id: plan.id,
+      offer_id: product?.id ?? null,
+      order_id: orderId,
+      provider: "waffo",
+      ...(paymentMode(env) === "test" ? { test: true } : {}),
+    });
     // The browser goes to Waffo's hosted checkout; a script gets the URL.
     if (wantsHtml(request)) return redirect(session.checkoutUrl, 302);
     return json({ checkout_url: session.checkoutUrl, order_id: orderId });
@@ -596,13 +626,13 @@ async function applyWebhookEvent(env, event) {
   const sessionId = String(data.sessionId ?? "");
   let order = null;
   if (externalId) {
-    order = await env.DB.prepare("SELECT id, user_id, tier, status FROM pay_orders WHERE id = ?").bind(externalId).first();
+    order = await env.DB.prepare("SELECT id, user_id, tier, amount_usd, billing_period, status FROM pay_orders WHERE id = ?").bind(externalId).first();
   }
   if (!order && sessionId) {
-    order = await env.DB.prepare("SELECT id, user_id, tier, status FROM pay_orders WHERE provider_ref = ?").bind(sessionId).first();
+    order = await env.DB.prepare("SELECT id, user_id, tier, amount_usd, billing_period, status FROM pay_orders WHERE provider_ref = ?").bind(sessionId).first();
   }
   if (!order && data.orderId) {
-    order = await env.DB.prepare("SELECT id, user_id, tier, status FROM pay_orders WHERE provider_ref = ?").bind(String(data.orderId)).first();
+    order = await env.DB.prepare("SELECT id, user_id, tier, amount_usd, billing_period, status FROM pay_orders WHERE provider_ref = ?").bind(String(data.orderId)).first();
   }
   if (!order) return;
 
@@ -622,6 +652,21 @@ async function applyWebhookEvent(env, event) {
       .run();
     if (order.status !== "paid") {
       await env.DB.prepare("UPDATE users SET tier = ? WHERE id = ?").bind(order.tier, order.user_id).run();
+      // The selling funnel's two Worker-written events, at the two moments
+      // they happen: the checkout's first transition into paid, and the
+      // purchase the owner's revenue count reads (test mode is flagged).
+      const testProps = paymentMode(env) === "test" ? { test: true } : {};
+      recordEvent(env, "checkout_completed", "/api/pay/webhook", {
+        plan: order.tier,
+        amount_usd: order.amount_usd,
+        ...testProps,
+      });
+      recordEvent(env, "purchase", "/api/pay/webhook", {
+        plan_id: order.tier,
+        billing_period: order.billing_period,
+        amount_usd: order.amount_usd,
+        ...testProps,
+      });
     }
   } else if (refunded && order.status === "paid") {
     await env.DB.prepare("UPDATE pay_orders SET status = 'refunded' WHERE id = ?").bind(order.id).run();
@@ -632,7 +677,50 @@ async function applyWebhookEvent(env, event) {
     if ((stillPaid?.n ?? 0) === 0) {
       await env.DB.prepare("UPDATE users SET tier = 'free' WHERE id = ?").bind(order.user_id).run();
     }
+    recordEvent(env, "refund", "/api/pay/webhook", {
+      plan_id: order.tier,
+      amount_usd: order.amount_usd,
+      ...(paymentMode(env) === "test" ? { test: true } : {}),
+    });
   }
+}
+
+// The measurement contract's ids are text: browser events get "evt_", events
+// the Worker writes itself (payments, sign-in) get "evs_", both + 16 lowercase
+// hex characters. The browser may only report the funnel's own events: the
+// four payment events belong to the Worker, so the route refuses them and
+// stores nothing.
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+const WORKER_ONLY_EVENT_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+
+function eventId(prefix) {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return prefix + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// One insert at the moment the event happens. A storage problem is logged and
+// swallowed: analytics must never break the route or the purchase it reports
+// from.
+async function recordEvent(env, name, path, props, prefix = "evs_", probe = 0) {
+  if (!env.DB) return;
+  try {
+    await env.DB
+      .prepare("INSERT INTO shipsite_events (id, name, path, sid, props, probe, occurred_at) VALUES (?, ?, ?, '', ?, ?, datetime('now'))")
+      .bind(eventId(prefix), name, path, JSON.stringify(props ?? {}), probe)
+      .run();
+  } catch (error) {
+    console.error(`api-error:event:${name}: ${error?.message ?? error}`);
+  }
+}
+
+function requestPath(request) {
+  try { return new URL(request.url).pathname; } catch { return ""; }
+}
+
+// Where the sign-in was started from, for account_created's source prop.
+function authSource(request) {
+  const source = cookieValue(request, "gcai_oauth_source");
+  return source === "deep_check_cta" || source === "pricing" ? source : "other";
 }
 
 // POST /api/_site/events: the funnel the owner measures — page_view,
@@ -647,16 +735,20 @@ async function handleSiteEvent(request, env) {
   } catch {
     return json({ ok: false, error: "invalid_json" }, 400);
   }
-  const name = String(body?.name ?? "").trim().slice(0, 64);
-  if (!name) return json({ ok: false, error: "invalid_event" }, 400);
+  const name = String(body?.name ?? "").trim();
+  if (!EVENT_NAME_RE.test(name)) return json({ ok: false, error: "invalid_event" }, 400);
+  // Only the Worker's own code writes the selling funnel's payment events,
+  // straight into shipsite_events with an evs_ id: a browser can send
+  // anything, and a payment the page reported is no payment.
+  if (WORKER_ONLY_EVENT_NAMES.has(name)) return json({ ok: false, error: "worker_only_event" }, 400);
   const eventPath = String(body?.path ?? "").slice(0, 512);
   const sid = String(body?.sid ?? "").slice(0, 64);
   const props = body?.props && typeof body.props === "object" ? body.props : {};
   const probe = props.probe || body?.probe ? 1 : 0;
   try {
     await env.DB
-      .prepare("INSERT INTO shipsite_events (name, path, sid, props, probe, occurred_at) VALUES (?, ?, ?, ?, ?, datetime('now'))")
-      .bind(name, eventPath, sid, JSON.stringify(props), probe)
+      .prepare("INSERT INTO shipsite_events (id, name, path, sid, props, probe, occurred_at) VALUES (?, ?, ?, ?, ?, ?, datetime('now'))")
+      .bind(eventId("evt_"), name, eventPath, sid, JSON.stringify(props), probe)
       .run();
   } catch (error) {
     // Analytics must never break the tool page: a storage problem (a missing
