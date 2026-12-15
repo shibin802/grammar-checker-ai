@@ -10,7 +10,7 @@
       "path": "/",
       "contentKey": "home",
       "title": "Grammar Checker AI – Free Online Grammar Check, No Sign-Up",
-      "description": "Free online grammar checker that flags spelling, grammar and punctuation mistakes and gives a fix for each. No sign up, nothing uploaded, copy the corrected text straight away.",
+      "description": "Free online grammar checker that flags spelling, grammar and punctuation mistakes with a fix for each. No sign-up, nothing uploaded; copy the fixed text.",
       "index": true,
       "canonical": "/",
       "navLabel": "Grammar Checker",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:4ae59d75e3f3021af0750db46c360ccc4a1a080b4087675a4dea15ae8c28a166",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-15"
     },
     {
       "path": "/pricing/",
@@ -71,7 +71,7 @@
       "copyContractRef": "copy:190de540631d23d0402cb909d1621053478910daf262402c310f8950af7d4b49",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-15"
     },
     {
       "path": "/methodology/",
