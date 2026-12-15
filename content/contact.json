@@ -1,44 +1,43 @@
 {
   "title": "Contact Grammar Checker AI",
-  "description": "Write to Grammar Checker AI about a wrong result, a missing feature, a billing question or your data. What to include and when to expect a reply.",
+  "description": "Message the owner of Grammar Checker AI through the contact form. Tell us about a wrong result, a missing feature, a billing question or a privacy request.",
   "h1": "Contact Grammar Checker AI",
-  "heroText": "Use the message form below to reach the site's owner. Every message is read by a person; you will normally get a reply within a few days.",
+  "heroText": "Write through the form below and the owner reads every message. Tell us what you were checking and what went wrong, and include as much detail as you can.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-to-write",
+      "id": "what-to-write-about",
       "title": "What to write about",
-      "body": "Whatever the message is about, include what happened and what you expected, so it can be acted on without a round of questions.",
+      "body": "Messages are read by the person who runs the site, usually answered within a few days.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Paste the text you checked, the suggestion you got, and the correction you expected instead."
+          "body": "Include the exact text you pasted and the result you expected. That is the fastest way to get a checked answer, because the same text can be re-run."
         },
         {
           "title": "A missing feature",
-          "body": "Describe the job you were trying to finish, not just the control you wanted; it decides whether the feature belongs in the tool."
+          "body": "Say what you tried to do and what you expected instead. Feature requests shape what gets built next."
         },
         {
-          "title": "A paid plan or billing question",
-          "body": "Say which plan you are on and what happened: a charge you did not expect, a cancelled renewal, an allowance question. Refund requests are covered on the [refund policy page](/refund-policy/)."
+          "title": "A billing or refund question",
+          "body": "Include the plan you bought and roughly when you paid. Refund terms live on the [refund policy page](/refund-policy/); a question about them is still welcome here."
         },
         {
-          "title": "Privacy or deletion",
-          "body": "State what you want deleted and what it relates to. What the tool stores and sends is explained in the [privacy policy](/privacy/)."
+          "title": "A privacy request",
+          "body": "Ask about or request deletion of anything connected to a message you sent, and mention which message it was."
         }
       ]
     },
     {
-      "id": "cannot-help",
+      "id": "what-we-cannot-help-with",
       "title": "What the site cannot help with",
-      "body": "Grammar Checker AI is a checking tool, not a writing service. It cannot proofread or rewrite your document for you by email, and it cannot help with disputes about other companies' products or accounts. For those, use the tool itself or the company in question."
+      "body": "The owner cannot edit or proofread your document by hand — that is what the checker is for. Support covers this site's own tool and plans only: problems with a browser extension or a checker from another company are outside what can be fixed here."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact Grammar Checker AI",
-    "url": "https://site.example/contact/",
+    "@type": "Article",
+    "headline": "Contact Grammar Checker AI",
     "publisher": {
       "@type": "Organization",
       "name": "Grammar Checker AI"

@@ -1,41 +1,40 @@
 {
   "title": "Terms of Service – Grammar Checker AI",
-  "description": "The terms for using Grammar Checker AI: what the tool is, what you may do with it, and the limits of the service.",
+  "description": "The terms of using Grammar Checker AI: what the service provides, your responsibilities, paid plans and billing, and limits of liability.",
   "h1": "Terms of service",
-  "heroText": "By using Grammar Checker AI you agree to these terms. They cover what the tool is, what you may do with it, and what it does not promise.",
+  "heroText": "These terms cover your use of Grammar Checker AI. By using the site you agree to them.",
   "ctas": [],
   "sections": [
     {
-      "id": "service",
-      "title": "What the service is",
-      "body": "Grammar Checker AI checks English text you paste for spelling, grammar and punctuation errors and returns suggestions plus a corrected full text. Suggestions are exactly that: you review and decide. The tool is provided as is, without a guarantee that every error is found or every suggestion is right."
-    },
-    {
-      "id": "your-content",
-      "title": "Your text",
-      "body": "You keep all rights to the text you check. You confirm you have the right to use it with the tool. In the free check your text stays on your device; a deep check sends it to the server as described in the [privacy policy](/privacy/)."
+      "id": "the-service",
+      "title": "The service",
+      "body": "Grammar Checker AI checks pasted English text and flags spelling, grammar and punctuation errors with replacement suggestions. The free check runs on your own device; the deep check on paid plans uses a stronger cloud model. Suggestions are automated and can be wrong: you stay responsible for the text you publish or send."
     },
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Use the tool for texts you legitimately hold, not to infringe anyone's rights, and do not attempt to disrupt the service or circumvent its payment or allowance rules."
+      "body": "Use the site for normal writing work. Do not submit content that is unlawful, do not attempt to disrupt or overload the service, and do not resell access to the paid checks as your own product."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights and the site's",
+      "body": "You keep all rights to the text you paste; the site claims no ownership of it and does not store your drafts. The site itself, its name and its code remain the property of its owner."
+    },
+    {
+      "id": "billing-and-plans",
+      "title": "Paid plans and billing",
+      "body": "Paid plans and their prices are listed on the [pricing page](/pricing/). Purchases are billed through a payment provider, and cancellation and refund terms are set out on the [refund policy page](/refund-policy/)."
     },
     {
       "id": "liability",
-      "title": "Liability",
-      "body": "The tool is a proofreading aid, not a professional editing or legal service. You are responsible for the text you publish or submit after using it, and the site is not liable for losses that follow from a missed error or an accepted suggestion."
-    },
-    {
-      "id": "changes",
-      "title": "Changes",
-      "body": "These terms may be updated; the current version is always on this page. Questions go through the [contact page](/contact/)."
+      "title": "Limits",
+      "body": "The service is provided as is, without a guarantee that every error will be caught or that every suggestion is correct. To the extent the law allows, the owner is not liable for losses that follow from relying on automated suggestions."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of service",
-    "url": "https://site.example/terms/",
+    "@type": "Article",
+    "headline": "Terms of Service – Grammar Checker AI",
     "publisher": {
       "@type": "Organization",
       "name": "Grammar Checker AI"

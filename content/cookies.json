@@ -1,25 +1,33 @@
 {
-  "title": "Cookie Policy — Grammar Checker AI",
-  "description": "Cookie Policy for Grammar Checker AI: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Grammar Checker AI. Practices change only after this page is updated.",
+  "title": "Cookie Policy – Grammar Checker AI",
+  "description": "Grammar Checker AI uses as few cookies as possible: what the site and its payment provider set, and how to control them in your browser.",
+  "h1": "Cookie policy",
+  "heroText": "This page lists the cookies Grammar Checker AI can set and how to control them.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "what-we-set",
+      "title": "What the site sets",
+      "body": "The site keeps cookies to the minimum it needs to work. There are no advertising cookies, and the free tool needs no cookie at all to run a check."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "checkout-cookies",
+      "title": "During checkout",
+      "body": "When you buy a plan, the payment provider sets its own cookies to run the checkout securely. Those cookies are covered by the provider's own policy, and the site cannot read them."
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "Every browser lets you block or delete cookies in its settings. Blocking the site's session cookie does not stop the free check from working, because that check runs on your device and needs no cookie at all."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-11"
+    "@type": "Article",
+    "headline": "Cookie Policy – Grammar Checker AI",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Grammar Checker AI"
+    }
   }
 }

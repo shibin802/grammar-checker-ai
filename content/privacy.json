@@ -1,46 +1,30 @@
 {
   "title": "Privacy Policy – Grammar Checker AI",
-  "description": "How Grammar Checker AI handles your text: the free check stays on your device, the paid deep check sends your input to the server, and no account is needed for the free check.",
+  "description": "How Grammar Checker AI handles your text and data: the free check runs on your device, and only a paid deep check sends your input to the server.",
   "h1": "Privacy policy",
-  "heroText": "This policy states what the tool collects, where your text goes, and what you can ask for. The short version: the free check runs on your device and uploads nothing.",
+  "heroText": "This policy explains what happens to your text and your data on Grammar Checker AI, in plain terms.",
   "ctas": [],
   "sections": [
     {
-      "id": "free-check",
-      "title": "The free check",
-      "body": "The free grammar check runs entirely in your browser on your own device. The text you paste is processed locally and never uploaded, and closing the tab leaves nothing on any server."
+      "id": "your-text",
+      "title": "Your text",
+      "body": "The free check runs entirely on your device, and the text you paste is never uploaded or stored anywhere. When you run a deep check on a paid plan, the text you submit is sent to the site's server, processed to produce your result, and used for that request only."
     },
     {
-      "id": "deep-check",
-      "title": "The deep check",
-      "body": "A deep check cannot run on your device: your text is sent to the site's server, where the cloud model produces the result. It is used to produce your result and is not sold or shared with third parties for advertising."
+      "id": "what-is-collected",
+      "title": "What else is collected",
+      "body": "The free tool needs no account and collects no personal details to run. Messages you send through the [contact page](/contact/) reach the owner and are kept only as long as needed to handle them. Payments are handled by a payment provider: it processes your payment details under its own privacy policy, and the site never sees your card number."
     },
     {
-      "id": "accounts",
-      "title": "Accounts and payments",
-      "body": "The free check needs no account, so no account data exists unless you buy a plan. If you do, the payment processor handles your payment details; the site does not store card numbers."
-    },
-    {
-      "id": "your-requests",
-      "title": "Your choices and requests",
-      "body": "To ask about or have data removed, write through the [contact page](/contact/) with what the request relates to. Browser storage the tool uses for preferences can also be cleared from your browser at any time; details are on the [cookie policy page](/cookies/)."
-    },
-    {
-      "id": "changes",
-      "title": "Changes to this policy",
-      "body": "If the way text is handled changes, this page is updated before the change takes effect."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "choices",
+      "title": "Your choices",
+      "body": "You can use the free check without giving any information at all. If you want a message or its content removed, send a request through the contact form and say which message it was."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy policy",
-    "url": "https://site.example/privacy/",
+    "@type": "Article",
+    "headline": "Privacy Policy – Grammar Checker AI",
     "publisher": {
       "@type": "Organization",
       "name": "Grammar Checker AI"

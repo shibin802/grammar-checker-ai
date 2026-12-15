@@ -6,18 +6,13 @@
     "/images/typing-hands-laptop.png",
     "/images/vision-manifest.json",
     "/images/writer-desk-notes.png",
-    "/images/entities/tier-free.svg",
-    "/images/entities/tier-pro-intro.svg",
-    "/images/entities/tier-pro.svg",
-    "/images/entities/tier-studio.svg",
-    "/images/entities/cmp-browser.svg",
-    "/images/entities/cmp-deep.svg",
-    "/images/entities/cmp-length.svg",
-    "/images/entities/cmp-priority.svg",
-    "/images/entities/cmp-price.svg",
-    "/images/entities/cat-spelling.svg",
-    "/images/entities/cat-grammar.svg",
-    "/images/entities/cat-punctuation.svg"
+    "/images/entities/spelling.svg",
+    "/images/entities/grammar.svg",
+    "/images/entities/punctuation.svg",
+    "/images/entities/price.svg",
+    "/images/entities/cloud-generations.svg",
+    "/images/entities/where-the-result-is-made.svg",
+    "/images/entities/uses-expire.svg"
   ],
   "missing": []
 }

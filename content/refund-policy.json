@@ -1,31 +1,30 @@
 {
   "title": "Refund Policy – Grammar Checker AI",
-  "description": "How cancellations and refund requests work for paid Grammar Checker AI plans.",
+  "description": "How to request a refund or cancel a plan on Grammar Checker AI: what to include in your message and how requests are handled.",
   "h1": "Refund policy",
-  "heroText": "You can cancel a paid plan at any time, and refund requests are handled personally through the contact form.",
+  "heroText": "Requests are handled by the owner through the contact form, and every request gets a personal answer.",
   "ctas": [],
   "sections": [
     {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Send a message through the [contact page](/contact/) with the plan you bought, the date you paid and the reason. A refund request is not a support ticket queue: the owner reads it and replies directly, and approved refunds go back through the payment provider you paid with."
+    },
+    {
       "id": "cancelling",
-      "title": "Cancelling",
-      "body": "You can cancel a subscription whenever you like. Cancelling stops the next renewal; you keep access to your plan's allowance until the end of the period you have already paid for."
+      "title": "Cancelling a subscription",
+      "body": "You can ask to cancel at any time through the same contact form. Cancelling stops future charges; the plan stays active until the end of the period you have already paid for."
     },
     {
-      "id": "refunds",
-      "title": "Refund requests",
-      "body": "If a payment went wrong, a plan does not work as expected, or an allowance was not delivered, write through the [contact page](/contact/) with the plan, the date of the charge and what happened. Each request is reviewed individually on its facts, and you get a clear answer either way."
-    },
-    {
-      "id": "not-covered",
-      "title": "What refunds do not cover",
-      "body": "A used monthly allowance is not refundable after the fact, and a change of mind long after the billing date cannot be undone. Asking early makes every difference."
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "The plan name, the payment date and what went wrong. If a check failed to work as described, say what you pasted and what you expected: a billing error is fixed faster when the purchase details are in the first message."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refund policy",
-    "url": "https://site.example/refund-policy/",
+    "@type": "Article",
+    "headline": "Refund Policy – Grammar Checker AI",
     "publisher": {
       "@type": "Organization",
       "name": "Grammar Checker AI"
