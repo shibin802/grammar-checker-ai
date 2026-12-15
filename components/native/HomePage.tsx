@@ -20,10 +20,19 @@ type HomeSection = {
   items?: SectionStep[];
   image?: SectionImage;
   table?: SectionTable;
+  ctas?: HomeCta[];
 };
-type SectionTable = { caption?: string; columns: string[]; rows: string[][] };
+type SectionTable = { caption?: string; columns: string[]; rows: (string[] | { cells: string[] })[] };
 type HomeFaq = { question: string; answer: string };
-type HomeContent = { h1: string; heroText: string; lastUpdated?: string; sections: HomeSection[]; faq?: HomeFaq[] };
+type HomeCta = { label: string; href: string; primary?: boolean };
+type HomeContent = {
+  h1: string;
+  heroText: string;
+  lastUpdated?: string;
+  ctas?: HomeCta[];
+  sections: HomeSection[];
+  faq?: HomeFaq[];
+};
 
 const content = homeContent as unknown as HomeContent;
 
@@ -107,13 +116,16 @@ function SectionTableBlock({ table }: { table: SectionTable }) {
             </tr>
           </thead>
           <tbody>
-            {table.rows.map((row, index) => (
-              <tr key={index}>
-                {row.map((cell, cellIndex) => (
-                  <td key={cellIndex}>{cell}</td>
-                ))}
-              </tr>
-            ))}
+            {table.rows.map((row, index) => {
+              const cells = Array.isArray(row) ? row : row.cells;
+              return (
+                <tr key={index}>
+                  {cells.map((cell, cellIndex) => (
+                    <td key={cellIndex}>{cell}</td>
+                  ))}
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
@@ -171,6 +183,11 @@ function renderSection(section: HomeSection, t: UiStrings): ReactNode {
 
 export default function HomePage() {
   const t = uiStringsFor(siteConfig.language);
+  // The approved closing copy: the last section is the end-of-page action, so
+  // it renders as the ink band, not as another prose section above it.
+  const closing = content.sections.find((section) => section.id === "closing");
+  const primaryCta = content.ctas?.find((cta) => cta.primary) ?? closing?.ctas?.[0] ?? { label: t.closingAction, href: "#check" };
+  const secondaryCta = content.ctas?.find((cta) => !cta.primary && cta.href !== primaryCta.href);
   return (
     <>
       <SiteHeader config={siteConfig} />
@@ -178,7 +195,9 @@ export default function HomePage() {
         <HeroTool id="check" className="hero-band" title={content.h1} lead={content.heroText}>
           <GrammarCheckTool strings={t} />
         </HeroTool>
-        {content.sections.map((section) => renderSection(section, t))}
+        {content.sections
+          .filter((section) => section.id !== "closing")
+          .map((section) => renderSection(section, t))}
         {content.faq && content.faq.length > 0 ? (
           <Section id="faq" title={t.faqTitle}>
             <div className="ss-faq">
@@ -193,11 +212,18 @@ export default function HomePage() {
         ) : null}
         <section className="closing-band" id="closing">
           <div className="closing-inner">
-            <h2>{t.closingTitle}</h2>
-            <p>{t.closingLine}</p>
-            <a className="ss-primary closing-action" href="#check">
-              {t.closingAction}
-            </a>
+            <h2>{closing?.title ?? t.closingTitle}</h2>
+            <p>{closing?.body ? mdLinks(closing.body) : t.closingLine}</p>
+            <div className="closing-actions">
+              <a className="ss-primary closing-action" href={primaryCta.href}>
+                {primaryCta.label}
+              </a>
+              {secondaryCta ? (
+                <a className="ss-secondary" href={secondaryCta.href}>
+                  {secondaryCta.label}
+                </a>
+              ) : null}
+            </div>
             <ResultsProof />
             {content.lastUpdated ? (
               <p className="closing-updated">

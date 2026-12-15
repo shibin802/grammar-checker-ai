@@ -1,128 +1,212 @@
 {
   "title": "Grammar Checker AI – Free Online Grammar Check, No Sign-Up",
-  "description": "Free online grammar checker that flags spelling, grammar and punctuation mistakes with a fix for each. No sign-up, nothing uploaded; copy the fixed text.",
-  "h1": "Free Grammar Checker AI",
-  "heroText": "Paste your text and see every spelling, grammar and punctuation mistake flagged on the spot, with a suggested fix for each. It runs right here in your browser — no sign up, nothing you paste leaves your device, and you copy the corrected text the moment you are happy with it.",
+  "description": "Free online grammar checker: paste your text, see spelling and grammar and punctuation mistakes flagged with suggested fixes, and copy the corrected text back. No sign-up.",
+  "h1": "Grammar Checker AI",
+  "heroText": "Paste your text and Grammar Checker AI flags spelling, grammar and punctuation mistakes on the spot, each with a suggested fix. The check runs free in your browser with no sign-up, and one click copies the corrected text back into your document.",
   "ctas": [
     {
       "label": "Check my text",
       "href": "/",
-      "primary": true
+      "primary": true,
+      "action": "link"
     },
     {
-      "label": "See plans",
+      "label": "See the plans",
       "href": "/pricing/",
-      "primary": false
+      "primary": false,
+      "action": "link"
     }
   ],
   "sections": [
     {
-      "0": "学",
-      "1": "生",
-      "2": "最",
-      "3": "常",
-      "4": "交",
-      "5": "上",
-      "6": "去",
-      "7": "的",
-      "8": "错",
-      "9": "误",
-      "10": "（",
-      "11": "论",
-      "12": "文",
-      "13": "场",
-      "14": "景",
-      "15": "）"
+      "id": "how-it-works",
+      "title": "How the check works",
+      "body": "You paste, the checker reads your text on your own device, and you leave with corrected text — four steps, under a minute for most passages.",
+      "steps": [
+        {
+          "title": "Paste your text",
+          "body": "Drop an email, essay draft or message into the box on this page. There is no upload step and nothing to install."
+        },
+        {
+          "title": "The check runs on your device",
+          "body": "A language model built into the page reads your text locally, so nothing leaves your browser while the free check works."
+        },
+        {
+          "title": "Review each suggestion",
+          "body": "Mistakes are flagged by category and position, and each flag comes with a replacement suggestion. Accept the ones you agree with and dismiss the rest."
+        },
+        {
+          "title": "Copy the corrected text",
+          "body": "Accepted fixes are applied in place, so the corrected full text is ready to copy straight back into your document."
+        }
+      ]
     },
     {
-      "0": "贴",
-      "1": "上",
-      "2": "你",
-      "3": "的",
-      "4": "一",
-      "5": "段",
-      "6": "，",
-      "7": "当",
-      "8": "场",
-      "9": "看",
-      "10": "到",
-      "11": "修",
-      "12": "改"
+      "id": "what-it-catches",
+      "title": "What the check covers",
+      "body": "Three categories of mistake, each shown where it happens in your text.",
+      "table": {
+        "caption": "Mistake categories and typical fixes",
+        "columns": [
+          "Category",
+          "What it flags",
+          "Example fix"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Spelling",
+              "Wrong or misspelled words",
+              "recieve → receive"
+            ]
+          },
+          {
+            "cells": [
+              "Grammar",
+              "Agreement, tense and word-form mistakes",
+              "We was late → We were late"
+            ]
+          },
+          {
+            "cells": [
+              "Punctuation",
+              "Missing or stray marks",
+              "Its fine → It's fine"
+            ]
+          }
+        ]
+      }
     },
     {
-      "0": "为",
-      "1": "什",
-      "2": "么",
-      "3": "这",
-      "4": "里",
-      "5": "免",
-      "6": "费",
-      "7": "且",
-      "8": "无",
-      "9": "需",
-      "10": "注",
-      "11": "册"
+      "id": "worked-example",
+      "title": "A quick before-and-after",
+      "body": "Here is the kind of passage people check before submitting, and what comes back.",
+      "steps": [
+        {
+          "title": "What you paste",
+          "body": "\"Me and my colleague has finished the report yesterday, and we think its ready for review.\""
+        },
+        {
+          "title": "What gets flagged",
+          "body": "Three issues: a subject pronoun fix (\"Me and my colleague\" → \"My colleague and I\"), a verb agreement fix (\"has finished\" → \"finished\"), and an apostrophe (\"its\" → \"it's\")."
+        },
+        {
+          "title": "What you copy",
+          "body": "\"My colleague and I finished the report yesterday, and we think it's ready for review.\" Every change is one you accepted, so nothing you wanted kept gets rewritten."
+        }
+      ]
     },
     {
-      "0": "查",
-      "1": "完",
-      "2": "之",
-      "3": "后",
-      "4": "：",
-      "5": "怎",
-      "6": "么",
-      "7": "自",
-      "8": "己",
-      "9": "改"
+      "id": "who-its-for",
+      "title": "Made for last-minute English",
+      "body": "Students and application writers use it as a grammar checker for essays: run the draft through once, accept the fixes, and submit with the spelling and grammar already cleaned up. It also fits the everyday jobs — emails, cover letters, forum posts — where a slip costs credibility.",
+      "items": [
+        {
+          "title": "Essays and applications",
+          "body": "Check a thesis, personal statement or assignment paragraph by paragraph, fixing flags as you read through the feedback."
+        },
+        {
+          "title": "Work email",
+          "body": "Paste a message before you send it and catch the agreement and apostrophe mistakes spellcheck alone misses."
+        },
+        {
+          "title": "Non-native writing",
+          "body": "If English is your second language, the flagged categories show which patterns trip you up, not just this sentence's fix."
+        }
+      ]
     },
     {
-      "0": "常",
-      "1": "见",
-      "2": "问",
-      "3": "题"
+      "id": "free-or-cloud",
+      "title": "Free check, paid cloud check",
+      "body": "The check on this page is free and runs on your device, with no usage count. Where you would rather have the result come back from the cloud instead of waiting on your machine, the paid plans sell cloud generations by month, year or one-time pack — see the pricing page for what each buys."
+    },
+    {
+      "id": "why-free",
+      "title": "Why the basic check stays free",
+      "body": "Paid writing suites charge subscriptions: Grammarly's Pro plan costs $12 a month ([Grammarly plans](https://www.grammarly.com/plans), read 6 Dec 2026), and LanguageTool sells premium as a subscription on top of its free plan ([LanguageTool premium](https://languagetool.org/premium), read 6 Dec 2026). This site can keep its on-device check free because the work happens on your machine — no sign-up, no account, no meter running.",
+      "items": [
+        {
+          "title": "No install",
+          "body": "Everything happens in this page. There is no extension to add and no app to download."
+        },
+        {
+          "title": "No sign-up",
+          "body": "Paste and check straight away. An account only comes with a paid plan, if you ever want one."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What it will not do",
+      "body": "Knowing the edges saves you a bad surprise on deadline day.",
+      "items": [
+        {
+          "title": "English only",
+          "body": "The checker reads English text. A paragraph in another language needs a different tool."
+        },
+        {
+          "title": "It flags, you decide",
+          "body": "A suggestion can be wrong for your sentence, especially around names, quotations or technical terms. Nothing is applied until you accept it, so read each flag before taking it."
+        },
+        {
+          "title": "Not a writing assistant",
+          "body": "This is a corrector, not an ai writing assistant: it fixes spelling and grammar rather than drafting paragraphs or reordering your argument."
+        },
+        {
+          "title": "Long documents take longer",
+          "body": "The check runs on your device, so a full thesis takes longer than an email. Checking section by section keeps it quick."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Check your text now",
+      "body": "Paste a passage above and take the corrected text back with you.",
+      "ctas": [
+        {
+          "label": "Check my text",
+          "href": "/",
+          "primary": true,
+          "action": "link"
+        }
+      ]
     }
   ],
-  "lastUpdated": "11 December 2026",
   "faq": [
     {
-      "question": "What languages does it check?",
-      "answer": "English only, in this version. The checker is tuned for the mistakes that matter in submitted English — essays, applications, résumés and work emails. Text you paste in other languages will not produce reliable suggestions."
+      "question": "Where does my text go?",
+      "answer": "Nowhere, during a free check: it runs inside your browser on your own device, and nothing is uploaded. A paid cloud generation is different — it sends the text you gave the tool to the site's server, processes it there, and returns the corrected result."
     },
     {
-      "question": "Is my text stored anywhere?",
-      "answer": "On the free check, no. The whole check runs in your browser and nothing is sent to a server or kept after the page closes. Only the paid deep check sends text to the site's server, because it runs a cloud model there."
+      "question": "What mistakes does the checker catch?",
+      "answer": "It flags spelling, grammar and punctuation errors by category and position, each with a replacement suggestion. You accept or dismiss each one, and the corrected full text is ready to copy when you are done."
     },
     {
-      "question": "What exactly is a deep check?",
-      "answer": "A second, stronger pass done by a cloud AI model. It looks at whole sentences in context, can rewrite awkward ones, and explains each fix. It is sold on the paid plans; the free browser check never sends your text anywhere. See [how grammar checker ai works](/methodology/) for the full pipeline."
+      "question": "Is this a tone rewriter?",
+      "answer": "No. It corrects spelling, grammar and punctuation; it does not rewrite your tone, change how formal you sound, or draft text for you. If a sentence's fix changes meaning, you will see the suggestion and can dismiss it."
     },
     {
-      "question": "Why does the free check stop at 2,000 characters?",
-      "answer": "The on-device engine checks a fixed-size window of text well; longer drafts are better served by a whole-document pass, which is what the paid plans' larger limit is for. The counter warns you before you paste past the limit."
+      "question": "Can I use it on an essay I have to submit?",
+      "answer": "Yes — that is the main job here. Paste the draft section by section, work through the suggestions, and copy the corrected text back into your document before submitting. The grammar mistakes guide covers eight error patterns the check catches most often."
     },
     {
-      "question": "Do I need an account to use the free check?",
-      "answer": "No. There is no sign-up, no email, and no daily count on the free check — paste, check, copy. An account only enters the picture when you buy a paid plan."
+      "question": "Do I need an account?",
+      "answer": "Not for the free check: paste and go, with no sign-up and no usage count. Accounts exist only for buyers of the paid cloud plans, and sign-in comes with the purchase."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebApplication",
+        "@type": "SoftwareApplication",
         "name": "Grammar Checker AI",
-        "dateModified": "2026-12-11",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Web browser",
-        "description": "Free online grammar checker that flags spelling, grammar and punctuation mistakes with suggested fixes. Free checks run in the browser with no sign-up; paid plans add an AI deep check.",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Any (browser)",
+        "description": "Free online grammar checker that flags spelling, grammar and punctuation mistakes with suggested fixes and returns corrected text.",
         "offers": {
           "@type": "Offer",
-          "price": "9.95",
+          "price": "0",
           "priceCurrency": "USD"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Grammar Checker AI"
         }
       },
       {
@@ -130,34 +214,42 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is my text stored anywhere?",
+            "name": "Where does my text go?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "On the free check, no. The whole check runs in your browser and nothing is sent to a server or kept after the page closes."
+              "text": "Nowhere, during a free check: it runs inside your browser on your own device, and nothing is uploaded. A paid cloud generation is different — it sends the text you gave the tool to the site's server, processes it there, and returns the corrected result."
             }
           },
           {
             "@type": "Question",
-            "name": "What exactly is a deep check?",
+            "name": "What mistakes does the checker catch?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A second, stronger pass done by a cloud AI model that reviews whole sentences in context and explains each fix. It is sold on the paid plans."
+              "text": "It flags spelling, grammar and punctuation errors by category and position, each with a replacement suggestion. You accept or dismiss each one, and the corrected full text is ready to copy when you are done."
             }
           },
           {
             "@type": "Question",
-            "name": "Why does the free check stop at 2,000 characters?",
+            "name": "Is this a tone rewriter?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The on-device engine checks a fixed-size window of text well; longer drafts are better served by a whole-document pass, which is what the paid plans' larger limit is for."
+              "text": "No. It corrects spelling, grammar and punctuation; it does not rewrite your tone, change how formal you sound, or draft text for you. If a sentence's fix changes meaning, you will see the suggestion and can dismiss it."
             }
           },
           {
             "@type": "Question",
-            "name": "Do I need an account to use the free check?",
+            "name": "Can I use it on an essay I have to submit?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. There is no sign-up, no email, and no daily count on the free check — paste, check, copy."
+              "text": "Yes — that is the main job here. Paste the draft section by section, work through the suggestions, and copy the corrected text back into your document before submitting. The grammar mistakes guide covers eight error patterns the check catches most often."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not for the free check: paste and go, with no sign-up and no usage count. Accounts exist only for buyers of the paid cloud plans, and sign-in comes with the purchase."
             }
           }
         ]

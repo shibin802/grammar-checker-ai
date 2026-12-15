@@ -1,226 +1,96 @@
 {
+  "path": "/methodology/",
+  "index": true,
+  "primary_keyword": "how grammar checkers work",
   "title": "How Grammar Checker AI Works – Rules, On-Device AI, Deep Check",
-  "description": "How the free grammar check works on your device, what it flags, what the deep check adds, and where your text goes in each case.",
+  "description": "Grammar Checker AI checks pasted English text in your browser, on your device, with nothing uploaded. See what it flags, how suggestions are made, and when the cloud deep check helps.",
   "h1": "How Grammar Checker AI works",
-  "heroText": "Grammar Checker AI checks every text you paste right in your browser. Nothing is uploaded when you use the free check. This page explains how the check works, what it flags, what it leaves out, and where your text goes in each mode.",
-  "ctas": [
-    {
-      "label": "Run a free grammar check",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "Grammar Checker AI runs a grammar check online in two ways: a free check that happens on your own device, and a paid deep check that uses a stronger cloud model. This page explains what each one reads, what it returns, and where its limits are.",
   "sections": [
+    {
+      "id": "free-check",
+      "title": "The free check runs on your device",
+      "body": "Paste your text into the checker on the home page and the check runs inside your browser. Your text is processed on your own device and never uploaded, so you can paste an unfinished draft, a private note or a client document without sending it anywhere.",
+      "steps": [
+        {
+          "title": "Paste your text",
+          "body": "Type or paste any English text into the editor. There is no sign-up and no daily limit on the free device check."
+        },
+        {
+          "title": "The check runs",
+          "body": "Rules built into the checker scan your text for spelling, grammar and punctuation problems. This takes a moment on older devices, and the page stays usable while it works."
+        },
+        {
+          "title": "Review the flags",
+          "body": "Each problem is listed by category and position in your text, with a replacement suggestion next to it, so you can see why a change is proposed before you take it."
+        },
+        {
+          "title": "Copy the corrected text",
+          "body": "Accept or dismiss each suggestion, then copy the full corrected text in one piece. Nothing is saved on a server in between."
+        }
+      ]
+    },
     {
       "id": "what-it-flags",
       "title": "What the checker flags",
-      "body": "Each issue it finds is shown with its category, its position in your text and a suggested replacement. You accept or dismiss each suggestion, and the tool hands you the corrected full text to copy.",
+      "body": "The device check is a rule-based checker: it matches patterns that are near-always wrong in English writing rather than guessing at style.",
       "items": [
         {
-          "title": "Spelling errors",
-          "body": "Misspellings and wrong word forms, each with a corrected spelling suggestion taken from the surrounding context."
+          "title": "Spelling",
+          "body": "Misspelled words and obvious typos, including words that are real but wrong in context, such as \"their\" where \"there\" belongs."
         },
         {
-          "title": "Grammar mistakes",
-          "body": "Errors such as subject verb agreement slips and wrong verb tense, flagged where they occur in the sentence."
+          "title": "Grammar",
+          "body": "Subject–verb disagreement, wrong verb forms, missing articles, doubled words and mismatched tenses."
         },
         {
-          "title": "Punctuation rules",
-          "body": "Missing commas, stray apostrophes and other punctuation rules broken, each with a fix you can apply in one click."
-        }
-      ],
-      "table": {
-        "caption": "Issue categories in the free check",
-        "columns": [
-          "Category",
-          "What it covers",
-          "What you get"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Spelling",
-              "Misspelled and misused words",
-              "A corrected spelling at the flagged position"
-            ],
-            "status": "working",
-            "recordKey": "cat-spelling",
-            "observedAt": "2026-12-11"
-          },
-          {
-            "cells": [
-              "Grammar",
-              "Subject verb agreement, verb tense and related errors",
-              "A rewrite suggestion at the flagged position"
-            ],
-            "status": "working",
-            "recordKey": "cat-grammar",
-            "observedAt": "2026-12-11"
-          },
-          {
-            "cells": [
-              "Punctuation",
-              "Missing or stray commas, apostrophes and other marks",
-              "A punctuation fix at the flagged position"
-            ],
-            "status": "working",
-            "recordKey": "cat-punctuation",
-            "observedAt": "2026-12-11"
-          }
-        ],
-        "lastCheckedAt": "2026-12-11"
-      }
-    },
-    {
-      "id": "common-mistakes",
-      "title": "The mistakes it is built for",
-      "body": "Proofreading your own writing is hard because you read what you meant, not what you wrote. The checker is tuned to the common grammar mistakes that survive a careful read-aloud pass — each of the twelve is worked through with a wrong sentence and its fix on [the 12 most common grammar mistakes](/grammar-mistakes/)."
-    },
-    {
-      "id": "how-it-works",
-      "title": "Three layers: rules, on-device AI, Deep Check",
-      "body": "Each layer covers what the one before it misses.",
-      "items": [
-        {
-          "title": "Rules pass",
-          "body": "A dictionary and rule pass marks spelling, agreement and punctuation issues and prepares a candidate fix for each — fast, and exact on mechanical errors."
-        },
-        {
-          "title": "On-device AI",
-          "body": "A compact open-source grammar-correction model runs on your own device to turn flagged passages into natural corrected sentences — it is what catches the agreement and word-choice errors that rigid rules describe badly."
-        },
-        {
-          "title": "Deep Check",
-          "body": "For a second, deeper opinion on the whole passage — long documents, texts you will publish or submit, passages where the free flags feel too cautious — the deep check sends your text to the site's server, where a stronger cloud model works on it. It is not part of the free on-device check."
-        }
-      ],
-      "table": {
-        "caption": "The three layers at a glance",
-        "columns": ["Layer", "Where it runs", "What it covers"],
-        "rows": [
-          { "cells": ["Rules pass", "In your browser", "Spelling, agreement and punctuation — fast, and exact on mechanical errors"] },
-          { "cells": ["On-device AI", "On your own device", "The agreement and word-choice errors that rigid rules describe badly"] },
-          { "cells": ["Deep Check", "This site's server, on a stronger cloud model", "Whole sentences in context — long documents, texts you will publish or submit (paid plans)"] }
-        ]
-      }
-    },
-    {
-      "id": "check-process",
-      "title": "From paste to corrected text",
-      "body": "In practice the flow is one pass.",
-      "items": [
-        {
-          "title": "Paste your text",
-          "body": "You paste your English text into the checker — the tool reads only the text you give it; there is no file to upload and no account to create."
-        },
-        {
-          "title": "Everything happens on your own device",
-          "body": "The rules pass and the on-device model process the text in your browser and return each flagged issue with a suggested replacement."
-        },
-        {
-          "title": "Interpret the result",
-          "body": "Read each suggestion in context, accepting the ones you agree with and dismissing the rest, then copy the corrected full text — your draft never leaves your browser in this mode."
+          "title": "Punctuation errors",
+          "body": "Missing commas, stray spaces before punctuation, unbalanced quotes and brackets, and doubled punctuation."
         }
       ]
     },
     {
-      "id": "not-do",
-      "title": "What it does not do",
-      "body": "The checker fixes errors; it is not a rewriting tool. Saying the boundary plainly keeps expectations honest.",
-      "items": [
-        {
-          "title": "No paraphrasing",
-          "body": "It corrects grammar, spelling and punctuation. It does not paraphrase your sentences or rewrite them in a different style; if you need paraphrasing, that is a separate job for a separate tool."
-        },
-        {
-          "title": "No plagiarism or origin judgement",
-          "body": "It does not compare your text against published sources and does not judge whether a text was written by a person or a machine."
-        },
-        {
-          "title": "English only",
-          "body": "The rules and the on-device model are built for English text. Other languages are not checked."
-        }
-      ]
-    },
-    {
-      "id": "your-text",
-      "title": "Where your text goes",
-      "body": "In the free check, everything happens in your browser and nothing is uploaded. A deep check is different by necessity: the server has to receive your input to run the cloud model on it. The [privacy policy](/privacy/) states this in full.",
-      "items": [
-        {
-          "title": "Free check",
-          "body": "Text stays on your device. Closing the tab leaves nothing on any server."
-        },
-        {
-          "title": "Deep check",
-          "body": "The text you submit is sent to the site's server to produce the result."
-        }
-      ]
+      "id": "deep-check",
+      "title": "The deep check adds a stronger cloud model",
+      "body": "Rule-based checks are precise but narrow: they catch errors with a clear pattern, and they say little about a sentence that is grammatical but awkward. The deep check runs your text through a stronger cloud model that reads the whole passage, so it can explain a problem in context and propose better wording. The free check stays on your device; each deep check sends your input to the site's server to be processed, and deep checks are sold on the paid plans — see [pricing](/pricing/)."
     },
     {
       "id": "limits",
-      "title": "Honest limits",
-      "body": "No automated checker is a substitute for a human proofreader, and this one is no exception.",
-      "items": [
-        {
-          "title": "It can miss things",
-          "body": "A model that runs on a phone-sized budget will occasionally miss an error or suggest a fix that reads oddly. Review each suggestion before you accept it."
-        },
-        {
-          "title": "It can over-flag",
-          "body": "Correct sentences sometimes get flagged, especially unusual or creative phrasing. Dismissing a suggestion is one click and costs nothing."
-        }
-      ]
+      "title": "What the checker does not do",
+      "body": "It checks English only. The free check flags errors and suggests replacements; a full sentence rewrite of a passage that has no errors is not its job, and the deep check likewise explains and repairs problems rather than restyling your writing. It runs in a modern desktop or mobile browser — there is no plug-in that watches you type in other apps. If you want to learn the underlying rules instead of fixing one draft, the guide to [common grammar mistakes](/grammar-mistakes/) goes through the twelve errors this checker sees most."
     },
     {
-      "id": "closing",
-      "title": "Try the check on your own text",
-      "body": "To see the common errors and their fixes one by one, read [the 12 most common grammar mistakes](/grammar-mistakes/). For the same error families worked as before-and-after sentence pairs, see [grammar mistake examples and how to fix each one](/grammar-mistakes/examples-and-fixes/). To check your own text, paste it into the free checker on the home page."
+      "id": "why-local-first",
+      "title": "Why the free check is local",
+      "body": "A local check has a practical advantage the big hosted services gave up: privacy and speed. Open-source grammar checkers such as Harper were built for exactly this reason — their published comparison notes that a local rule engine answers in milliseconds where a hosted service takes seconds, because nothing travels over a network ([Harper project](https://github.com/automattic/harper), Automattic, on GitHub). Grammar Checker AI follows the same principle: the work your text needs most often needs no server at all."
     }
   ],
   "faq": [
     {
-      "question": "Is my text uploaded when I use the free check?",
-      "answer": "No. The free grammar check runs entirely in your browser on your own device, so your text is never uploaded. Only the deep check sends your input to the site's server, because the stronger cloud model there needs the text to work on."
+      "question": "Does the free check need an account?",
+      "answer": "No. The free check runs in your browser on your own device, with no sign-up and no usage count. Only the cloud deep check is a paid feature, and buying a plan is the only step that involves an account."
     },
     {
-      "question": "Why does it need no sign-up?",
-      "answer": "The free check runs on your device and costs the site nothing to serve you, so there is no account, no daily count and no sign-in before your first check."
+      "question": "Where does my text go?",
+      "answer": "Nowhere, on the free check: it is processed on your device and never uploaded. If you run a deep check, that input is sent to the site's server, processed there, and used to produce your result."
     },
     {
-      "question": "Can it fix subject verb agreement and verb tense mistakes?",
-      "answer": "Yes. Both are among the grammar categories it flags, each with a suggested replacement at the flagged position, and you can accept or dismiss each one."
+      "question": "Can it rewrite my sentences for me?",
+      "answer": "The checker flags errors and gives a replacement suggestion for each one, and the deep check can propose clearer wording for a sentence it flags. A wholesale rewrite of error-free text is not what it does."
     },
     {
-      "question": "Does the tool paraphrase or rewrite my text?",
-      "answer": "No. It corrects spelling, grammar and punctuation and gives you the corrected full text. It deliberately does not paraphrase or restyle your sentences, so your voice stays yours."
-    },
-    {
-      "question": "What are the free check's limits?",
-      "answer": "It checks English text pasted into the page, it can miss subtle errors and it can occasionally flag a correct sentence. You stay in control: review each suggestion and dismiss the ones you disagree with."
+      "question": "Why does the check take longer on some texts?",
+      "answer": "Longer texts simply have more to scan, and older devices run the local check slower. The page stays usable while it works, and the result lists every problem by category and position."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "How Grammar Checker AI works",
-        "description": "How the free grammar check works on your device, what it flags, what the deep check adds, and where your text goes in each case.",
-        "url": "https://site.example/methodology/"
-      },
-      {
-        "@type": "Article",
-        "headline": "How Grammar Checker AI works",
-        "author": {
-          "@type": "Organization",
-          "name": "Grammar Checker AI"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Grammar Checker AI"
-        }
-      }
-    ]
-  }
+    "@type": "Article",
+    "headline": "How Grammar Checker AI works",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Grammar Checker AI"
+    }
+  },
+  "assetCredits": []
 }

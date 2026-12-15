@@ -16,8 +16,8 @@ const t = uiStringsFor(siteConfig.language);
 
 export default function ContactPage() {
   const sections = new Map((copy.sections ?? []).map((section) => [section.id, section]));
-  const whatToWrite = sections.get("what-to-write");
-  const cannotHelp = sections.get("cannot-help");
+  const whatToWrite = sections.get("what-to-write-about");
+  const cannotHelp = sections.get("what-we-cannot-help-with");
   return (
     <>
       <SiteHeader config={siteConfig} />
@@ -27,32 +27,34 @@ export default function ContactPage() {
           <p className="page-lede">{copy.heroText}</p>
         </div>
 
-        {/* The way to reach the site comes first: the form is the page. */}
-        <div className="ss-container contact-form-row">
-          <ContactForm t={t} />
+        {/* The way to reach the site comes first: the working form beside the
+            guidance lists — the form is the page's landing point. On a phone the
+            guidance stacks under the form, submit in the thumb zone. */}
+        <div className="ss-container contact-row">
+          <div className="contact-form-col">
+            <ContactForm t={t} />
+          </div>
+          <div className="contact-side">
+            {whatToWrite ? (
+              <Section id={whatToWrite.id} title={whatToWrite.title}>
+                <p>{mdLinks(whatToWrite.body)}</p>
+                <ul className="contact-list">
+                  {(whatToWrite.items ?? []).map((item) => (
+                    <li key={item.title}>
+                      <h3>{item.title}</h3>
+                      <p>{mdLinks(item.body)}</p>
+                    </li>
+                  ))}
+                </ul>
+              </Section>
+            ) : null}
+            {cannotHelp ? (
+              <Section id={cannotHelp.id} title={cannotHelp.title}>
+                <p>{mdLinks(cannotHelp.body)}</p>
+              </Section>
+            ) : null}
+          </div>
         </div>
-
-        {/* Reading sections sit straight on the lines: the kit caps a [data-reading]
-            section's container at the 80ch measure and centres it, so no split
-            grid is needed and no column is left empty (QA A13/A14). */}
-        {whatToWrite ? (
-          <Section id={whatToWrite.id} title={whatToWrite.title}>
-            <p>{mdLinks(whatToWrite.body)}</p>
-            <ul className="contact-list">
-              {(whatToWrite.items ?? []).map((item) => (
-                <li key={item.title}>
-                  <h3>{item.title}</h3>
-                  <p>{mdLinks(item.body)}</p>
-                </li>
-              ))}
-            </ul>
-          </Section>
-        ) : null}
-        {cannotHelp ? (
-          <Section id={cannotHelp.id} title={cannotHelp.title}>
-            <p>{mdLinks(cannotHelp.body)}</p>
-          </Section>
-        ) : null}
       </main>
       <SiteFooter />
     </>

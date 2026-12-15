@@ -1,7 +1,7 @@
 import { Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { mdLinks } from "@/lib/md-inline";
-import { uiStringsFor } from "@/lib/ui-strings";
+import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
 import refundContent from "../../content/refund.json";
 
@@ -13,6 +13,7 @@ type Copy = {
   ctas?: { label: string; href: string; primary?: boolean }[];
   sections?: CopySection[];
   faq?: { question: string; answer: string }[];
+  schema?: { dateModified?: string };
 };
 
 const copy = refundContent as unknown as Copy;
@@ -27,6 +28,11 @@ export default function RefundPage() {
         <div className="ss-container page-hero">
           <h1>{copy.h1}</h1>
           <p className="page-lede">{copy.heroText}</p>
+          {copy.schema?.dateModified ? (
+            <p className="doc-updated">
+              {formatMessage(t.legalUpdated, { date: copy.schema.dateModified })}
+            </p>
+          ) : null}
           <div className="cta-row">
             {(copy.ctas ?? []).map((cta) => (
               <a key={cta.label} className={cta.primary ? "ss-primary" : "ss-secondary"} href={cta.href}>

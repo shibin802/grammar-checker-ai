@@ -99,6 +99,10 @@ const primary = {
   // — pricing page —
   pricingFreeCta: "Use the checker free",
   pricingPaidSoon: "Coming soon",
+  pricingToggleMonthly: "Monthly",
+  pricingToggleYearly: "Yearly",
+  pricingBillingLabel: "Billing period",
+  pricingRecommended: "Recommended",
   pricingCancelAnytime: "Cancel anytime.",
   pricingPayMarks: "We accept",
   payMarkVisa: "Visa",

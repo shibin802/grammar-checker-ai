@@ -1,19 +1,70 @@
 {
+  "path": "/pricing/",
+  "index": true,
+  "primary_keyword": "grammar checker ai pricing",
   "title": "Grammar Checker AI Pricing – Free Checker, Paid Deep Check",
-  "description": "Free browser grammar checks with no sign-up, plus paid plans with an AI deep check from $2 for your first month. Pro at $9.95/mo, Studio for long documents. Cancel anytime.",
-  "h1": "Simple pricing for Grammar Checker AI",
-  "heroText": "Everyone gets the browser check free. The plans are for writers who submit English often — students, job seekers and professionals — and buy the AI deep check: a stronger cloud pass that handles much longer texts.",
+  "description": "Plans for Grammar Checker AI: a free grammar check that runs on your device, and paid cloud generations sold by month, year or one-time pack.",
+  "h1": "Grammar Checker AI pricing",
+  "heroText": "These plans are for people who run the check often and want the result from the cloud instead of waiting on their own device. The free on-device check stays free on every plan.",
   "ctas": [
     {
-      "label": "Start with Pro",
-      "href": "/pricing/",
+      "label": "Check free",
+      "href": "/",
       "primary": true,
       "action": "link"
+    },
+    {
+      "label": "Buy Pro monthly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "waffo"
+    },
+    {
+      "label": "Buy Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "waffo"
+    },
+    {
+      "label": "Buy credit pack",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pack",
+      "provider": "waffo"
     }
   ],
   "sections": [
     {
-      "body": "Short email or note to check? The free check is enough. Essay, cover letter or work emails? Pro (first month $2 for new customers) rewrites whole sentences in context. Thesis, dissertation or long report? Studio handles texts up to 150,000 characters.",
+      "id": "plans",
+      "title": "The plans",
+      "body": "Three ways to buy cloud processing, plus the free check you can use right now on the home page.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. The whole checker on your own device: no sign-up, no usage count, and no cloud generations. The right plan if you are happy to wait a moment for the result."
+        },
+        {
+          "title": "Pro monthly",
+          "body": "$8 a month, billed monthly. 590 cloud generations a month, with the result made in the cloud instead of on your device. Recommended for anyone who checks several times a week.",
+          "recommended": true
+        },
+        {
+          "title": "Pro yearly",
+          "body": "$6.67 a month, billed $80 yearly — save 17% against monthly billing. The same 590 cloud generations a month, paid for once a year."
+        },
+        {
+          "title": "Credit pack",
+          "body": "$3.99 once, nothing to renew. 140 cloud generations that never expire, for a busy week when you want the cloud result and do not want a subscription."
+        }
+      ]
+    },
+    {
+      "body": "Short email or note to check? The free check is enough, and your text never leaves your device. Essay, cover letter or work emails? A cloud generation checks the whole input in context and hands back a clean corrected text. Heavy week with no subscription? The credit pack covers it.",
       "cta": {
         "href": "/",
         "label": "Try the free check on the homepage"
@@ -21,187 +72,154 @@
       "id": "choose",
       "items": [
         {
-          "body": "Spelling, grammar and punctuation fixes right in the browser, no sign-up, your text never leaves your device.",
-          "title": "Short emails and notes — Free"
+          "title": "Short emails and notes — Free",
+          "body": "Spelling, grammar and punctuation fixes right in the browser, no sign-up, your text never leaves your device."
         },
         {
-          "body": "The AI deep check rewrites whole sentences in context and explains the fix; texts up to 30,000 characters, 100 deep checks a month.",
-          "title": "Essays, cover letters, work emails — Pro ($2 first month, then $9.95/mo)"
+          "title": "Essays, cover letters, work emails — Pro ($8 a month)",
+          "body": "A cloud generation checks the whole input in context and hands back a clean corrected text: 590 cloud generations a month."
         },
         {
-          "body": "Everything in Pro for long documents: up to 150,000 characters and 400 deep checks a month.",
-          "title": "Theses and long reports — Studio ($24.95/mo)"
+          "title": "One-off heavy weeks, no subscription — Credit pack ($3.99 once)",
+          "body": "140 cloud generations for $3.99, paid once. They never expire and nothing renews."
         }
       ],
       "title": "Choose by task"
     },
     {
-      "body": "The browser check stays free, the deep check is paid. Pick by how long your texts are and how many deep checks a month you need.",
-      "id": "plans",
-      "items": [
-        {
-          "body": "The full browser check: spelling, grammar and punctuation fixes, no sign-up, no daily count, your text never leaves your device. Copy the corrected text free.",
-          "title": "Free — $0"
-        },
-        {
-          "body": "The AI deep check rewrites whole sentences in context and explains the fix. Texts up to 30,000 characters, 100 deep checks a month, your deep check runs first. Annual: $99 a year, about $8.25 a month — save 17%.",
-          "title": "Pro — $2 first month, then $9.95/mo"
-        },
-        {
-          "body": "Everything in Pro, for long documents: texts up to 150,000 characters and 400 deep checks a month. Annual: $249 a year, about $20.75 a month — save 17%.",
-          "title": "Studio — $24.95/mo"
-        }
-      ],
-      "refundNote": "Paid plans are monthly and you can cancel any time; the full cancellation and refund terms are on the [refund policy page](/refund-policy/).",
-      "table": {
-        "caption": "Plan cards — prices and allowances",
-        "columns": [
-          "Plan",
-          "For",
-          "Price",
-          "Deep checks / month",
-          "Max text length"
-        ],
-        "lastCheckedAt": "2026-12-11",
-        "rows": [
-          {
-            "cells": [
-              "Free",
-              "Try the check, no sign-up",
-              "$0",
-              "None — paid only",
-              "2,000 characters"
-            ],
-            "observedAt": "2026-12-11",
-            "recordKey": "tier-free",
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Pro — first month",
-              "New customers",
-              "$2 then $9.95/mo",
-              "100",
-              "30,000 characters"
-            ],
-            "observedAt": "2026-12-11",
-            "recordKey": "tier-pro-intro",
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Pro",
-              "Weekly essays, applications, work emails",
-              "$9.95/mo or $99/yr (about $8.25/mo, save 17%)",
-              "100",
-              "30,000 characters"
-            ],
-            "observedAt": "2026-12-11",
-            "recordKey": "tier-pro",
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Studio",
-              "Theses, dissertations, long reports",
-              "$24.95/mo or $249/yr (about $20.75/mo, save 17%)",
-              "400",
-              "150,000 characters"
-            ],
-            "observedAt": "2026-12-11",
-            "recordKey": "tier-studio",
-            "status": "working"
-          }
-        ]
-      },
-      "title": "Plans"
-    },
-    {
-      "body": "The rows below are the only differences between the tiers.",
       "id": "comparison",
-      "items": [
-        {
-          "body": "Checkout opens on the first-month offer for new customers.",
-          "title": "Subscribe to Pro"
-        },
-        {
-          "body": "Checkout opens on the monthly Studio plan.",
-          "title": "Subscribe to Studio"
-        }
-      ],
+      "title": "What separates the plans",
+      "body": "One line each on the difference that matters per plan. Checkout is by card through a secure provider, and you can cancel a subscription anytime from your account; the refund terms are on the refund policy page.",
       "table": {
-        "caption": "Differences between the free check and the paid plans",
+        "caption": "Plan comparison",
         "columns": [
-          "What you get",
+          "",
           "Free",
-          "Pro",
-          "Studio"
+          "Pro monthly",
+          "Pro yearly",
+          "Credit pack"
         ],
-        "lastCheckedAt": "2026-12-11",
         "rows": [
-          {
-            "cells": [
-              "Browser check, no sign-up",
-              "No stated cap",
-              "No stated cap",
-              "No stated cap"
-            ],
-            "observedAt": "2026-12-11",
-            "recordKey": "cmp-browser",
-            "status": "working"
-          },
-          {
-            "cells": [
-              "AI deep checks per month",
-              "None — paid only",
-              "100",
-              "400"
-            ],
-            "observedAt": "2026-12-11",
-            "recordKey": "cmp-deep",
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Max text length",
-              "2,000 characters",
-              "30,000 characters",
-              "150,000 characters"
-            ],
-            "observedAt": "2026-12-11",
-            "recordKey": "cmp-length",
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Deep check runs first",
-              "—",
-              "Yes",
-              "Yes"
-            ],
-            "observedAt": "2026-12-11",
-            "recordKey": "cmp-priority",
-            "status": "working"
-          },
           {
             "cells": [
               "Price",
               "$0",
-              "$9.95/mo ($99/yr)",
-              "$24.95/mo ($249/yr)"
-            ],
-            "observedAt": "2026-12-11",
-            "recordKey": "cmp-price",
-            "status": "working"
+              "$8 / month",
+              "$6.67 / month, billed $80 yearly",
+              "$3.99 once"
+            ]
+          },
+          {
+            "cells": [
+              "Cloud generations",
+              "0",
+              "590 a month",
+              "590 a month",
+              "140 total"
+            ]
+          },
+          {
+            "cells": [
+              "Where the result is made",
+              "on your device",
+              "in the cloud",
+              "in the cloud",
+              "in the cloud"
+            ]
+          },
+          {
+            "cells": [
+              "Uses expire",
+              "—",
+              "reset monthly",
+              "reset monthly",
+              "never"
+            ]
           }
         ]
-      },
-      "title": "What separates the plans"
+      }
     },
     {
-      "body": "Pricing and cancellation, answered briefly. The refund terms live on their own page.",
       "id": "faq",
-      "title": "Billing questions"
+      "title": "Billing questions",
+      "body": "Short answers to what buyers ask most.",
+      "steps": []
+    },
+    {
+      "id": "closing-pricing",
+      "title": "Try the free check first",
+      "body": "Every paid plan sits on top of the same free checker, so paste a passage and see the result before deciding.",
+      "ctas": [
+        {
+          "label": "Run the free check",
+          "href": "/",
+          "primary": true,
+          "action": "link"
+        }
+      ]
+    }
+  ],
+  "faq_field": [],
+  "internalLinks": [
+    "/",
+    "/methodology/",
+    "/refund-policy/",
+    "/contact/"
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Grammar Checker AI",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any (browser)",
+    "description": "Free on-device grammar check with paid cloud generations sold by month, year or one-time pack.",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro monthly",
+        "price": "8",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro yearly",
+        "price": "80",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Credit pack",
+        "price": "3.99",
+        "priceCurrency": "USD"
+      }
+    ]
+  },
+  "faq": [
+    {
+      "question": "What is a cloud generation?",
+      "answer": "One pass of your text through the paid cloud processing — the result comes back from the site's server instead of being made on your device. Free on-device checks never spend a generation."
+    },
+    {
+      "question": "What happens when my generations run out?",
+      "answer": "The tool tells you plainly instead of failing silently. Wait for the next monthly reset, buy a credit pack, or keep using the free device check — all three stay open to you."
+    },
+    {
+      "question": "Do unused credits roll over?",
+      "answer": "Subscription generations reset each billing cycle, so unused monthly generations do not carry over. Pack credits never expire: buy once, use them whenever."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Cancel anytime from your account, and the plan keeps working until the end of the period you have paid for."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "The refund and cancellation terms are set out on the refund policy page — read them there first. If something looks wrong with a charge, write to us through the contact page with the date and amount."
     }
   ]
 }

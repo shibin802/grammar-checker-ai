@@ -7,8 +7,7 @@ import { checkText } from "@/lib/grammar-engine";
 import methodologyContent from "../../content/methodology.json";
 
 type Item = { title: string; body: string };
-type Figure = { src: string; alt: string; credit?: string; sourceUrl?: string };
-type CopySection = { id: string; title: string; body?: string; items?: Item[]; image?: Figure; table?: { caption?: string; columns?: string[]; rows?: { cells: string[] }[]; lastCheckedAt?: string } };
+type CopySection = { id: string; title: string; body?: string; steps?: Item[]; items?: Item[] };
 type Copy = { h1: string; heroText: string; sections?: CopySection[]; faq?: { question: string; answer: string }[] };
 
 const copy = methodologyContent as unknown as Copy;
@@ -27,9 +26,22 @@ function ItemList({ items }: { items: Item[] }) {
   );
 }
 
-// The worked example is the checker's own output on a sentence with four real
-// mistakes, computed by the same engine the home page's tool runs (same sample):
-// struck source text, the fix in red serif, the reason the tool prints.
+function StepList({ steps }: { steps: Item[] }) {
+  return (
+    <ol className="check-steps">
+      {steps.map((step) => (
+        <li key={step.title}>
+          <h3>{step.title}</h3>
+          <p>{mdLinks(step.body)}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+// The worked example is the checker's own output on a sentence with real
+// mistakes, computed by the same engine the home page's tool runs: struck
+// source text, the fix, the reason the tool prints.
 function displaySpan(text: string) {
   return /[A-Za-z]/.test(text) ? text : text.replace(/ /g, "␣");
 }
@@ -60,11 +72,12 @@ async function WorkedSample() {
 export default function MethodologyPage() {
   const sections = copy.sections ?? [];
   const byId = (id: string) => sections.find((section) => section.id === id);
-  const mainSections = ["what-it-flags", "common-mistakes", "how-it-works", "check-process", "not-do"]
+  const mainSections = ["free-check", "what-it-flags", "deep-check"]
     .map(byId)
     .filter((section): section is CopySection => Boolean(section));
-  const lateSections = ["your-text", "limits"].map(byId).filter((s): s is CopySection => Boolean(s));
-  const closing = byId("closing");
+  const asideSections = ["limits", "why-local-first"]
+    .map(byId)
+    .filter((section): section is CopySection => Boolean(section));
   return (
     <>
       <SiteHeader config={siteConfig} />
@@ -78,92 +91,40 @@ export default function MethodologyPage() {
             {mainSections.map((section) => (
               <Section key={section.id} id={section.id} title={section.title}>
                 {section.body ? <p className="section-prose">{mdLinks(section.body)}</p> : null}
-                {section.id === "common-mistakes" ? <WorkedSample /> : null}
+                {section.id === "free-check" && section.steps?.length ? (
+                  <>
+                    <StepList steps={section.steps} />
+                    <a className="ss-primary check-handoff" href="/#check">
+                      {t.methodHandOff}
+                    </a>
+                  </>
+                ) : null}
+                {section.id === "what-it-flags" ? <WorkedSample /> : null}
                 {section.items ? <ItemList items={section.items} /> : null}
-                {section.image ? (
-                  <figure className="ss-figure">
-                    <img src={section.image.src} alt={section.image.alt} loading="lazy" />
-                    <figcaption>
-                      {section.image.credit && section.image.sourceUrl ? (
-                        <a href={section.image.sourceUrl}>{section.image.credit}</a>
-                      ) : (
-                        section.image.credit
-                      )}
-                    </figcaption>
-                  </figure>
-                ) : null}
-                {section.table ? (
-                  <figure className="ss-table-figure">
-                    <div className="ss-table-wrap">
-                      <table className="ss-table">
-                        <caption>{section.table.caption}</caption>
-                        <thead>
-                          <tr>
-                            {section.table.columns?.map((column) => (
-                              <th key={column} scope="col">{column}</th>
-                            ))}
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {section.table.rows?.map((row, index) => (
-                            <tr key={index}>
-                              {row.cells.map((cell, cellIndex) => (
-                                <td key={cellIndex}>{cell}</td>
-                              ))}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                    {section.table?.lastCheckedAt ? (
-                      <p className="table-date">
-                        {formatMessage(t.tableChecked, { date: section.table.lastCheckedAt })}
-                      </p>
-                    ) : null}
-                  </figure>
-                ) : null}
               </Section>
             ))}
           </div>
-          <aside className="method-index" aria-label={t.methodIndexTitle}>
-            <p>{t.methodIndexTitle}</p>
-            <ul>
-              {mainSections.map((section) => (
-                <li key={section.id}>
-                  <a href={`#${section.id}`}>{section.title}</a>
-                </li>
-              ))}
-            </ul>
+          <aside className="method-aside">
+            {asideSections.map((section) => (
+              <Section key={section.id} id={section.id} title={section.title}>
+                {section.body ? <p className="section-prose">{mdLinks(section.body)}</p> : null}
+              </Section>
+            ))}
           </aside>
         </div>
-        {lateSections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title}>
-            {section.body ? <p className="section-prose">{mdLinks(section.body)}</p> : null}
-            {section.items ? <ItemList items={section.items} /> : null}
-          </Section>
-        ))}
-        {closing ? (
-          <section className="closing-band" id={closing.id} aria-labelledby={`${closing.id}-title`}>
-            <div className="closing-inner">
-              <h2 id={`${closing.id}-title`}>{closing.title}</h2>
-              {closing.body ? <p>{mdLinks(closing.body)}</p> : null}
-              <a className="ss-primary closing-action" href="/#check">{t.methodHandOff}</a>
-            </div>
-          </section>
-        ) : null}
         {copy.faq && copy.faq.length ? (
           <div className="ss-container">
             <div className="doc-column">
-            <Section id="faq" title={t.faqTitle}>
-              <dl className="faq-dl">
-                {copy.faq.map((entry) => (
-                  <div key={entry.question}>
-                    <dt>{entry.question}</dt>
-                    <dd>{mdLinks(entry.answer)}</dd>
-                  </div>
-                ))}
-              </dl>
-            </Section>
+              <Section id="faq" title={t.faqTitle}>
+                <dl className="faq-dl">
+                  {copy.faq.map((entry) => (
+                    <div key={entry.question}>
+                      <dt>{entry.question}</dt>
+                      <dd>{mdLinks(entry.answer)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </Section>
             </div>
           </div>
         ) : null}

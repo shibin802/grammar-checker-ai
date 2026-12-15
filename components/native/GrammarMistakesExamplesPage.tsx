@@ -43,13 +43,13 @@ export default function GrammarMistakesExamplesPage() {
           <h1>{copy.h1}</h1>
           <p className="page-lede">{copy.heroText}</p>
           {ctas.length ? (
-            <p className="closing-action">
+            <div className="cta-row">
               {ctas.map((cta) => (
-                <a key={cta.href} className={cta.primary ? "ss-primary" : undefined} href={cta.href}>
+                <a key={cta.href} className={cta.primary ? "ss-primary" : "ss-secondary"} href={cta.href}>
                   {cta.label}
                 </a>
               ))}
-            </p>
+            </div>
           ) : null}
         </div>
         <div className="ss-container split-row">

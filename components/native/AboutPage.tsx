@@ -6,16 +6,14 @@ import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
 import aboutContent from "../../content/about.json";
 
-type Item = { title: string; body: string };
-type CopySection = { id: string; title: string; body: string; items?: Item[] };
-type Cta = { label: string; href: string; primary?: boolean };
-type AboutCopy = { h1: string; heroText: string; ctas?: Cta[]; sections?: CopySection[] };
+type CopySection = { id: string; title: string; body: string };
+type AboutCopy = { h1: string; heroText: string; sections?: CopySection[] };
 
 const copy = aboutContent as unknown as AboutCopy;
 const t = uiStringsFor(siteConfig.language);
-// The design's brief puts one attributed photograph of the one-person home
-// workspace beside the who-runs-it section — the picture that says a real
-// person maintains this site.
+// The design's brief sets one attributed photograph of the one-person home
+// workspace beside the title — the picture that says a real person maintains
+// this site, and that the check runs on the visitor's own device.
 const PHOTO_CREDIT = "Pexels";
 
 function Prose({ id, title, body }: { id: string; title: string; body: string }): ReactNode {
@@ -28,55 +26,52 @@ function Prose({ id, title, body }: { id: string; title: string; body: string })
   );
 }
 
+// The approved drawing: a title hero beside the local-device photograph, then
+// one row — the method, the deliberate omissions and who runs it in the main
+// column, "who it is for" as the page's aside.
 export default function AboutPage() {
   const sections = new Map((copy.sections ?? []).map((section) => [section.id, section]));
-  const cta = copy.ctas?.[0];
-  const workspace = sections.get("who-runs-it");
+  const pick = (id: string) => sections.get(id);
+  const forWho = pick("who-its-for");
+  const made = pick("how-a-result-is-made");
+  const notDo = pick("what-it-does-not-do");
+  const runs = pick("who-runs-it");
   return (
     <>
       <SiteHeader config={siteConfig} />
       <main id="ss-main">
-        <div className="ss-container page-hero">
-          <h1>{copy.h1}</h1>
-          <p className="page-lede">{copy.heroText}</p>
-          {cta ? (
-            <p className="hero-cta">
-              <a className="ss-primary" href={cta.href}>
-                {cta.label}
-              </a>
-            </p>
-          ) : null}
+        <div className="ss-container page-hero about-hero">
+          <div className="about-hero-copy">
+            <h1>{copy.h1}</h1>
+            <p className="page-lede">{copy.heroText}</p>
+          </div>
+          <figure className="ss-figure about-hero-figure">
+            <img
+              src="/images/about-local-device.png"
+              alt="A closed laptop on a dark wooden table in a dim home room, with two chairs and a bright window behind it — the one-person workspace where the site is built."
+              loading="lazy"
+            />
+            <figcaption>
+              {formatMessage(t.figureCredit, { credit: PHOTO_CREDIT, source: t.figureSource })}
+            </figcaption>
+          </figure>
         </div>
 
-        {sections.has("what-this-is") ? (
-          <Prose id="what-this-is" title={sections.get("what-this-is")!.title} body={sections.get("what-this-is")!.body} />
-        ) : null}
-        {sections.has("how-a-check-works") ? (
-          <Prose id="how-a-check-works" title={sections.get("how-a-check-works")!.title} body={sections.get("how-a-check-works")!.body} />
-        ) : null}
-
-        <div className="ss-container split-row">
+        <div className="ss-container split-row about-row">
           <div className="split-main">
-            {sections.has("limits-that-follow") ? (
-              <Prose id="limits-that-follow" title={sections.get("limits-that-follow")!.title} body={sections.get("limits-that-follow")!.body} />
-            ) : null}
-            {sections.has("not-do") ? (
-              <Prose id="not-do" title={sections.get("not-do")!.title} body={sections.get("not-do")!.body} />
-            ) : null}
+            {made ? <Prose id={made.id} title={made.title} body={made.body} /> : null}
+            {notDo ? <Prose id={notDo.id} title={notDo.title} body={notDo.body} /> : null}
+            {runs ? <Prose id={runs.id} title={runs.title} body={runs.body} /> : null}
           </div>
-          <aside className="split-aside">
-            <figure className="ss-figure">
-              <img src="/images/about-local-device.png" alt="A closed laptop on a dark wooden table in a dim home room, with two chairs and a bright window behind it — the one-person workspace where the site is built." loading="lazy" />
-              <figcaption>{formatMessage(t.figureCredit, { credit: PHOTO_CREDIT, source: t.figureSource })}</figcaption>
-            </figure>
+          <aside className="split-aside about-aside">
+            {forWho ? (
+              <section id="who-its-for" className="about-aside-card">
+                <h2>{forWho.title}</h2>
+                <p>{mdLinks(forWho.body)}</p>
+              </section>
+            ) : null}
           </aside>
         </div>
-
-        {workspace ? (
-          <div className="ss-container">
-            <Prose id={workspace.id} title={workspace.title} body={workspace.body} />
-          </div>
-        ) : null}
       </main>
       <SiteFooter />
     </>
