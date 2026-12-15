@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-14 · Waffo 正式密钥已录入并验证；真实 checkout/portal/webhook（backend/api.mjs，含 pay_orders 与 webhook 验签）已构建质检通过并于 2026-12-14 上线。购买入口因 free-first（无自有域名→谷歌登录未配置）保持「即将开放」，/api/pay/checkout 重定向到 sign_in；整链验证须等域名+谷歌登录开通后再做。 — why: 避免未来运行重复排查密钥或重写收款代码；收款开通依赖先绑定域名。 (from dijiang:turn_2d89f32ba8734a59a7bc)
 - 2026-12-12 · Conversion bet trust-payment-marks-refund-line: the payment-marks row + "Cancel anytime." line live in components/OfferTrust.tsx, mounted in the pricing page's Pro card (components/native/PricingPage.tsx, when recommende — why: Verified in dist: pricing page renders the marks row and cancel line; homepage's "We accept"/"Cancel anytime" hits in dist/index.html are only ui-strings serialized in the RSC payload, not rendered content. (from run_7727e5bd-511)
 - 2026-12-06 · Maker chose build: (1) The checker's 'Corrected text' contains no error the checker itself claims to catch: every reported correction is actually applied to the output text — regr — why: QA run_2eebf4d0-93e blocked on two layers, both in-code fixes on built pages: (a) the on-device correction pipeline applies only some of the corrections it reports (W26→D01), which breaks the core beat-T1 promise that our output beats Gramm (from run_2eebf4d0-93e-infra-qa)
 - 2026-12-06 · 免费层文案绝不能写"不限次/unlimited"：定价契约对免费路径是计量的，所有页面（首页 hero/features/FAQ 与 /pricing/ 档位文字）必须写契约里的具体额度，且全站数字一致。 — why: QA run_2eebf4d0-93e 阻断项 route-1/route-2：首页与定价页的 unlimited 措辞超出工具实际执行的计量限制，属文案缺陷（契约不动，改文案）。 (from run_2eebf4d0-93e-infra-qa)

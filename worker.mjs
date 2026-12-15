@@ -111,8 +111,40 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Stylesheet retention (pairs with the SiteEvents kit's checkStyle recovery
+// on the page). A new build renames every hashed stylesheet, but the old URL
+// can still be asked for: a tab kept open across the deploy, a cached HTML
+// page, an old service-worker copy. Its 404 leaves the page unstyled; the
+// recovery below then has nothing to recover from. So the worker keeps the
+// last known copy of each public hashed stylesheet in the Cache API and,
+// only in production, only for a 404 of exactly such a URL, answers the miss
+// with the cached copy. Nothing else is ever restored, and the cache write
+// itself never blocks or breaks asset delivery.
+export async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const url = new URL(request.url);
@@ -126,8 +158,14 @@ export default {
       headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
     }
-    const response = await env.ASSETS.fetch(request);
+    let response = await env.ASSETS.fetch(request);
+    // The public hashed-stylesheet retention sits at the ASSETS response, before
+    // the headers below are derived, so a production 404 that a cached style
+    // restores is served with the same security and cache headers as a hit.
+    response = await retainedStyle(request, response, env, ctx);
     const headers = new Headers(response.headers);
+    // The marker is the cache's own bookkeeping, not a header for visitors.
+    headers.delete("X-Shipsite-Style");
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at
