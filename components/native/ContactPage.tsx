@@ -32,34 +32,27 @@ export default function ContactPage() {
           <ContactForm t={t} />
         </div>
 
-        <div className="ss-container split-row split-even">
-          <div className="split-main">
-            {whatToWrite ? (
-              <Section id={whatToWrite.id} title={whatToWrite.title}>
-                <div className="section-prose">
-                  <p>{mdLinks(whatToWrite.body)}</p>
-                  <ul className="contact-list">
-                    {(whatToWrite.items ?? []).map((item) => (
-                      <li key={item.title}>
-                        <h3>{item.title}</h3>
-                        <p>{mdLinks(item.body)}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Section>
-            ) : null}
-          </div>
-          <div className="split-main">
-            {cannotHelp ? (
-              <Section id={cannotHelp.id} title={cannotHelp.title}>
-                <div className="section-prose">
-                  <p>{mdLinks(cannotHelp.body)}</p>
-                </div>
-              </Section>
-            ) : null}
-          </div>
-        </div>
+        {/* Reading sections sit straight on the lines: the kit caps a [data-reading]
+            section's container at the 80ch measure and centres it, so no split
+            grid is needed and no column is left empty (QA A13/A14). */}
+        {whatToWrite ? (
+          <Section id={whatToWrite.id} title={whatToWrite.title}>
+            <p>{mdLinks(whatToWrite.body)}</p>
+            <ul className="contact-list">
+              {(whatToWrite.items ?? []).map((item) => (
+                <li key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{mdLinks(item.body)}</p>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        ) : null}
+        {cannotHelp ? (
+          <Section id={cannotHelp.id} title={cannotHelp.title}>
+            <p>{mdLinks(cannotHelp.body)}</p>
+          </Section>
+        ) : null}
       </main>
       <SiteFooter />
     </>
