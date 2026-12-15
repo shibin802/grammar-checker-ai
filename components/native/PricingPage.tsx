@@ -14,7 +14,7 @@ type CopyTable = {
   rows?: { cells: string[] }[];
   lastCheckedAt?: string;
 };
-type CopySection = { id: string; title: string; body?: string; refundNote?: string; items?: TierItem[]; table?: CopyTable };
+type CopySection = { id: string; title: string; body?: string; refundNote?: string; items?: TierItem[]; table?: CopyTable; cta?: { href: string; label: string } };
 type Copy = {
   h1: string;
   heroText: string;
@@ -93,6 +93,7 @@ function TierCards({ section }: { section: CopySection }) {
 export default function PricingPage() {
   const sections = copy.sections ?? [];
   const byId = (id: string) => sections.find((section) => section.id === id);
+  const choose = byId("choose");
   const plans = byId("plans");
   const comparison = byId("comparison");
   const faq = byId("faq");
@@ -113,6 +114,24 @@ export default function PricingPage() {
             </a>
           ))}
         </div>
+        {choose ? (
+          <Section id="choose" title={choose.title}>
+            <p className="section-prose">{mdLinks(choose.body ?? "")}</p>
+            {choose.items?.length ? (
+              <ul className="item-list">
+                {choose.items.map((item) => (
+                  <li key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{mdLinks(item.body)}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {choose.cta ? (
+              <a className="ss-secondary" href={choose.cta.href}>{choose.cta.label}</a>
+            ) : null}
+          </Section>
+        ) : null}
         {plans ? (
           <Section id="plans" title={plans.title}>
             <p className="section-prose">{mdLinks(plans.body ?? "")}</p>

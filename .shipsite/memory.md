@@ -20,7 +20,7 @@ _(none yet)_
 - 2026-12-06 · 免费层文案绝不能写"不限次/unlimited"：定价契约对免费路径是计量的，所有页面（首页 hero/features/FAQ 与 /pricing/ 档位文字）必须写契约里的具体额度，且全站数字一致。 — why: QA run_2eebf4d0-93e 阻断项 route-1/route-2：首页与定价页的 unlimited 措辞超出工具实际执行的计量限制，属文案缺陷（契约不动，改文案）。 (from run_2eebf4d0-93e-infra-qa)
 
 ## Open issues
-_(none yet)_
+- 2026-12-15 · Home draft: .ss-tool-body grid collapsed to a sliver under the layout kit's frame.css (single letter column); fix needs an explicit two-column grid with !important or higher specificity plus min-width:0 children, and .br — why: render_draft run_f21701f6 successor: measured_broken showed 478px sideways scroll and a vertical letter stack in the paste field; the fixed sheet ships in visual_recipe.css. (from run_4398c26a-b1c-design)
 
 ## Lessons
 - 2026-12-11 · check_design 的 components 检查只认设计文档正文（JSON 前的 prose）里的控件规范章节，不认顶层或 design_system 里的 components 字段；用英文关键词（primary button / secondary button / not-ready state / upload area / text input / select / slider）逐条写进 prose 章节即可通过。 — why: run_c55267f6 后续设计 run：两种 JSON 字段写法各试一次都被拒，prose 章节一次通过。 (from run_f21701f6-0af-design)
