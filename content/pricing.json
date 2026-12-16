@@ -1,6 +1,6 @@
 {
   "title": "Grammar Checker AI Pricing – Free Checker, Paid Deep Check",
-  "description": "Free browser grammar checks with no sign-up, plus paid plans with an AI deep check from $2 for your first month. Pro at $9.95/mo, Studio for long documents. Cancel anytime.",
+  "description": "Free grammar checks in your browser, no sign-up. Paid AI deep check from $2 first month: Pro $9.95/mo, Studio for long documents. Cancel anytime.",
   "h1": "Simple pricing for Grammar Checker AI",
   "heroText": "Everyone gets the browser check free. The plans are for writers who submit English often — students, job seekers and professionals — and buy the AI deep check: a stronger cloud pass that handles much longer texts.",
   "ctas": [
@@ -13,26 +13,49 @@
   ],
   "sections": [
     {
-      "body": "Short email or note to check? The free check is enough. Essay, cover letter or work emails? Pro (first month $2 for new customers) rewrites whole sentences in context. Thesis, dissertation or long report? Studio handles texts up to 150,000 characters.",
+      "body": "Match the plan to what you submit: the table pairs each kind of writing with the plan to pick, and every price and monthly allowance sits under Plans.",
       "cta": {
         "href": "/",
         "label": "Try the free check on the homepage"
       },
       "id": "choose",
-      "items": [
-        {
-          "body": "Spelling, grammar and punctuation fixes right in the browser, no sign-up, your text never leaves your device.",
-          "title": "Short emails and notes — Free"
-        },
-        {
-          "body": "The AI deep check rewrites whole sentences in context and explains the fix; texts up to 30,000 characters, 100 deep checks a month.",
-          "title": "Essays, cover letters, work emails — Pro ($2 first month, then $9.95/mo)"
-        },
-        {
-          "body": "Everything in Pro for long documents: up to 150,000 characters and 400 deep checks a month.",
-          "title": "Theses and long reports — Studio ($24.95/mo)"
-        }
-      ],
+      "table": {
+        "caption": "Which plan fits which writing",
+        "columns": [
+          "What you submit",
+          "Plan to pick"
+        ],
+        "lastCheckedAt": "2026-12-16",
+        "rows": [
+          {
+            "cells": [
+              "Short emails and notes",
+              "Free"
+            ],
+            "observedAt": "2026-12-16",
+            "recordKey": "pick-free",
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Essays, cover letters, work emails",
+              "Pro"
+            ],
+            "observedAt": "2026-12-16",
+            "recordKey": "pick-pro",
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Theses, dissertations, long reports",
+              "Studio"
+            ],
+            "observedAt": "2026-12-16",
+            "recordKey": "pick-studio",
+            "status": "working"
+          }
+        ]
+      },
       "title": "Choose by task"
     },
     {

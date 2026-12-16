@@ -115,18 +115,12 @@ export default function PricingPage() {
           ))}
         </div>
         {choose ? (
-          <Section id="choose" title={choose.title}>
+          <Section
+            id="choose"
+            title={choose.title}
+            aside={choose.table ? <PriceTable table={choose.table} /> : undefined}
+          >
             <p className="section-prose">{mdLinks(choose.body ?? "")}</p>
-            {choose.items?.length ? (
-              <ul className="item-list">
-                {choose.items.map((item) => (
-                  <li key={item.title}>
-                    <h3>{item.title}</h3>
-                    <p>{mdLinks(item.body)}</p>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
             {choose.cta ? (
               <a className="ss-secondary" href={choose.cta.href}>{choose.cta.label}</a>
             ) : null}
@@ -135,12 +129,12 @@ export default function PricingPage() {
         {plans ? (
           <Section id="plans" title={plans.title}>
             <p className="section-prose">{mdLinks(plans.body ?? "")}</p>
+            {plans.table ? <PriceTable table={plans.table} /> : null}
             <TierCards section={plans} />
             <div className="offer-notes">
               {plans.refundNote ? <p className="offer-refund">{mdLinks(plans.refundNote)}</p> : null}
               <ResultsProof />
             </div>
-            {plans.table ? <PriceTable table={plans.table} /> : null}
           </Section>
         ) : null}
         {comparison ? (

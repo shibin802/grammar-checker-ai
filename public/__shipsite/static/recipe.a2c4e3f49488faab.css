@@ -154,7 +154,7 @@ a:hover{text-decoration-color:var(--accent)}
    padding-block-end, a band — already provides one token of room, so every later section opens with none */
 :where(.ss-section):not(.ss-band):not(:first-child){padding-block-start:0}
 .page-hero h1{font-size:clamp(2.1rem,4.2vw,3rem);max-width:24ch}
-.page-lede{margin:16px 0 0;font-size:1.15rem;color:var(--text-muted);max-width:56ch}
+.page-lede{margin:16px 0 0;font-size:1.15rem;color:var(--text-muted);max-width:68ch}
 .hero-cta{margin:22px 0 0}
 .hero-cta .ss-primary{padding:13px 26px;font-size:1.06rem}
 .split-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px;align-items:start}
