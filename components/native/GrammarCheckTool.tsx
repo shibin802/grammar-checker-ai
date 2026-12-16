@@ -149,17 +149,6 @@ export default function GrammarCheckTool({ strings: t }: { strings: UiStrings })
     noteTimer.current = window.setTimeout(() => setCopyNote(null), 2500);
   }
 
-  function clear() {
-    setText("");
-    setPhase("idle");
-    setIssues([]);
-    setDismissed(new Set());
-    setError(null);
-    setCopyNote(null);
-    setProgress({ fraction: 0, stage: "reading" });
-    inputRef.current?.focus();
-  }
-
   function editText(value: string) {
     setText(value);
     if (phase === "error") {
@@ -247,9 +236,6 @@ export default function GrammarCheckTool({ strings: t }: { strings: UiStrings })
               >
                 {phase === "working" ? t.toolWorking : hasText ? t.toolReady : t.toolNotReady}
               </button>
-              {hasText ? (
-                <button type="button" className="ss-secondary" onClick={clear}>{t.toolClear}</button>
-              ) : null}
             </div>
             <p className="privacy-note">{t.toolPrivacyNote}</p>
           </div>
@@ -281,7 +267,6 @@ export default function GrammarCheckTool({ strings: t }: { strings: UiStrings })
                           >
                             {off ? t.acceptFix : t.dismissFix}
                           </button>
-                          <span className="note-state">{off ? t.fixDismissed : t.fixApplied}</span>
                         </div>
                       </li>
                     );
