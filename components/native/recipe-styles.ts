@@ -214,9 +214,16 @@ a:hover{text-decoration-color:var(--accent)}
 .contact-input{min-height:44px;padding:10px 14px;font:inherit;font-size:1rem;width:100%}
 .contact-message{min-height:170px}
 .contact-status{margin:12px 0 0;font-size:.95rem;min-height:1.4em;font-weight:600}
-.contact-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:16px}
+/* Reading measure (QA A13): four bold-led 26-word items stacked one column
+   read as a wall. Same card treatment as .item-list, with a 300px minimum so
+   two ~320px columns fit inside the 80ch data-reading container this section
+   sits in (each card ~40 characters a line); auto-fit keeps one column on
+   mobile and a full-width last card when the count is odd. */
+.contact-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.contact-list li{background:var(--surface-alt);border-radius:var(--radius);padding:20px}
+.contact-list li:last-child:nth-child(odd){grid-column:1/-1}
 .contact-list h3{font-size:1.02rem;margin:0}
-.contact-list p{margin:4px 0 0;color:var(--text-muted)}
+.contact-list p{margin:4px 0 0;color:var(--text-muted);max-width:68ch}
 .contact-hint{margin:6px 0 0;font-size:.88rem;color:var(--text-muted)}
 @media (max-width:820px){.split-row{grid-template-columns:1fr}.aside-figure,.method-index{position:static}}
 @media (max-width:720px){.tool-paste{min-height:170px}}
