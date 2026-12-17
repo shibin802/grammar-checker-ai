@@ -204,16 +204,16 @@ const AUX = new Set([
 
 const AGREEMENT: { re: RegExp; fix?: string }[] = [
   { re: /\b(he|she|it)\s+(go|do|have|want|need|say|think|know|come|make|take|live|write|read|speak|study|try|feel|look|seem|work|play|like)\b/gi },
-  { re: /\b(they|we|you)\s+was\b/gi, fix: "were" },
-  { re: /\b(he|she|it)\s+were\b/gi, fix: "was" },
-  { re: /\b(they|we|you)\s+has\b/gi, fix: "have" },
-  { re: /\b(he|she|it)\s+have\b/gi, fix: "has" },
-  { re: /\bi\s+is\b/gi, fix: "am" },
-  { re: /\b(they|we|you)\s+is\b/gi, fix: "are" },
-  { re: /\bi\s+are\b/gi, fix: "am" },
-  { re: /\bi\s+has\b/gi, fix: "have" },
-  { re: /\b(they|we|you)\s+doesn't\b/gi, fix: "don't" },
-  { re: /\b(he|she|it)\s+don't\b/gi, fix: "doesn't" },
+  { re: /\b(they|we|you)\s+(was)\b/gi, fix: "were" },
+  { re: /\b(he|she|it)\s+(were)\b/gi, fix: "was" },
+  { re: /\b(they|we|you)\s+(has)\b/gi, fix: "have" },
+  { re: /\b(he|she|it)\s+(have)\b/gi, fix: "has" },
+  { re: /\bi\s+(is)\b/gi, fix: "am" },
+  { re: /\b(they|we|you)\s+(is)\b/gi, fix: "are" },
+  { re: /\bi\s+(are)\b/gi, fix: "am" },
+  { re: /\bi\s+(has)\b/gi, fix: "have" },
+  { re: /\b(they|we|you)\s+(doesn't)\b/gi, fix: "don't" },
+  { re: /\b(he|she|it)\s+(don't)\b/gi, fix: "doesn't" },
 ];
 
 function agreement(text: string): RawIssue[] {

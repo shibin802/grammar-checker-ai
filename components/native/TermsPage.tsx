@@ -33,15 +33,11 @@ export default function TermsPage() {
             </p>
           ) : null}
         </div>
-        <div className="ss-container">
-          <div className="doc-column">
-            {sections.map((section) => (
-              <Section key={section.id} id={section.id} title={section.title}>
-                <p className="section-prose">{mdLinks(section.body)}</p>
-              </Section>
-            ))}
-          </div>
-        </div>
+        {sections.map((section) => (
+          <Section key={section.id} id={section.id} title={section.title}>
+            <p className="section-prose">{mdLinks(section.body)}</p>
+          </Section>
+        ))}
       </main>
       <SiteFooter />
     </>

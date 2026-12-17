@@ -77,7 +77,7 @@ const primary = {
 
   // — home page scaffold words —
   faqTitle: "Frequently asked questions",
-  closingTitle: "Check your text before you send it",
+  closingTitle: "Back to the tool: paste your text and check it now",
   closingLine:
     "Paste the draft, read the marks, accept or dismiss each fix, copy the result — the whole check finishes on this page.",
   closingAction: "Check my text free",

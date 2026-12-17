@@ -21,7 +21,7 @@ type HomeSection = {
   image?: SectionImage;
   table?: SectionTable;
 };
-type SectionTable = { caption?: string; columns: string[]; rows: string[][] };
+type SectionTable = { caption?: string; columns: string[]; rows: { cells: string[] }[] };
 type HomeFaq = { question: string; answer: string };
 type HomeContent = { h1: string; heroText: string; lastUpdated?: string; sections: HomeSection[]; faq?: HomeFaq[] };
 
@@ -109,7 +109,7 @@ function SectionTableBlock({ table }: { table: SectionTable }) {
           <tbody>
             {table.rows.map((row, index) => (
               <tr key={index}>
-                {row.map((cell, cellIndex) => (
+                {row.cells.map((cell, cellIndex) => (
                   <td key={cellIndex}>{cell}</td>
                 ))}
               </tr>
