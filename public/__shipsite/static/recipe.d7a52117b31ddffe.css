@@ -115,6 +115,19 @@ a:hover{text-decoration-color:var(--accent)}
 .corrected{margin:12px 0 0;background:var(--secondary-soft);border-radius:var(--radius-small);padding:18px;font-family:var(--font-serif);font-size:1.07rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:break-word}
 .output-counts{margin:10px 0 0;font-size:.9rem;color:var(--text-muted)}
 
+/* On a phone the tool reads in the order it is used: inputs, start button, result with
+   its copy control, then the corrections list — nothing long sits between the start
+   button and the result (post-launch finding: 1036px gap at 390px width).
+   The container query matches the layout kit's own split breakpoint (46rem), so the
+   desktop two-column layout is untouched. */
+@container ss-tool (width < 46rem) {
+  .tool-card form{display:flex;flex-direction:column;gap:var(--ss-group)}
+  .tool-card .ss-tool-body{display:contents}
+  .tool-card .tool-input{order:0}
+  .tool-card .result{order:1;margin-top:0}
+  .tool-card .tool-margin{order:2}
+}
+
 /* — sections below the tool — */
 .section-prose{max-width:68ch;margin:0}
 .steps-list{list-style:none;counter-reset:ss-step;margin:18px 0 0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
