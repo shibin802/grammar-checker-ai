@@ -17,79 +17,135 @@
   ],
   "sections": [
     {
-      "0": "学",
-      "1": "生",
-      "2": "最",
-      "3": "常",
-      "4": "交",
-      "5": "上",
-      "6": "去",
-      "7": "的",
-      "8": "错",
-      "9": "误",
-      "10": "（",
-      "11": "论",
-      "12": "文",
-      "13": "场",
-      "14": "景",
-      "15": "）"
+      "id": "what-it-catches",
+      "title": "What the checker finds",
+      "body": "Paste any English text and Grammar Checker AI reads it sentence by sentence, flagging every mistake in three families. Each flag comes with a suggested fix you can accept or dismiss in one click.",
+      "items": [
+        {
+          "title": "Spelling",
+          "body": "Misspellings like definately and misused word forms, each with the corrected spelling taken from the surrounding context."
+        },
+        {
+          "title": "Grammar",
+          "body": "Subject–verb agreement slips, wrong verb tenses and would-of mistakes, flagged where they happen in the sentence."
+        },
+        {
+          "title": "Punctuation",
+          "body": "Missing apostrophes, commas glued to the next word and other punctuation rules broken, each with a one-click fix."
+        }
+      ]
     },
     {
-      "0": "贴",
-      "1": "上",
-      "2": "你",
-      "3": "的",
-      "4": "一",
-      "5": "段",
-      "6": "，",
-      "7": "当",
-      "8": "场",
-      "9": "看",
-      "10": "到",
-      "11": "修",
-      "12": "改"
+      "id": "how-it-runs",
+      "title": "How the check runs in your browser",
+      "body": "The free check uploads nothing: every layer below runs on your own device, and the whole pipeline from paste to corrected text is set out on [how the check works](/methodology/).",
+      "items": [
+        {
+          "title": "Rules pass",
+          "body": "A dictionary and rules pass marks spelling, agreement and punctuation issues and prepares a candidate fix for each."
+        },
+        {
+          "title": "On-device AI",
+          "body": "A compact grammar model then runs on your own device, turning flagged passages into naturally corrected sentences with no internet round trip."
+        },
+        {
+          "title": "Cloud deep check",
+          "body": "For a second, deeper opinion on the whole passage, the paid deep check sends your text to this site's server, where a stronger cloud model rewrites and explains — it is not part of the free check."
+        }
+      ]
     },
     {
-      "0": "为",
-      "1": "什",
-      "2": "么",
-      "3": "这",
-      "4": "里",
-      "5": "免",
-      "6": "费",
-      "7": "且",
-      "8": "无",
-      "9": "需",
-      "10": "注",
-      "11": "册"
+      "id": "free-vs-deep",
+      "title": "Free check vs AI deep check",
+      "body": "One paste, two lanes: the free check fixes what runs on your device, the AI deep check is the paid, server-side second opinion. Which plan fits which kind of text, and what each costs, is on [pricing](/pricing/).",
+      "table": {
+        "caption": "What each lane does",
+        "columns": [
+          "Free check",
+          "AI deep check"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Runs in your browser, free, no sign-up",
+              "Runs on a stronger cloud model on this site's server"
+            ]
+          },
+          {
+            "cells": [
+              "Corrects spelling, grammar and punctuation",
+              "Rewrites whole sentences in context and explains each change"
+            ]
+          },
+          {
+            "cells": [
+              "Your text never leaves your device",
+              "Your text is sent to the server to produce the result"
+            ]
+          }
+        ]
+      }
     },
     {
-      "0": "查",
-      "1": "完",
-      "2": "之",
-      "3": "后",
-      "4": "：",
-      "5": "怎",
-      "6": "么",
-      "7": "自",
-      "8": "己",
-      "9": "改"
-    },
-    {
-      "0": "常",
-      "1": "见",
-      "2": "问",
-      "3": "题"
+      "id": "common-mistakes",
+      "title": "The most common mistakes it catches",
+      "body": "Four of the mistakes the checker catches every day, one example each. All twelve families, each worked through with a wrong sentence and its fix, are on [the 12 most common grammar mistakes](/grammar-mistakes/).",
+      "table": {
+        "caption": "One example per mistake family",
+        "columns": [
+          "Mistake",
+          "Wrong",
+          "Corrected"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Spelling",
+              "I definately submitted the essay.",
+              "I definitely submitted the essay."
+            ]
+          },
+          {
+            "cells": [
+              "it's / its",
+              "Its been a long week.",
+              "It's been a long week."
+            ]
+          },
+          {
+            "cells": [
+              "Subject–verb agreement",
+              "They is late for the meeting.",
+              "They are late for the meeting."
+            ]
+          },
+          {
+            "cells": [
+              "would of",
+              "I would of finished sooner.",
+              "I would have finished sooner."
+            ]
+          }
+        ]
+      }
     }
   ],
-  "lastUpdated": "11 December 2026",
+  "lastUpdated": "17 December 2026",
   "faq": [
     {
-      "question": "What languages does it check?",
-      "answer": "English only, in this version. The checker is tuned for the mistakes that matter in submitted English — essays, applications, résumés and work emails. Text you paste in other languages will not produce reliable suggestions."
+      "question": "Is the check really free?",
+      "answer": "Yes. Paste, check and copy free, with no sign-up and no card. The paid plans exist for the server-side AI deep check and longer documents, not to unlock the browser check."
     },
     {
-      "question": "Is my text stored anywhere?",
+      "question": "Is it online, or do I need to install anything?",
+      "answer": "It runs online in your browser — nothing to install and no extension to add. Open the page, paste your text, and the engine checks it on your own device."
+    },
+    {
+      "question": "Do I need an account to use the free check?",
+      "answer": "No. There is no sign-up, no email, and no daily count on the free check — paste, check, copy. An account only enters the picture when you buy a paid plan."
+    },
+    {
+      "question": "Is my text uploaded anywhere?",
       "answer": "On the free check, no. The whole check runs in your browser and nothing is sent to a server or kept after the page closes. Only the paid deep check sends text to the site's server, because it runs a cloud model there."
     },
     {
@@ -97,12 +153,12 @@
       "answer": "A second, stronger pass done by a cloud AI model. It looks at whole sentences in context, can rewrite awkward ones, and explains each fix. It is sold on the paid plans; the free browser check never sends your text anywhere. See [how grammar checker ai works](/methodology/) for the full pipeline."
     },
     {
-      "question": "Why does the free check stop at 2,000 characters?",
-      "answer": "The on-device engine checks a fixed-size window of text well; longer drafts are better served by a whole-document pass, which is what the paid plans' larger limit is for. The counter warns you before you paste past the limit."
+      "question": "What languages does it check?",
+      "answer": "English only, in this version. The checker is tuned for the mistakes that matter in submitted English — essays, applications, résumés and work emails. Text you paste in other languages will not produce reliable suggestions."
     },
     {
-      "question": "Do I need an account to use the free check?",
-      "answer": "No. There is no sign-up, no email, and no daily count on the free check — paste, check, copy. An account only enters the picture when you buy a paid plan."
+      "question": "Why does the free check stop at 2,000 characters?",
+      "answer": "The on-device engine checks a fixed-size window of text well; longer drafts are better served by a whole-document pass, which is what the paid plans' larger limit is for. The counter warns you before you paste past the limit."
     }
   ],
   "schema": {
@@ -111,7 +167,7 @@
       {
         "@type": "WebApplication",
         "name": "Grammar Checker AI",
-        "dateModified": "2026-12-11",
+        "dateModified": "2026-12-17",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Web browser",
         "description": "Free online grammar checker that flags spelling, grammar and punctuation mistakes with suggested fixes. Free checks run in the browser with no sign-up; paid plans add an AI deep check.",
@@ -130,7 +186,31 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is my text stored anywhere?",
+            "name": "Is the check really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Paste, check and copy free, with no sign-up and no card. The paid plans exist for the server-side AI deep check and longer documents, not to unlock the browser check."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it online, or do I need to install anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It runs online in your browser — nothing to install and no extension to add. Open the page, paste your text, and the engine checks it on your own device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to use the free check?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. There is no sign-up, no email, and no daily count on the free check — paste, check, copy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my text uploaded anywhere?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "On the free check, no. The whole check runs in your browser and nothing is sent to a server or kept after the page closes."
@@ -150,14 +230,6 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "The on-device engine checks a fixed-size window of text well; longer drafts are better served by a whole-document pass, which is what the paid plans' larger limit is for."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need an account to use the free check?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. There is no sign-up, no email, and no daily count on the free check — paste, check, copy."
             }
           }
         ]
