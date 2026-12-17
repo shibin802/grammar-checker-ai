@@ -35,9 +35,7 @@ export default function RefundPage() {
             ))}
           </div>
         </div>
-        <div className="ss-container">
-          <div className="doc-column">
-            {sections.map((section) => (
+        {sections.map((section) => (
               <Section key={section.id} id={section.id} title={section.title}>
                 {section.body ? <p className="section-prose">{mdLinks(section.body)}</p> : null}
                 {section.table ? (
@@ -89,8 +87,6 @@ export default function RefundPage() {
                 </dl>
               </Section>
             ) : null}
-          </div>
-        </div>
       </main>
       <SiteFooter />
     </>
