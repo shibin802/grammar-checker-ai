@@ -22,7 +22,7 @@
     {
       "id": "the-list",
       "title": "The 12 at a glance",
-      "body": "Here is the whole list up front, one line each. Every numbered entry below expands into a wrong sentence, the correction and the reason — so you can read only the ones you're unsure about and skip the rest. For each slip worked as a full before-and-after pair, see [grammar mistake examples and how to fix each one](/grammar-mistakes/examples-and-fixes/).",
+      "body": "Here is the whole list up front, one line each. Each rule below is explained once on this page — read only the ones you're unsure about and skip the rest. For each slip worked as a full before-and-after pair, see [grammar mistake examples and how to fix each one](/grammar-mistakes/examples-and-fixes/).",
       "items": [
         {
           "title": "It's vs. its",
@@ -75,137 +75,24 @@
       ]
     },
     {
-      "id": "the-12-fixed",
-      "title": "Each mistake, with the wrong sentence and the fix",
-      "body": "Every wrong sentence below is natural, real English — and every one is something the free checker on the home page flags and fixes. Paste any of them into the checker and watch the flag appear, then compare it against the correction here.",
-      "items": [
-        {
-          "title": "1. It's vs. its",
-          "body": "Wrong: \"Its been a long week.\" → Corrected: \"It's been a long week.\" Why: \"it's\" with an apostrophe always means \"it is\" or \"it has\"; the possessive \"its\" never takes one."
-        },
-        {
-          "title": "2. Your vs. you're",
-          "body": "Wrong: \"Your going to love this.\" → Corrected: \"You're going to love this.\" Why: \"you're\" is a contraction of \"you are\"; \"your\" only shows possession."
-        },
-        {
-          "title": "3. Their vs. there vs. they're",
-          "body": "Wrong: \"The kids left there toys over their.\" → Corrected: \"The kids left their toys over there.\" Why: \"their\" belongs to them, \"there\" is a place, \"they're\" means \"they are\"."
-        },
-        {
-          "title": "4. Subject–verb agreement",
-          "body": "Wrong: \"The list of candidates are on my desk.\" → Corrected: \"The list of candidates is on my desk.\" Why: the verb agrees with \"list\", not with the noun sitting closest to it."
-        },
-        {
-          "title": "5. Affect vs. effect",
-          "body": "Wrong: \"The new policy had an immediate affect on sales.\" → Corrected: \"The new policy had an immediate effect on sales.\" Why: \"effect\" is the noun (a result); \"affect\" is the verb (to influence)."
-        },
-        {
-          "title": "6. Comma splice",
-          "body": "Wrong: \"The report is finished, I emailed it this morning.\" → Corrected: \"The report is finished; I emailed it this morning.\" Why: two complete sentences need a semicolon, a full stop or a conjunction — a comma alone can't join them."
-        },
-        {
-          "title": "7. Verb tense drift",
-          "body": "Wrong: \"Yesterday the manager cancels the meeting and told us nothing.\" → Corrected: \"Yesterday the manager cancelled the meeting and told us nothing.\" Why: a passage set in the past keeps its verbs in the past."
-        },
-        {
-          "title": "8. Fewer vs. less",
-          "body": "Wrong: \"There were less attendees than last year.\" → Corrected: \"There were fewer attendees than last year.\" Why: \"fewer\" counts individual things; \"less\" measures amounts like time and money."
-        },
-        {
-          "title": "9. Dangling modifier",
-          "body": "Wrong: \"Walking to the office, the rain soaked my coat.\" → Corrected: \"Walking to the office, I got soaked by the rain.\" Why: the opener describes whoever is walking — and the rain wasn't walking."
-        },
-        {
-          "title": "10. Then vs. than",
-          "body": "Wrong: \"The results were better then we expected.\" → Corrected: \"The results were better than we expected.\" Why: \"than\" makes comparisons; \"then\" belongs to sequences of time."
-        },
-        {
-          "title": "11. To vs. too",
-          "body": "Wrong: \"The deadline is to tight to move.\" → Corrected: \"The deadline is too tight to move.\" Why: \"too\" means excessively (or also); \"to\" is only a preposition or an infinitive marker."
-        },
-        {
-          "title": "12. Lose vs. loose",
-          "body": "Wrong: \"I always loose my train of thought.\" → Corrected: \"I always lose my train of thought.\" Why: \"lose\" is the verb for misplacing; \"loose\" describes something not tight."
-        }
-      ]
+      "id": "subject-verb-agreement",
+      "title": "Subject–verb agreement: the rule, once",
+      "body": "The verb agrees with the sentence's true subject, not with whichever noun happens to sit nearest it: when a phrase comes between the subject and the verb, the subject still decides whether the verb is singular or plural. Singular subjects such as \"each\" and \"everyone\" stay singular even when a plural noun follows them, and a plural subject stays plural no matter how many words separate it from its verb. Worked before-and-after pairs are on [the examples and fixes page](/grammar-mistakes/examples-and-fixes/)."
     },
     {
-      "id": "essays",
-      "title": "The mistakes that cost marks in student essays",
-      "body": "Graders don't dock a mark for every slip, but a handful of these read as carelessness and get penalised hardest: subject–verb agreement, tense drift, comma splices, dangling modifiers and its/it's. Each sentence here is a fresh one — paste it into the checker if you want to see the flag before you read the fix.",
-      "items": [
-        {
-          "title": "Agreement",
-          "body": "Wrong: \"Each of the chapters begin with a summary.\" → Corrected: \"Each of the chapters begins with a summary.\" Why: \"each\" is singular even when a plural noun follows it."
-        },
-        {
-          "title": "Tense drift",
-          "body": "Wrong: \"The participants completed the survey, and the researchers analyse the answers a week later.\" → Corrected: \"...and the researchers analysed the answers a week later.\" Why: a study reported in the past tense stays there."
-        },
-        {
-          "title": "Comma splice",
-          "body": "Wrong: \"The sample size was small, the results still point the same way.\" → Corrected: \"The sample size was small, yet the results still point the same way.\" Why: two full sentences need a conjunction or a full stop, not only a comma."
-        },
-        {
-          "title": "Dangling modifier",
-          "body": "Wrong: \"Having reviewed the data, the conclusion seemed clear.\" → Corrected: \"Having reviewed the data, we found the conclusion clear.\" Why: the conclusion reviewed nothing — the opener must describe the real subject."
-        },
-        {
-          "title": "Its vs. it's",
-          "body": "Wrong: \"The committee published it's findings in May.\" → Corrected: \"The committee published its findings in May.\" Why: possessive, so no apostrophe."
-        }
-      ]
+      "id": "verb-tense",
+      "title": "Verb tense: the rule, once",
+      "body": "A passage set in the past keeps every verb in the past: once the time frame is fixed, a single verb that jumps to the present breaks the timeline of the whole passage. Reported studies follow the same rule — research that happened in the past is described in the past tense, and the sentences after it stay there with it. Worked before-and-after pairs are on [the examples and fixes page](/grammar-mistakes/examples-and-fixes/)."
     },
     {
-      "id": "work-email",
-      "title": "The slips that embarrass in work email",
-      "body": "Email errors cost more than marks: they sit in the recipient's inbox as a permanent record. The ones that embarrass most are tone-neutral — agreement and tense slips that nothing about the message excuses. Again, each example is fresh and pasteable.",
-      "items": [
-        {
-          "title": "Agreement",
-          "body": "Wrong: \"The attached files is ready for review.\" → Corrected: \"The attached files are ready for review.\" Why: files are plural, whoever is in a hurry."
-        },
-        {
-          "title": "Tense slip",
-          "body": "Wrong: \"Sorry I miss yesterday's stand-up, I was travelling.\" → Corrected: \"Sorry I missed yesterday's stand-up, I was travelling.\" Why: \"yesterday\" fixes the tense; there is no version where \"miss\" is right."
-        },
-        {
-          "title": "To vs. too",
-          "body": "Wrong: \"The timeline feels to ambitious for one quarter.\" → Corrected: \"The timeline feels too ambitious for one quarter.\" Why: \"too\" means excessively."
-        },
-        {
-          "title": "Then vs. than",
-          "body": "Wrong: \"This option costs less then renewing the licence.\" → Corrected: \"This option costs less than renewing the licence.\" Why: \"than\" compares; \"then\" is a clock word."
-        },
-        {
-          "title": "Your vs. you're",
-          "body": "Wrong: \"Your welcome to join the design review on Thursday.\" → Corrected: \"You're welcome to join the design review on Thursday.\" Why: \"you're\" is \"you are\"."
-        }
-      ]
+      "id": "other-errors",
+      "title": "The rest: spelling, punctuation and confusable words",
+      "body": "Two punctuation rules and a shelf of confusable words cover most of what remains: a comma on its own cannot join two full sentences, and an opening phrase must describe the subject that follows it. Of the confusables, \"it's\" means it is or it has while \"its\" is possessive, \"you're\" means you are while \"your\" belongs to you, \"their\" is possession, \"there\" is a place and \"they're\" means they are, \"affect\" is the verb and \"effect\" the noun, \"fewer\" counts things while \"less\" measures amounts, \"than\" compares while \"then\" tells time, \"too\" means excessively or also, and \"lose\" is the verb for misplacing while \"loose\" means not tight. These are also the slips that cost most where the writing is judged hardest — student essays, where carelessness draws a penalty, and work email, where the error sits in the recipient's inbox as a permanent record. Worked before-and-after pairs for every one of them are on [the examples and fixes page](/grammar-mistakes/examples-and-fixes/)."
     },
     {
-      "id": "before-after",
-      "title": "One paragraph, checked end to end",
-      "body": "Fixing rules one at a time is slow, and it misses the errors that only show up together. Here is one short paragraph carrying six of the twelve mistakes, before and after a full check — this is what a whole-text pass does that a single rule can't.",
-      "items": [
-        {
-          "title": "Before — six mistakes in four sentences",
-          "body": "\"Our team finished the review yesterday, it took longer then planned. Its full of good detail, but their are a few problems left. The summary is to short, and the client wants less pages, which we agreed with, however nobody has started it yet.\""
-        },
-        {
-          "title": "After — the full pass",
-          "body": "\"Our team finished the review yesterday; it took longer than planned. It's full of good detail, but there are a few problems left. The summary is too short, and the client wants fewer pages, which we agreed with — however, nobody has started it yet.\""
-        },
-        {
-          "title": "Why the whole pass matters",
-          "body": "Spotting \"their are\" takes two rules at once — the confusable word and the agreement behind it — and no single-rule hunt catches a comma splice and a \"then/than\" slip in the same read. The whole-text check on the home page runs all of them in one pass; [how the check works](/methodology/) explains the three layers behind it."
-        }
-      ]
-    },
-    {
-      "id": "checklist",
-      "title": "The 60-second pre-submission checklist",
-      "body": "Before you submit anything, run this by hand. It catches most of the twelve without any tool, and it takes about a minute.",
+      "id": "paste-and-check",
+      "title": "Turn the list into action: paste your text for an instant check",
+      "body": "Paste your text into the [free checker](/) and the browser flags the errors instantly, each with a one-click fix to accept; the free check runs entirely on your device and needs no sign-up. A whole-text pass earns its keep because some errors only show up together — catching \"their are\" takes the confusable word and the agreement behind it in the same read, which no single-rule hunt manages.",
       "items": [
         {
           "title": "Read it aloud once",
@@ -224,23 +111,16 @@
           "body": "An opening phrase must describe the subject that comes right after it."
         },
         {
-          "title": "Run the free check for the full pass",
-          "body": "Paste the whole text into the [free checker](/) and accept what's right — the by-hand pass and the machine pass catch different things."
-        }
-      ]
-    },
-    {
-      "id": "paste-an-example",
-      "title": "Paste this example and see it fixed",
-      "body": "Copy the paragraph below, paste it into the checker on the [home page](/), run the check, accept the suggestions you agree with, and copy the corrected text out. That's the full path — paste, check, accept, export — and it needs no account. Your text stays on your device in the free check.",
-      "items": [
+          "title": "The whole-text pass, in four steps",
+          "body": "Copy the paragraph below, paste it into the checker on the [home page](/), run the check, accept the suggestions you agree with, and copy the corrected text out. That's the full path — paste, check, accept, copy — and it needs no account."
+        },
         {
           "title": "The example input",
           "body": "\"The meeting went well yesterday, everyone agree with the plan. Its biggest risk is the timeline, which is to tight, and their are three tasks with no owner. Your team should review the notes before Monday, so the changes doesn't surprise anyone.\""
         },
         {
           "title": "What you should see",
-          "body": "Flags for the comma splice, the agreement slips and the confusable words — accept each suggestion you agree with, and the corrected paragraph is yours to copy."
+          "body": "Flags for the comma splice, the agreement slips and the confusable words, each with a one-click fix. Accept the ones you agree with and the corrected paragraph is yours to copy."
         },
         {
           "title": "When your text is too long for the device check",
