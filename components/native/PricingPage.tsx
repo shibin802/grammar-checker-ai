@@ -118,9 +118,12 @@ export default function PricingPage() {
           <Section
             id="choose"
             title={choose.title}
-            aside={choose.table ? <PriceTable table={choose.table} /> : undefined}
           >
             <p className="section-prose">{mdLinks(choose.body ?? "")}</p>
+            {/* The table follows the prose in the body flow, like the plans and
+                comparison tables: a short paragraph paired with a table column
+                left a third of the screen empty (QA A3). */}
+            {choose.table ? <PriceTable table={choose.table} /> : null}
             {choose.cta ? (
               <a className="ss-secondary" href={choose.cta.href}>{choose.cta.label}</a>
             ) : null}

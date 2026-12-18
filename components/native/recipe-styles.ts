@@ -140,7 +140,13 @@ a:hover{text-decoration-color:var(--accent)}
 .steps-list li::before{content:counter(ss-step) ".";font-weight:700;color:var(--text)}
 .step-title{font-size:1.05rem;margin:0}
 .step-body{margin:6px 0 0;color:var(--text-muted)}
-.cards-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+/* Reading measure (QA A1): a 230px minimum ran the cards three-up at about
+   40 characters a line; at a 480px minimum they read two-up, and an odd card
+   spans the row like .tier-card so no half-empty row. */
+.cards-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
+.cards-grid .ss-card:last-child:nth-child(odd){grid-column:1/-1}
+/* a spanning card is twice as wide, so its paragraph keeps a ~80ch measure */
+.cards-grid .ss-card:last-child:nth-child(odd) p{max-width:70ch}
 .ss-card{background:var(--surface-alt);border-radius:var(--radius);padding:20px;margin:0}
 .ss-card h3{font-size:1.1rem;margin:0 0 8px}
 .ss-card p{margin:0;color:var(--text-muted)}
@@ -219,6 +225,16 @@ a:hover{text-decoration-color:var(--accent)}
 .item-list li:last-child:nth-child(odd){grid-column:1/-1}
 .item-list h3{font-size:1.05rem;margin:0}
 .item-list p{margin:4px 0 0;color:var(--text-muted);max-width:68ch}
+/* QA A28: the paste-and-check checklist on /grammar-mistakes read as a wall —
+   eight carded items, each opening with a bold phrase and running ~33 words.
+   As .scan-list the list reads in one column in the 68ch measure: the bold
+   lead sits inline with its explanation, so each item is one short paragraph
+   the eye can scan past; the carded .item-list everywhere else stays. */
+.item-list.scan-list{grid-template-columns:minmax(0,1fr);gap:12px}
+.item-list.scan-list li{background:none;border-radius:0;padding:0}
+.item-list.scan-list h3{display:inline;font-size:1rem}
+.item-list.scan-list h3::after{content:": "}
+.item-list.scan-list p{display:inline;margin:0}
 .faq-dl{margin:14px 0 0;display:grid;gap:14px}
 .faq-dl dt{font-family:var(--font-serif);font-weight:600;font-size:1.05rem}
 .faq-dl dd{margin:6px 0 0;color:var(--text-muted);max-width:68ch}

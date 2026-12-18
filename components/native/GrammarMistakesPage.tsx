@@ -19,9 +19,9 @@ type Copy = {
 const copy = grammarMistakesContent as unknown as Copy;
 const t = uiStringsFor(siteConfig.language);
 
-function ItemList({ items }: { items: Item[] }) {
+function ItemList({ items, scan }: { items: Item[]; scan?: boolean }) {
   return (
-    <ul className="item-list">
+    <ul className={scan ? "item-list scan-list" : "item-list"}>
       {items.map((item) => (
         <li key={item.title}>
           <h3>{item.title}</h3>
@@ -57,7 +57,7 @@ export default function GrammarMistakesPage() {
             {sections.map((section) => (
               <Section key={section.id} id={section.id} title={section.title}>
                 {section.body ? <p className="section-prose">{mdLinks(section.body)}</p> : null}
-                {section.items ? <ItemList items={section.items} /> : null}
+                {section.items ? <ItemList items={section.items} scan={section.id === "paste-and-check"} /> : null}
               </Section>
             ))}
           </div>
