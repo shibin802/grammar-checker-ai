@@ -84,6 +84,13 @@
             ]
           }
         ]
+      },
+      "example": {
+        "label": "What the deep check returns — a labeled example (synthetic text, not a real user's)",
+        "wrong": "Their going too the store later, and its closed.",
+        "fixed": "They're going to the store later, and it's closed.",
+        "note": "Fixed their/they're, too/to and its/it's in context",
+        "cta": "The deep check is included from $2 the first month on Pro — [see plans](/pricing/)"
       }
     },
     {

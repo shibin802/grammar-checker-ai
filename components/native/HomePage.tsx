@@ -20,8 +20,10 @@ type HomeSection = {
   items?: SectionStep[];
   image?: SectionImage;
   table?: SectionTable;
+  example?: SectionExample;
 };
 type SectionTable = { caption?: string; columns: string[]; rows: { cells: string[] }[] };
+type SectionExample = { label: string; wrong: string; fixed: string; note: string; cta: string };
 type HomeFaq = { question: string; answer: string };
 type HomeContent = { h1: string; heroText: string; lastUpdated?: string; sections: HomeSection[]; faq?: HomeFaq[] };
 
@@ -121,6 +123,21 @@ function SectionTableBlock({ table }: { table: SectionTable }) {
   );
 }
 
+// The labeled synthetic example block (conversion experiment deep-check-example-trust):
+// one clearly-marked illustrative example under the free-vs-deep table, never
+// presented as a real user's result, no counts or reviews.
+function SectionExampleBlock({ example }: { example: SectionExample }) {
+  return (
+    <figure className="deep-example">
+      <figcaption className="deep-example-label">{example.label}</figcaption>
+      <p className="deep-example-line is-wrong">{example.wrong}</p>
+      <p className="deep-example-line is-fixed">{example.fixed}</p>
+      <p className="deep-example-note">{example.note}</p>
+      <p className="deep-example-cta">{mdLinks(example.cta)}</p>
+    </figure>
+  );
+}
+
 // One shared rule for every section's figure and table: they follow the
 // section's own content in the body flow, so a short aside never strands a
 // half-empty column beside a taller block.
@@ -140,6 +157,7 @@ function renderSection(section: HomeSection, t: UiStrings): ReactNode {
           ))}
         </ol>
         {section.table ? <SectionTableBlock table={section.table} /> : null}
+        {section.example ? <SectionExampleBlock example={section.example} /> : null}
         {figure}
       </Section>
     );
@@ -156,6 +174,7 @@ function renderSection(section: HomeSection, t: UiStrings): ReactNode {
           ))}
         </div>
         {section.table ? <SectionTableBlock table={section.table} /> : null}
+        {section.example ? <SectionExampleBlock example={section.example} /> : null}
         {figure}
       </Section>
     );
@@ -164,6 +183,7 @@ function renderSection(section: HomeSection, t: UiStrings): ReactNode {
     <Section key={section.id} id={section.id} title={section.title}>
       {section.body ? <p className="section-prose">{mdLinks(section.body)}</p> : null}
       {section.table ? <SectionTableBlock table={section.table} /> : null}
+      {section.example ? <SectionExampleBlock example={section.example} /> : null}
       {figure}
     </Section>
   );
