@@ -206,6 +206,16 @@ a:hover{text-decoration-color:var(--accent)}
 .tier-body{margin:0;color:var(--text-muted);flex:1;max-width:68ch}
 .tier-note{margin:0;font-size:.9rem;font-weight:700;color:var(--text-muted)}
 .tier-cta{align-self:flex-start}
+/* The homepage's labeled synthetic example under the free-vs-deep table: a
+   small card, clearly marked illustrative (never a real user's result), the
+   wrong and fixed lines color-coded with the recipe's bad/ok tokens. */
+.deep-example{margin:16px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;max-width:68ch}
+.deep-example-label{font-weight:700;font-size:1rem;margin:0 0 12px}
+.deep-example-line{margin:6px 0 0;font-family:var(--font-serif);font-size:1.05rem;padding:10px 14px;border-radius:var(--radius-small)}
+.deep-example-line.is-wrong{background:var(--bad-soft);border:1px solid var(--bad-line);color:var(--bad-ink)}
+.deep-example-line.is-fixed{background:var(--ok-soft);border:1px solid var(--ok-line);color:var(--ok-ink)}
+.deep-example-note{margin:12px 0 0;color:var(--text-muted);font-size:.95rem}
+.deep-example-cta{margin:10px 0 0;font-weight:600}
 .ss-table-figure{margin:22px 0 0}
 .ss-table{width:100%;border-collapse:collapse;font-size:.95rem}
 .ss-table caption{text-align:left;font-weight:700;padding:0 0 10px;font-size:1rem}
