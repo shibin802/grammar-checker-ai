@@ -78,7 +78,7 @@ function TierCards({ section }: { section: CopySection }) {
             {price ? <p className="tier-price">{price}</p> : null}
             <p className="tier-body">{mdLinks(item.body)}</p>
             {free ? (
-              <a className="tier-btn" href="/">{t.pricingFreeCta}</a>
+              <a className="tier-btn" href="/" data-shipsite-cta="" data-product="free">{t.pricingFreeCta}</a>
             ) : (
               <span className="tier-btn tier-btn-soon">{t.pricingPaidSoon}</span>
             )}
